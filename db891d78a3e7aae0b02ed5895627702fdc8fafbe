@@ -1,0 +1,8 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Verified+1: Julien Desprez <jdesprez@google.com>
+Code-Review+2: Julien Desprez <jdesprez@google.com>
+Submitted-by: Julien Desprez <jdesprez@google.com>
+Submitted-at: Mon, 24 Sep 2018 18:12:43 +0000
+Reviewed-on: https://android-review.googlesource.com/764826
+Project: platform/external/grpc-grpc
+Branch: refs/heads/master
