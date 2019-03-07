@@ -1,0 +1,8 @@
+cc_library {
+    name: "nanopb",
+    srcs: [
+        "pb_common.c",
+        "pb_decode.c",
+        "pb_encode.c",
+    ],
+}
