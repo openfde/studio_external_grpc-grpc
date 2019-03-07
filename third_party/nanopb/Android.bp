@@ -1,0 +1,11 @@
+cc_library_static {
+    name: "nanopb",
+    defaults: [
+        "grpc_defaults",
+    ],
+    srcs: [
+        "pb_common.c",
+        "pb_decode.c",
+        "pb_encode.c",
+    ],
+}

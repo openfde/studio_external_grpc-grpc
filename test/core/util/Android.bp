@@ -1,0 +1,17 @@
+cc_library_static {
+    name: "gpr_test_util",
+    defaults: [
+        "grpc_defaults",
+    ],
+    srcs: [
+        "memory_counters.cc",
+        "test_config.cc",
+    ],
+    include_dirs: [
+        "external/grpc-grpc",
+        "external/grpc-grpc/include",
+    ],
+    static_libs: [
+        "gpr_base",
+    ],
+}
