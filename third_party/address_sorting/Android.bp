@@ -1,0 +1,15 @@
+cc_library {
+    name: "address_sorting",
+    defaults: [
+        "grpc_defaults",
+    ],
+    srcs: [
+        "address_sorting.c",
+        "address_sorting_posix.c",
+        "address_sorting_windows.c",
+    ],
+    local_include_dirs: [
+        "include",
+        "include/address_sorting",
+    ],
+}
