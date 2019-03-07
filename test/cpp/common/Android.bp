@@ -1,0 +1,17 @@
+cc_test {
+    name: "alarm_test",
+    defaults: ["grpc_defaults"],
+    srcs: [
+        "alarm_test.cc",
+    ],
+    include_dirs: [
+        "external/grpc-grpc",
+        "external/grpc-grpc/include",
+    ],
+    static_libs: [
+        "libgpr_test_util",
+    ],
+    shared_libs: [
+        "libgrpc++_unsecure",
+    ],
+}
