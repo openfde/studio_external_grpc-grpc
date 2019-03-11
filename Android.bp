@@ -6,6 +6,11 @@ cc_defaults {
      ],
 }
 
+subdirs = [
+    "third_party/nanopb",
+    "third_party/address_sorting",
+]
+
 cc_library_host_static {
     name: "grpc_plugin_support",
     defaults: [
@@ -20,8 +25,6 @@ cc_library_host_static {
     ],
     include_dirs: [
         "external/protobuf/src",
-    ],
-    static_libs: [
     ],
     shared_libs: [
         "libprotobuf-cpp-lite",
@@ -68,11 +71,6 @@ cc_binary_host {
     ],
 }
 
-subdirs = [
-    "third_party/nanopb",
-    "third_party/address_sorting",
-]
-
 cc_library {
     name: "grpc_resolver_fake",
     defaults: [
@@ -86,6 +84,7 @@ cc_library {
     ],
     static_libs: [
         "grpc_base",
+        "grpc_client_channel",
     ],
 }
 
@@ -105,7 +104,6 @@ cc_library {
         "grpc_client_channel",
     ],
 }
-
 
 cc_library {
     name: "grpc_deadline_filter",
@@ -135,12 +133,7 @@ cc_library {
         "include",
     ],
     static_libs: [
-        "gpr_base",
         "grpc_base",
-        "grpc_base_c",
-        "grpc_trace",
-        "liblog",
-        "libz",
         "nanopb",
     ],
 }
@@ -202,6 +195,7 @@ cc_library {
     static_libs: [
         "grpc_base",
         "grpc_client_channel",
+        "grpc_deadline_filter",
     ],
 }
 
@@ -274,14 +268,10 @@ cc_library {
         "include",
     ],
     static_libs: [
-        "gpr_base",
         "grpc_base",
-        "grpc_base_c",
         "grpc_client_channel",
-        "grpc_trace",
+        "grpc_deadline_filter",
         "grpc_transport_chttp2",
-        "liblog",
-        "libz",
         "nanopb",
     ],
 }
@@ -324,15 +314,11 @@ cc_library {
         "include",
     ],
     static_libs: [
-        "gpr_base",
         "grpc_base",
-        "grpc_base_c",
         "grpc_client_channel",
-        "grpc_trace",
+        "grpc_deadline_filter",
         "grpc_transport_chttp2",
         "grpc_transport_chttp2_client_connector",
-        "liblog",
-        "libz",
         "nanopb",
     ],
 }
@@ -350,8 +336,7 @@ cc_library {
         "include",
     ],
     static_libs: [
-        "gpr_base",
-        "liblog",
+        "grpc_base",
     ],
 }
 
@@ -531,43 +516,6 @@ cc_library {
 }
 
 cc_library {
-    name: "grpc_lb_policy_grpclb_secure",
-    defaults: [
-        "grpc_defaults",
-    ],
-    srcs: [
-        "src/core/ext/filters/client_channel/lb_policy/grpclb/client_load_reporting_filter.cc",
-        "src/core/ext/filters/client_channel/lb_policy/grpclb/grpclb.cc",
-        "src/core/ext/filters/client_channel/lb_policy/grpclb/grpclb_channel_secure.cc",
-        "src/core/ext/filters/client_channel/lb_policy/grpclb/grpclb_client_stats.cc",
-        "src/core/ext/filters/client_channel/lb_policy/grpclb/load_balancer_api.cc",
-        "src/core/ext/filters/client_channel/lb_policy/grpclb/proto/grpc/lb/v1/google/protobuf/duration.pb.c",
-        "src/core/ext/filters/client_channel/lb_policy/grpclb/proto/grpc/lb/v1/google/protobuf/timestamp.pb.c",
-        "src/core/ext/filters/client_channel/lb_policy/grpclb/proto/grpc/lb/v1/load_balancer.pb.c",
-    ],
-    local_include_dirs: [
-        "include",
-        "src/core/ext/filters/client_channel/lb_policy/grpclb",
-        "third_party/nanopb",
-    ],
-    static_libs: [
-        "gpr_base",
-        "grpc_base",
-        "grpc_base_c",
-        "grpc_client_channel",
-        "grpc_resolver_fake",
-        "grpc_trace",
-        "liblog",
-        "libz",
-        "nanopb",
-    ],
-    cflags: [
-        "-Wno-unused-parameter",
-        "-Wno-implicit-fallthrough",
-    ],
-}
-
-cc_library {
     name: "grpc++_codegen_base_src",
     srcs: [
         "src/cpp/codegen/codegen_init.cc",
@@ -668,7 +616,8 @@ cc_library {
         "src/core/ext/filters/client_channel",
     ],
     static_libs: [
-        "gpr_base",
+        "grpc_base",
+        "grpc_deadline_filter",
     ],
     cflags: [
         "-Wno-unused-parameter",
@@ -856,56 +805,8 @@ cc_library {
     static_libs: [
         "grpc_trace",
         "gpr_base",
+        "liblog",
         "libz",
-    ],
-}
-
-cc_library {
-    name: "alts_proto",
-    defaults: [
-        "grpc_defaults",
-    ],
-    srcs: [
-        "src/core/tsi/alts/handshaker/altscontext.pb.c",
-        "src/core/tsi/alts/handshaker/handshaker.pb.c",
-        "src/core/tsi/alts/handshaker/transport_security_common.pb.c",
-    ],
-    local_include_dirs: [
-        "include",
-        "third_party/nanopb",
-    ],
-    static_libs: [
-        "nanopb",
-    ],
-    cflags: [
-    ],
-}
-
-cc_library {
-    name: "alts_util",
-    defaults: [
-        "grpc_defaults",
-    ],
-    srcs: [
-        "src/core/lib/security/credentials/alts/check_gcp_environment.cc",
-        "src/core/lib/security/credentials/alts/check_gcp_environment_linux.cc",
-        "src/core/lib/security/credentials/alts/check_gcp_environment_no_op.cc",
-        "src/core/lib/security/credentials/alts/check_gcp_environment_windows.cc",
-        "src/core/lib/security/credentials/alts/grpc_alts_credentials_client_options.cc",
-        "src/core/lib/security/credentials/alts/grpc_alts_credentials_options.cc",
-        "src/core/lib/security/credentials/alts/grpc_alts_credentials_server_options.cc",
-        "src/core/tsi/alts/handshaker/alts_handshaker_service_api.cc",
-        "src/core/tsi/alts/handshaker/alts_handshaker_service_api_util.cc",
-        "src/core/tsi/alts/handshaker/transport_security_common_api.cc",
-    ],
-    local_include_dirs: [
-        "include",
-        "third_party/nanopb",
-    ],
-    static_libs: [
-        "alts_proto",
-        "gpr_base",
-        "grpc_base",
     ],
 }
 
@@ -1096,83 +997,13 @@ cc_library {
         "src/core/lib/surface/lame_client.cc",
     ],
     static_libs: [
-        "liblog",
-        "libz",
+    ],
+    whole_static_libs: [
         "gpr_base",
         "grpc_base_c",
         "grpc_trace",
-    ],
-    local_include_dirs: [
-        "include",
-    ],
-}
-
-cc_library {
-    name: "grpc_secure",
-    defaults: [
-        "grpc_defaults",
-    ],
-    srcs: [
-        "src/core/lib/http/httpcli_security_connector.cc",
-        "src/core/lib/security/context/security_context.cc",
-        "src/core/lib/security/credentials/alts/alts_credentials.cc",
-        "src/core/lib/security/credentials/composite/composite_credentials.cc",
-        "src/core/lib/security/credentials/credentials.cc",
-        "src/core/lib/security/credentials/credentials_metadata.cc",
-        "src/core/lib/security/credentials/fake/fake_credentials.cc",
-        "src/core/lib/security/credentials/google_default/credentials_generic.cc",
-        "src/core/lib/security/credentials/google_default/google_default_credentials.cc",
-        "src/core/lib/security/credentials/iam/iam_credentials.cc",
-        "src/core/lib/security/credentials/jwt/json_token.cc",
-        "src/core/lib/security/credentials/jwt/jwt_credentials.cc",
-        "src/core/lib/security/credentials/jwt/jwt_verifier.cc",
-        "src/core/lib/security/credentials/local/local_credentials.cc",
-        "src/core/lib/security/credentials/oauth2/oauth2_credentials.cc",
-        "src/core/lib/security/credentials/plugin/plugin_credentials.cc",
-        "src/core/lib/security/credentials/ssl/ssl_credentials.cc",
-        "src/core/lib/security/security_connector/alts_security_connector.cc",
-        "src/core/lib/security/security_connector/load_system_roots_fallback.cc",
-        "src/core/lib/security/security_connector/load_system_roots_linux.cc",
-        "src/core/lib/security/security_connector/local_security_connector.cc",
-        "src/core/lib/security/security_connector/security_connector.cc",
-        "src/core/lib/security/transport/client_auth_filter.cc",
-        "src/core/lib/security/transport/secure_endpoint.cc",
-        "src/core/lib/security/transport/security_handshaker.cc",
-        "src/core/lib/security/transport/server_auth_filter.cc",
-        "src/core/lib/security/transport/target_authority_table.cc",
-        "src/core/lib/security/transport/tsi_error.cc",
-        "src/core/lib/security/util/json_util.cc",
-        "src/core/lib/surface/init_secure.cc",
-    ],
-    static_libs: [
-        "gpr_base",
-        "grpc_base",
-        "grpc++_codegen_base_src",
-    ],
-    local_include_dirs: [
-        "include",
-        "third_party/nanopb",
-    ],
-}
-
-cc_library {
-    name: "grpc++",
-    defaults: [
-        "grpc_defaults",
-    ],
-    srcs: [
-        "src/cpp/client/insecure_credentials.cc",
-        "src/cpp/client/secure_credentials.cc",
-        "src/cpp/common/auth_property_iterator.cc",
-        "src/cpp/common/secure_auth_context.cc",
-        "src/cpp/common/secure_channel_arguments.cc",
-        "src/cpp/common/secure_create_auth_context.cc",
-        "src/cpp/server/insecure_server_credentials.cc",
-        "src/cpp/server/secure_server_credentials.cc",
-    ],
-    static_libs: [
-        "gpr_base",
-        "grpc++_codegen_base_src",
+        "liblog",
+        "libz",
     ],
     local_include_dirs: [
         "include",
@@ -1193,7 +1024,6 @@ cc_library {
         "census",
         "gpr_base",
         "grpc_base",
-        "grpc++_base",
         "grpc++_codegen_base_src",
         "grpc_base_c",
         "grpc_client_channel",
@@ -1222,6 +1052,9 @@ cc_library {
         "liblog",
         "libz",
         "nanopb",
+    ],
+    whole_static_libs: [
+        "grpc++_base",
     ],
     local_include_dirs: [
         "include",
