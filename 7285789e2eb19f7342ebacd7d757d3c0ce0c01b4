@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1f3c0f7_74f5c1de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1121403
+      },
+      "writtenOn": "2019-03-13T01:30:18Z",
+      "side": 1,
+      "message": "Since gRPC C++ is already on Android tree, this should be more like:\n\"Add build config for gRPC C++ libraries for Android\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "7285789e2eb19f7342ebacd7d757d3c0ce0c01b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f45c93c2_d1e31646",
+        "filename": "Android.bp",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1121403
+      },
+      "writtenOn": "2019-03-13T01:30:18Z",
+      "side": 1,
+      "message": "Why is this an include directory? Could we export this from protobuf?\n\nAlso this is a SRC folder, should we include anything from there?",
+      "range": {
+        "startLine": 29,
+        "startChar": 9,
+        "endLine": 29,
+        "endChar": 30
+      },
+      "revId": "7285789e2eb19f7342ebacd7d757d3c0ce0c01b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebde78cc_2b9f0e7c",
+        "filename": "Android.bp",
+        "patchSetId": 10
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1121403
+      },
+      "writtenOn": "2019-03-13T01:30:18Z",
+      "side": 1,
+      "message": "Should this be exported by nanopb?",
+      "range": {
+        "startLine": 870,
+        "startChar": 8,
+        "endLine": 870,
+        "endChar": 29
+      },
+      "revId": "7285789e2eb19f7342ebacd7d757d3c0ce0c01b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9f97146_04acf13f",
+        "filename": "Android.bp",
+        "patchSetId": 10
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1121403
+      },
+      "writtenOn": "2019-03-13T01:30:18Z",
+      "side": 1,
+      "message": "Do we need both?",
+      "range": {
+        "startLine": 970,
+        "startChar": 4,
+        "endLine": 975,
+        "endChar": 6
+      },
+      "revId": "7285789e2eb19f7342ebacd7d757d3c0ce0c01b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
