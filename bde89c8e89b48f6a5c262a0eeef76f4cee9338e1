@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09ce44f8_f3b065c2",
+        "filename": "Android.bp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2019-04-03T22:10:47Z",
+      "side": 1,
+      "message": "Can you run bpfmt against these files? I\u0027m pretty sure this isn\u0027t the canonical format.",
+      "revId": "bde89c8e89b48f6a5c262a0eeef76f4cee9338e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06196291_61009f94",
+        "filename": "Android.bp",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2019-04-03T22:10:47Z",
+      "side": 1,
+      "message": "Remove this, it hasn\u0027t done anything since before P",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "bde89c8e89b48f6a5c262a0eeef76f4cee9338e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e31b96ad_1368e4c7",
+        "filename": "test/Android.bp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2019-04-03T22:10:47Z",
+      "side": 1,
+      "message": "drop this file",
+      "revId": "bde89c8e89b48f6a5c262a0eeef76f4cee9338e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dee3eef_e2e62417",
+        "filename": "test/core/Android.bp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2019-04-03T22:10:47Z",
+      "side": 1,
+      "message": "drop this file",
+      "revId": "bde89c8e89b48f6a5c262a0eeef76f4cee9338e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "658004ce_cb604765",
+        "filename": "test/core/util/Android.bp",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2019-04-03T22:10:47Z",
+      "side": 1,
+      "message": "Can these not be exported by gpr_base?",
+      "revId": "bde89c8e89b48f6a5c262a0eeef76f4cee9338e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f55464f_8bd250dc",
+        "filename": "test/cpp/Android.bp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2019-04-03T22:10:47Z",
+      "side": 1,
+      "message": "drop this file",
+      "revId": "bde89c8e89b48f6a5c262a0eeef76f4cee9338e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa61a114_80d95da0",
+        "filename": "third_party/nanopb/Android.bp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2019-04-03T22:10:47Z",
+      "side": 1,
+      "message": "This shouldn\u0027t have even been imported. Use the same version the rest of android uses at external/nanopb-c",
+      "revId": "bde89c8e89b48f6a5c262a0eeef76f4cee9338e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
