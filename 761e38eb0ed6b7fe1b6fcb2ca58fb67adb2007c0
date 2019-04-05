@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33f9e185_a65e0dfc",
+        "filename": "Android.bp",
+        "patchSetId": 14
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-04-05T05:13:40Z",
+      "side": 1,
+      "message": "libraries should be libgrpc_plugin_support",
+      "range": {
+        "startLine": 12,
+        "startChar": 11,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "761e38eb0ed6b7fe1b6fcb2ca58fb67adb2007c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d37aae2b_b2892368",
+        "filename": "Android.bp",
+        "patchSetId": 14
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-04-05T05:13:40Z",
+      "side": 1,
+      "message": "This would be more readable if you put the single element lists on a single line:\n\n    defaults: [\"grpc_defaults\"],",
+      "revId": "761e38eb0ed6b7fe1b6fcb2ca58fb67adb2007c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9a51f52_8483a536",
+        "filename": "Android.bp",
+        "patchSetId": 14
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-04-05T05:13:40Z",
+      "side": 1,
+      "message": "If this is the plugin that protoc will use, they are generally named something like \"protoc-gen-*\"",
+      "range": {
+        "startLine": 29,
+        "startChar": 11,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "761e38eb0ed6b7fe1b6fcb2ca58fb67adb2007c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0825952_6ffbb9a5",
+        "filename": "Android.bp",
+        "patchSetId": 14
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-04-05T05:13:40Z",
+      "side": 1,
+      "message": "What does \"unsecure\" mean in this context?  Can you leave a comment here?",
+      "revId": "761e38eb0ed6b7fe1b6fcb2ca58fb67adb2007c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d08f7485_8e859829",
+        "filename": "test/cpp/common/Android.bp",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-04-05T05:13:40Z",
+      "side": 1,
+      "message": "You shouldn\u0027t need include_dirs here, export whatever includes you need using export_include_dirs in grpc++_unsecure.",
+      "revId": "761e38eb0ed6b7fe1b6fcb2ca58fb67adb2007c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f49d42c_5b0a4289",
+        "filename": "third_party/address_sorting/Android.bp",
+        "patchSetId": 14
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-04-05T05:13:40Z",
+      "side": 1,
+      "message": "libraries should be \"libaddress_sorting\"",
+      "range": {
+        "startLine": 2,
+        "startChar": 11,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "761e38eb0ed6b7fe1b6fcb2ca58fb67adb2007c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
