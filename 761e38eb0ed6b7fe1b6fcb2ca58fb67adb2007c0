@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fe4b2405_bf1f37a8",
+        "filename": "Android.bp",
+        "patchSetId": 14
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1220282
+      },
+      "writtenOn": "2019-04-05T06:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33f9e185_a65e0dfc",
+      "range": {
+        "startLine": 12,
+        "startChar": 11,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "761e38eb0ed6b7fe1b6fcb2ca58fb67adb2007c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d37aae2b_b2892368",
         "filename": "Android.bp",
         "patchSetId": 14
@@ -39,6 +63,24 @@
       "revId": "761e38eb0ed6b7fe1b6fcb2ca58fb67adb2007c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d98f2e2f_08d96245",
+        "filename": "Android.bp",
+        "patchSetId": 14
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1220282
+      },
+      "writtenOn": "2019-04-05T06:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d37aae2b_b2892368",
+      "revId": "761e38eb0ed6b7fe1b6fcb2ca58fb67adb2007c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "d3f4216e_41ad6c21",
+        "filename": "Android.bp",
+        "patchSetId": 14
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1220282
+      },
+      "writtenOn": "2019-04-05T06:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9a51f52_8483a536",
+      "range": {
+        "startLine": 29,
+        "startChar": 11,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "761e38eb0ed6b7fe1b6fcb2ca58fb67adb2007c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0825952_6ffbb9a5",
         "filename": "Android.bp",
         "patchSetId": 14
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "37c1ec08_ec25d7a5",
+        "filename": "Android.bp",
+        "patchSetId": 14
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1220282
+      },
+      "writtenOn": "2019-04-05T06:02:06Z",
+      "side": 1,
+      "message": "Done\n\nUnsecure means without http encryption or authentication.",
+      "parentUuid": "b0825952_6ffbb9a5",
+      "revId": "761e38eb0ed6b7fe1b6fcb2ca58fb67adb2007c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d08f7485_8e859829",
         "filename": "test/cpp/common/Android.bp",
         "patchSetId": 14
@@ -96,6 +180,24 @@
       "revId": "761e38eb0ed6b7fe1b6fcb2ca58fb67adb2007c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11d51212_bda83419",
+        "filename": "test/cpp/common/Android.bp",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1220282
+      },
+      "writtenOn": "2019-04-05T06:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d08f7485_8e859829",
+      "revId": "761e38eb0ed6b7fe1b6fcb2ca58fb67adb2007c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -119,6 +221,30 @@
       "revId": "761e38eb0ed6b7fe1b6fcb2ca58fb67adb2007c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a3fdcb1_e92ad962",
+        "filename": "third_party/address_sorting/Android.bp",
+        "patchSetId": 14
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1220282
+      },
+      "writtenOn": "2019-04-05T06:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f49d42c_5b0a4289",
+      "range": {
+        "startLine": 2,
+        "startChar": 11,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "761e38eb0ed6b7fe1b6fcb2ca58fb67adb2007c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
