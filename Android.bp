@@ -19,7 +19,7 @@ cc_library_host_static {
         "include",
     ],
     shared_libs: [
-        "libprotobuf-cpp-lite",
+        "libprotobuf-cpp-full",
     ],
 }
 
@@ -36,8 +36,8 @@ cc_binary_host {
         "libgrpc_plugin_support",
     ],
     shared_libs: [
+        "libprotobuf-cpp-full",
         "libprotoc",
-        "libprotobuf-cpp-lite",
     ],
 }
 
@@ -54,8 +54,8 @@ cc_binary_host {
         "libgrpc_plugin_support",
     ],
     shared_libs: [
+        "libprotobuf-cpp-full",
         "libprotoc",
-        "libprotobuf-cpp-lite",
     ],
 }
 
