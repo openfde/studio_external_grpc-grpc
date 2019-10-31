@@ -4,6 +4,7 @@ cc_defaults {
         "-Wno-unused-parameter",
         "-Wno-implicit-fallthrough",
         "-Wno-unused-result",
+        "-Wno-implicit-int-float-conversion",
     ],
     host_supported: true,
 }
