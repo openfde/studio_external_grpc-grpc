@@ -3,6 +3,7 @@ cc_defaults {
     cflags: [
         "-Wno-unused-parameter",
         "-Wno-unused-result",
+        "-Wno-implicit-int-float-conversion",
     ],
     cppflags: [
         "-Wno-implicit-fallthrough",
