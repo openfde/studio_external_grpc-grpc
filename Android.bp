@@ -2,8 +2,10 @@ cc_defaults {
     name: "grpc_defaults",
     cflags: [
         "-Wno-unused-parameter",
-        "-Wno-implicit-fallthrough",
         "-Wno-unused-result",
+    ],
+    cppflags: [
+        "-Wno-implicit-fallthrough",
     ],
     host_supported: true,
 }
