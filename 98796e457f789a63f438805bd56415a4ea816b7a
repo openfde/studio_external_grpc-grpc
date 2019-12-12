@@ -22,6 +22,29 @@
       "revId": "98796e457f789a63f438805bd56415a4ea816b7a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa97bc06_9b833faa",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1451494
+      },
+      "writtenOn": "2019-12-12T15:04:36Z",
+      "side": 1,
+      "message": "FYI: avbtool is only py2 compatible. IMO enabling this here in the module will not be an issue.",
+      "range": {
+        "startLine": 908,
+        "startChar": 0,
+        "endLine": 908,
+        "endChar": 18
+      },
+      "revId": "98796e457f789a63f438805bd56415a4ea816b7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
