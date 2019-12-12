@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "289df327_d7be264a",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1451494
+      },
+      "writtenOn": "2019-12-12T15:02:49Z",
+      "side": 1,
+      "message": "Pls use space for formating.",
+      "range": {
+        "startLine": 905,
+        "startChar": 0,
+        "endLine": 905,
+        "endChar": 18
+      },
+      "revId": "98796e457f789a63f438805bd56415a4ea816b7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
