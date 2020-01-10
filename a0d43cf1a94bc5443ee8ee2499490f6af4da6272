@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2cc3288e_4efa6b95",
+        "filename": "src/core/ext/filters/client_channel/parse_address.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2020-01-10T22:13:14Z",
+      "side": 1,
+      "message": "nit: could this go on one line? or would it be too long?",
+      "range": {
+        "startLine": 78,
+        "startChar": 67,
+        "endLine": 80,
+        "endChar": 3
+      },
+      "revId": "a0d43cf1a94bc5443ee8ee2499490f6af4da6272",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f7a66a4_face75a5",
+        "filename": "src/core/lib/iomgr/sockaddr_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2020-01-10T22:13:14Z",
+      "side": 1,
+      "message": "nit: It\u0027s not that the implementation is unknown; it\u0027s that vsock support is missing really",
+      "range": {
+        "startLine": 279,
+        "startChar": 26,
+        "endLine": 279,
+        "endChar": 54
+      },
+      "revId": "a0d43cf1a94bc5443ee8ee2499490f6af4da6272",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e72838e8_f01f042f",
+        "filename": "src/core/lib/iomgr/sockaddr_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2020-01-10T22:13:14Z",
+      "side": 1,
+      "message": "nit same as above; it\u0027s missing, not unknown",
+      "range": {
+        "startLine": 314,
+        "startChar": 26,
+        "endLine": 314,
+        "endChar": 54
+      },
+      "revId": "a0d43cf1a94bc5443ee8ee2499490f6af4da6272",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a740189_a0cedf09",
+        "filename": "src/core/lib/iomgr/tcp_client_posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2020-01-10T22:13:14Z",
+      "side": 1,
+      "message": "nit: should we have a helper function that is\n\n    grpx_is_local_socket(addr) \u003d\u003d is_unix || is_vsock ?\n\nI see you use that pattern a few times here and below, so maybe it\u0027s worth giving this concept a name",
+      "range": {
+        "startLine": 76,
+        "startChar": 7,
+        "endLine": 76,
+        "endChar": 50
+      },
+      "revId": "a0d43cf1a94bc5443ee8ee2499490f6af4da6272",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ba01fa1_e29da699",
+        "filename": "src/core/lib/iomgr/unix_sockets_posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2020-01-10T22:13:14Z",
+      "side": 1,
+      "message": "This is zero allocating right? We had a bug a while back where the kernel would reject the socket address if some hidden undocumented field wasn\u0027t zeroed out",
+      "range": {
+        "startLine": 85,
+        "startChar": 6,
+        "endLine": 85,
+        "endChar": 16
+      },
+      "revId": "a0d43cf1a94bc5443ee8ee2499490f6af4da6272",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
