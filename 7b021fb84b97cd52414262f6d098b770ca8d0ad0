@@ -1,0 +1,10 @@
+Verified+1: Hao Chen <chenhaosjtuacm@google.com>
+Autosubmit+1: Hao Chen <chenhaosjtuacm@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Code-Review+2: Enrico Granata <egranata@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Fri, 07 Feb 2020 19:58:08 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/grpc-grpc/+/1227778
+Project: platform/external/grpc-grpc
+Branch: refs/heads/master
