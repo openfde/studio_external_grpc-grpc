@@ -126,6 +126,10 @@
   set(_gRPC_ADDRESS_SORTING_INCLUDE_DIR "<%text>${_gRPC_ROOT}/third_party/address_sorting/include</%text>")
   set(_gRPC_NANOPB_INCLUDE_DIR "<%text>${_gRPC_ROOT}/third_party/nanopb</%text>")
   set(_gRPC_PROTOBUF_INCLUDE_DIR "<%text>${ANDROID_QEMU2_TOP_DIR}/../protobuf</%text>;<%text>${ANDROID_QEMU2_TOP_DIR}/../protobuf/src</%text>")
+  set(UPB_ROOT_DIR <%text>${_gRPC_ROOT}/third_party/upb</%text>)
+  set(_gRPC_UPB_INCLUDE_DIR <%text>"${UPB_ROOT_DIR}"</%text>)
+  set(_gRPC_UPB_GRPC_GENERATED_DIR <%text>"${_gRPC_ROOT}/src/core/ext/upb-generated"</%text>)
+  set(_gRPC_UPB_LIBRARIES upb)
 
   if(_gRPC_PLATFORM_MAC)
     set(_gRPC_ALLTARGETS_LIBRARIES  m pthread)
@@ -270,15 +274,18 @@
   target_include_directories(${lib.name}
     PUBLIC  <%text>${_gRPC_ROOT}/include</%text>
     PRIVATE <%text>${_gRPC_ROOT}</%text>
-    PRIVATE <%text>${_gRPC_SSL_INCLUDE_DIR}</%text>
-    PRIVATE <%text>${_gRPC_BENCHMARK_INCLUDE_DIR}</%text>
-    PRIVATE <%text>${_gRPC_CARES_INCLUDE_DIR}</%text>
-    PRIVATE <%text>${_gRPC_GFLAGS_INCLUDE_DIR}</%text>
-    PRIVATE <%text>${_gRPC_PROTOBUF_INCLUDE_DIR}</%text>
-    PRIVATE <%text>${_gRPC_NANOPB_INCLUDE_DIR}</%text>
-    PRIVATE <%text>${_gRPC_ADDRESS_SORTING_INCLUDE_DIR}</%text>
+    <%text>${_gRPC_SSL_INCLUDE_DIR}</%text>
+    <%text>${_gRPC_BENCHMARK_INCLUDE_DIR}</%text>
+    <%text>${_gRPC_UPB_GENERATED_DIR}</%text>
+    <%text>${_gRPC_UPB_GRPC_GENERATED_DIR}</%text>
+    <%text>${_gRPC_UPB_INCLUDE_DIR}</%text>
+    <%text>${_gRPC_CARES_INCLUDE_DIR}</%text>
+    <%text>${_gRPC_GFLAGS_INCLUDE_DIR}</%text>
+    <%text>${_gRPC_PROTOBUF_INCLUDE_DIR}</%text>
+    <%text>${_gRPC_NANOPB_INCLUDE_DIR}</%text>
+    <%text>${_gRPC_ADDRESS_SORTING_INCLUDE_DIR}</%text>
   % if lib.language == 'c++':
-    PRIVATE <%text>${_gRPC_PROTO_GENS_DIR}</%text>
+    <%text>${_gRPC_PROTO_GENS_DIR}</%text>
   % endif
   )
 
