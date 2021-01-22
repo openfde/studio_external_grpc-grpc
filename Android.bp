@@ -1,3 +1,14 @@
+package {
+    default_applicable_licenses: ["external_grpc-grpc_license"],
+}
+
+license {
+    name: "external_grpc-grpc_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-Apache-2.0","SPDX-license-identifier-BSD","SPDX-license-identifier-ISC","SPDX-license-identifier-MIT","SPDX-license-identifier-Zlib","legacy_unencumbered"],
+    license_text: ["LICENSE","NOTICE.txt"],
+}
+
 cc_defaults {
     name: "grpc_defaults",
     cflags: [
