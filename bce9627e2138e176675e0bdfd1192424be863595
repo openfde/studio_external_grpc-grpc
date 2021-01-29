@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03ef69f8_47bf2f84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359095
+      },
+      "writtenOn": "2021-01-29T09:34:16Z",
+      "side": 1,
+      "message": "Dash, do we care about the contents of .pem files for certificates?\n\nPTAL",
+      "revId": "bce9627e2138e176675e0bdfd1192424be863595",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
