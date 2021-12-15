@@ -45,6 +45,7 @@ cc_defaults {
         "-Wno-unused-parameter",
         "-Wno-implicit-fallthrough",
         "-Wno-unused-result",
+        "-Wno-string-concatenation",
     ],
     host_supported: true,
     vendor_available: true,
