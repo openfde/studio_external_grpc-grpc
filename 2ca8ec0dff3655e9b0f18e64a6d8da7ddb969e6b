@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c05077ee_868cf071",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2022-02-02T01:24:15Z",
+      "side": 1,
+      "message": "This should be OK because libz is part of NDK.",
+      "revId": "2ca8ec0dff3655e9b0f18e64a6d8da7ddb969e6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
