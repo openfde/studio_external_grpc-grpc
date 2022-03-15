@@ -15,6 +15,10 @@
 set(UPB_ROOT_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../third_party/upb)
 
 set(_gRPC_UPB_INCLUDE_DIR "${UPB_ROOT_DIR}")
+<<<<<<< HEAD   (40b994 Merge changes Ie555b16c,I4c5e45b6 into emu-master-dev)
 set(_gRPC_UPB_GRPC_GENERATED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src/core/ext/upb-generated")
+=======
+set(_gRPC_UPB_GRPC_GENERATED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src/core/ext/upb-generated" "${CMAKE_CURRENT_SOURCE_DIR}/src/core/ext/upbdefs-generated")
+>>>>>>> BRANCH (ba06ee Bump to v1.44.0 dev (#28248))
 
 set(_gRPC_UPB_LIBRARIES upb)
