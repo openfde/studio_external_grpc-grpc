@@ -1197,17 +1197,69 @@ cc_library_shared {
     ],
 }
 
+cc_library_host_shared {
+    name: "cygrpc",
+    include_dirs: [
+        "external/python/cpython3/Include",
+    ],
+    srcs: [
+         "cygrpc.cpp"
+    ],
+    static_libs: [
+        "libgrpc",
+    ],
+    shared_libs: [
+        "liblog",
+        "libcrypto",
+        "libssl",
+    ],
+    cflags: [
+        "-Wno-deprecated-declarations",
+        "-Wno-unused-parameter",
+    ],
+    stl: "libc++_static",
+    allow_undefined_symbols: true,
+    enabled: false,
+    target: {
+        linux_glibc_x86_64: {
+            include_dirs: [
+                "external/python/cpython3/android/linux_x86_64/pyconfig"
+            ],
+            enabled: true
+        }
+    }
+}
+
+filegroup {
+    name: "py-grpc-srcs",
+    srcs: ["src/python/grpcio/grpc/**/*.py"],
+    path: "src/python/grpcio/grpc",
+}
+
+python_library_host {
+    name: "py-grpc-cython",
+    srcs: [":cygrpc"],
+    pkg_path: "grpc/_cython",
+}
+
 // gRPC python library target
 python_library_host {
     name: "py-grpc",
-    srcs: ["src/python/**/*.py"],
-    version: {
-        py2: {
-            enabled: true,
-        },
-        py3: {
-            enabled: true,
-        },
-    },
+    required: ["cygrpc"],
+    srcs: [
+        ":py-grpc-srcs",
+    ],
+    libs: [
+        "py-six",
+        "py-setuptools",
+        "py-grpc-cython",
+    ],
     pkg_path: "grpc",
+}
+
+python_binary_host {
+    name: "grpc-test",
+    main: "test.py",
+    srcs: ["test.py"],
+    libs: ["py-grpc"]
 }
