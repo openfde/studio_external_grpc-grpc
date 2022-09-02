@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dc6fcb9_b5c3cf4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2022-09-02T17:26:19Z",
+      "side": 1,
+      "message": "Without this we won\u0027t be able to pass cts verifier.",
+      "revId": "9e5d043f55fde97a0826f30e56a6a2e3e015a59c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
