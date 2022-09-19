@@ -273,7 +273,7 @@ file(MAKE_DIRECTORY ${_gRPC_PROTO_GENS_DIR})
 function(protobuf_generate_grpc_cpp)
   # Parse arguments
   set(options)
-  set(oneValueArgs SOURCE_DIR OUTPUT_DIR GENERATED INCLUDES)
+  set(oneValueArgs SOURCE_DIR OUTPUT_DIR GENERATED INCLUDES EXPORT_MACRO)
   set(multiValueArgs SOURCES)
   cmake_parse_arguments(grpc "${options}"
                              "${oneValueArgs}"
@@ -331,6 +331,10 @@ function(protobuf_generate_grpc_cpp)
   endforeach()
   if (grpc_GENERATED)
     set(${grpc_GENERATED} "${GRPC_PROTO_GEN}" PARENT_SCOPE)
+  endif()
+  if(protobuf_generate_grpc_cpp_EXPORT_MACRO)
+    set(_dll_export_decl
+        "dllexport_decl=${protobuf_generate_grpc_cpp_EXPORT_MACRO}:")
   endif()
 endfunction()
 

@@ -365,6 +365,10 @@
     if (grpc_GENERATED)
       <%text>set(${grpc_GENERATED} "${GRPC_PROTO_GEN}" PARENT_SCOPE)</%text>
     endif()
+    if(protobuf_generate_grpc_cpp_EXPORT_MACRO)
+      <%text>set(_dll_export_decl
+        "dllexport_decl=${protobuf_generate_grpc_cpp_EXPORT_MACRO}:")</%text>
+  endif()
   endfunction()
 
   <%
