@@ -332,6 +332,10 @@ function(protobuf_generate_grpc_cpp)
   if (grpc_GENERATED)
     set(${grpc_GENERATED} "${GRPC_PROTO_GEN}" PARENT_SCOPE)
   endif()
+  if(protobuf_generate_grpc_cpp_EXPORT_MACRO)
+    set(_dll_export_decl
+        "dllexport_decl=${protobuf_generate_grpc_cpp_EXPORT_MACRO}:")
+  endif()
 endfunction()
 
 
