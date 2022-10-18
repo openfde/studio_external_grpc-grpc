@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee895e3a_a0d83f35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010056
+      },
+      "writtenOn": "2022-10-18T21:01:40Z",
+      "side": 1,
+      "message": "Let\u0027s just disable this project from running clang-tidy if their definitions aren\u0027t good enough to pass with recent clang-tidy (and they aren\u0027t).",
+      "revId": "71332625750e50450e2bbe19daec39dd65d74a8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
