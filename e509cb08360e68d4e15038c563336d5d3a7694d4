@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03c087f6_ac0c147a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2022-12-20T06:50:27Z",
+      "side": 1,
+      "message": "I see the same change in upstream. https://github.com/grpc/grpc/commit/d55ef6cc03eb9c5460618167d51de7fe1f99dba3",
+      "revId": "e509cb08360e68d4e15038c563336d5d3a7694d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
