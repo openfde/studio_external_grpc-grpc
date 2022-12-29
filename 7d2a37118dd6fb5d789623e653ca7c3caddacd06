@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f44aa78e_57aeace7",
+        "filename": "Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-12-29T09:02:16Z",
+      "side": 1,
+      "message": "-I(--proto-path) is required to indicate root path for proto files, I think. And it turns out that `external/protobuf/src` isn\u0027t necessary. So, replace external/grpc-grpc to $(moduleDir) to avoid hardcoded value, and removed unnecessary -I",
+      "parentUuid": "522fbf41_ccfb3aad",
+      "range": {
+        "startLine": 176,
+        "startChar": 30,
+        "endLine": 176,
+        "endChar": 74
+      },
+      "revId": "7d2a37118dd6fb5d789623e653ca7c3caddacd06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ccfda05_0349fdd4",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "143b5803_7694da58",
+        "filename": "Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-12-29T09:02:16Z",
+      "side": 1,
+      "message": "error: external/grpc-grpc/Android.bp:212:9: module \"grpc_cli_libs\" variant \"linux_glibc_x86_64_static\": srcs: Header file out/soong/.intermediates/external/grpc-grpc/reflection_proto_cc/gen/src/proto/grpc/reflection/v1alpha/reflection.grpc.pb.h is not supported, instead use export_include_dirs or local_include_dirs.\n\n\nbecause `generated_sources` only accepts source files, not header files, we need to run protoc twice.(one for sources the other for headers)",
+      "parentUuid": "6ccfda05_0349fdd4",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 6
+      },
+      "revId": "7d2a37118dd6fb5d789623e653ca7c3caddacd06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "756394c9_8de19b44",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-12-20T15:21:19Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 192,
+        "startChar": 29,
+        "endLine": 192,
+        "endChar": 74
+      },
+      "revId": "7d2a37118dd6fb5d789623e653ca7c3caddacd06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e53edfe1_fff030f6",
+        "filename": "Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-12-29T09:02:16Z",
+      "side": 1,
+      "message": "-I(--proto-path) is required to indicate root path for proto files, I think. And it turns out that `external/protobuf/src` isn\u0027t necessary. So, replace external/grpc-grpc to $(moduleDir) to avoid hardcoded value, and removed unnecessary -I",
+      "parentUuid": "756394c9_8de19b44",
       "range": {
         "startLine": 192,
         "startChar": 29,
