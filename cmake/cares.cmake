@@ -18,7 +18,15 @@ if("${gRPC_CARES_PROVIDER}" STREQUAL "module")
   endif()
   set(CARES_SHARED OFF CACHE BOOL "disable shared library")
   set(CARES_STATIC ON CACHE BOOL "link cares statically")
+<<<<<<< HEAD   (a3b32e Add test_config_cc into grpc_cli_libs)
   add_subdirectory(${CARES_ROOT_DIR} third_party/cares/cares)
+=======
+  if(gRPC_BACKWARDS_COMPATIBILITY_MODE)
+    # See https://github.com/grpc/grpc/issues/17255
+    set(HAVE_LIBNSL OFF CACHE BOOL "avoid cares dependency on libnsl")
+  endif()
+  add_subdirectory(third_party/cares/cares)
+>>>>>>> BRANCH (2d58dd Merge pull request #17523 from jtattermusch/cherry_pick_1752)
 
   if(TARGET c-ares)
     set(_gRPC_CARES_LIBRARIES c-ares)
