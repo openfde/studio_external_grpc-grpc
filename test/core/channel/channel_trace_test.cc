@@ -1,42 +1,38 @@
-/*
- *
- * Copyright 2017 gRPC authors.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- *
- */
-
-#include <stdlib.h>
-#include <string.h>
-
-#include <gtest/gtest.h>
-
-#include <grpc/support/alloc.h>
-#include <grpc/support/log.h>
+//
+//
+// Copyright 2017 gRPC authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+//
 
 #include "src/core/lib/channel/channel_trace.h"
-#include "src/core/lib/channel/channelz.h"
-#include "src/core/lib/channel/channelz_registry.h"
-#include "src/core/lib/gpr/useful.h"
-#include "src/core/lib/iomgr/exec_ctx.h"
-#include "src/core/lib/json/json.h"
-#include "src/core/lib/surface/channel.h"
-
-#include "test/core/util/test_config.h"
-#include "test/cpp/util/channel_trace_proto_helper.h"
 
 #include <stdlib.h>
-#include <string.h>
+
+#include <string>
+
+#include "gtest/gtest.h"
+
+#include <grpc/grpc.h>
+#include <grpc/grpc_security.h>
+
+#include "src/core/lib/channel/channel_args.h"
+#include "src/core/lib/channel/channelz.h"
+#include "src/core/lib/iomgr/exec_ctx.h"
+#include "src/core/lib/json/json.h"
+#include "test/core/util/test_config.h"
+#include "test/cpp/util/channel_trace_proto_helper.h"
 
 namespace grpc_core {
 namespace channelz {
@@ -56,44 +52,28 @@ size_t GetSizeofTraceEvent() { return sizeof(ChannelTrace::TraceEvent); }
 
 namespace {
 
-grpc_json* GetJsonChild(grpc_json* parent, const char* key) {
-  EXPECT_NE(parent, nullptr);
-  for (grpc_json* child = parent->child; child != nullptr;
-       child = child->next) {
-    if (child->key != nullptr && strcmp(child->key, key) == 0) return child;
+void ValidateJsonArraySize(const Json& array, size_t expected) {
+  if (expected == 0) {
+    ASSERT_EQ(array.type(), Json::Type::JSON_NULL);
+  } else {
+    ASSERT_EQ(array.type(), Json::Type::ARRAY);
+    EXPECT_EQ(array.array_value().size(), expected);
   }
-  return nullptr;
 }
 
-void ValidateJsonArraySize(grpc_json* json, const char* key,
-                           size_t expected_size) {
-  grpc_json* arr = GetJsonChild(json, key);
-  // the events array should not be present if there are no events.
-  if (expected_size == 0) {
-    EXPECT_EQ(arr, nullptr);
-    return;
-  }
-  ASSERT_NE(arr, nullptr);
-  ASSERT_EQ(arr->type, GRPC_JSON_ARRAY);
-  size_t count = 0;
-  for (grpc_json* child = arr->child; child != nullptr; child = child->next) {
-    ++count;
-  }
-  ASSERT_EQ(count, expected_size);
-}
-
-void ValidateChannelTraceData(grpc_json* json,
+void ValidateChannelTraceData(const Json& json,
                               size_t num_events_logged_expected,
                               size_t actual_num_events_expected) {
-  ASSERT_NE(json, nullptr);
-  grpc_json* num_events_logged_json = GetJsonChild(json, "numEventsLogged");
-  ASSERT_NE(num_events_logged_json, nullptr);
-  grpc_json* start_time = GetJsonChild(json, "creationTimestamp");
-  ASSERT_NE(start_time, nullptr);
-  size_t num_events_logged =
-      (size_t)strtol(num_events_logged_json->value, nullptr, 0);
+  ASSERT_EQ(json.type(), Json::Type::OBJECT);
+  Json::Object object = json.object_value();
+  Json& num_events_logged_json = object["numEventsLogged"];
+  ASSERT_EQ(num_events_logged_json.type(), Json::Type::STRING);
+  size_t num_events_logged = static_cast<size_t>(
+      strtol(num_events_logged_json.string_value().c_str(), nullptr, 0));
   ASSERT_EQ(num_events_logged, num_events_logged_expected);
-  ValidateJsonArraySize(json, "events", actual_num_events_expected);
+  Json& start_time_json = object["creationTimestamp"];
+  ASSERT_EQ(start_time_json.type(), Json::Type::STRING);
+  ValidateJsonArraySize(object["events"], actual_num_events_expected);
 }
 
 void AddSimpleTrace(ChannelTrace* tracer) {
@@ -104,15 +84,11 @@ void AddSimpleTrace(ChannelTrace* tracer) {
 // checks for the existence of all the required members of the tracer.
 void ValidateChannelTraceCustom(ChannelTrace* tracer, size_t num_events_logged,
                                 size_t num_events_expected) {
-  grpc_json* json = tracer->RenderJson();
-  EXPECT_NE(json, nullptr);
-  char* json_str = grpc_json_dump_to_string(json, 0);
-  grpc_json_destroy(json);
-  grpc::testing::ValidateChannelTraceProtoJsonTranslation(json_str);
-  grpc_json* parsed_json = grpc_json_parse_string(json_str);
-  ValidateChannelTraceData(parsed_json, num_events_logged, num_events_expected);
-  grpc_json_destroy(parsed_json);
-  gpr_free(json_str);
+  Json json = tracer->RenderJson();
+  ASSERT_EQ(json.type(), Json::Type::OBJECT);
+  std::string json_str = json.Dump();
+  grpc::testing::ValidateChannelTraceProtoJsonTranslation(json_str.c_str());
+  ValidateChannelTraceData(json, num_events_logged, num_events_expected);
 }
 
 void ValidateChannelTrace(ChannelTrace* tracer, size_t num_events_logged) {
@@ -121,13 +97,14 @@ void ValidateChannelTrace(ChannelTrace* tracer, size_t num_events_logged) {
 
 class ChannelFixture {
  public:
-  ChannelFixture(int max_tracer_event_memory) {
+  explicit ChannelFixture(int max_tracer_event_memory) {
     grpc_arg client_a = grpc_channel_arg_integer_create(
         const_cast<char*>(GRPC_ARG_MAX_CHANNEL_TRACE_EVENT_MEMORY_PER_NODE),
         max_tracer_event_memory);
     grpc_channel_args client_args = {1, &client_a};
-    channel_ =
-        grpc_insecure_channel_create("fake_target", &client_args, nullptr);
+    grpc_channel_credentials* creds = grpc_insecure_credentials_create();
+    channel_ = grpc_channel_create("fake_target", creds, &client_args);
+    grpc_channel_credentials_release(creds);
   }
 
   ~ChannelFixture() { grpc_channel_destroy(channel_); }
@@ -145,7 +122,7 @@ const int kEventListMemoryLimit = 1024 * 1024;
 // Tests basic ChannelTrace functionality like construction, adding trace, and
 // lookups by uuid.
 TEST(ChannelTracerTest, BasicTest) {
-  grpc_core::ExecCtx exec_ctx;
+  ExecCtx exec_ctx;
   ChannelTrace tracer(kEventListMemoryLimit);
   AddSimpleTrace(&tracer);
   AddSimpleTrace(&tracer);
@@ -168,13 +145,13 @@ TEST(ChannelTracerTest, BasicTest) {
 // subchannles. This exercises the ref/unref patterns since the parent tracer
 // and this function will both hold refs to the subchannel.
 TEST(ChannelTracerTest, ComplexTest) {
-  grpc_core::ExecCtx exec_ctx;
+  ExecCtx exec_ctx;
   ChannelTrace tracer(kEventListMemoryLimit);
   AddSimpleTrace(&tracer);
   AddSimpleTrace(&tracer);
   ChannelFixture channel1(kEventListMemoryLimit);
-  RefCountedPtr<ChannelNode> sc1 = MakeRefCounted<ChannelNode>(
-      channel1.channel(), kEventListMemoryLimit, true);
+  RefCountedPtr<ChannelNode> sc1 =
+      MakeRefCounted<ChannelNode>("fake_target", kEventListMemoryLimit, 0);
   ChannelNodePeer sc1_peer(sc1.get());
   tracer.AddTraceEventWithReference(
       ChannelTrace::Severity::Info,
@@ -192,8 +169,8 @@ TEST(ChannelTracerTest, ComplexTest) {
   AddSimpleTrace(&tracer);
   ValidateChannelTrace(&tracer, 5);
   ChannelFixture channel2(kEventListMemoryLimit);
-  RefCountedPtr<ChannelNode> sc2 = MakeRefCounted<ChannelNode>(
-      channel2.channel(), kEventListMemoryLimit, true);
+  RefCountedPtr<ChannelNode> sc2 =
+      MakeRefCounted<ChannelNode>("fake_target", kEventListMemoryLimit, 0);
   tracer.AddTraceEventWithReference(
       ChannelTrace::Severity::Info,
       grpc_slice_from_static_string("LB channel two created"), sc2);
@@ -215,14 +192,14 @@ TEST(ChannelTracerTest, ComplexTest) {
 // have connections. Ensures that everything lives as long as it should then
 // gets deleted.
 TEST(ChannelTracerTest, TestNesting) {
-  grpc_core::ExecCtx exec_ctx;
+  ExecCtx exec_ctx;
   ChannelTrace tracer(kEventListMemoryLimit);
   AddSimpleTrace(&tracer);
   AddSimpleTrace(&tracer);
   ValidateChannelTrace(&tracer, 2);
   ChannelFixture channel1(kEventListMemoryLimit);
-  RefCountedPtr<ChannelNode> sc1 = MakeRefCounted<ChannelNode>(
-      channel1.channel(), kEventListMemoryLimit, true);
+  RefCountedPtr<ChannelNode> sc1 =
+      MakeRefCounted<ChannelNode>("fake_target", kEventListMemoryLimit, 0);
   ChannelNodePeer sc1_peer(sc1.get());
   tracer.AddTraceEventWithReference(
       ChannelTrace::Severity::Info,
@@ -230,8 +207,8 @@ TEST(ChannelTracerTest, TestNesting) {
   ValidateChannelTrace(&tracer, 3);
   AddSimpleTrace(sc1_peer.trace());
   ChannelFixture channel2(kEventListMemoryLimit);
-  RefCountedPtr<ChannelNode> conn1 = MakeRefCounted<ChannelNode>(
-      channel2.channel(), kEventListMemoryLimit, true);
+  RefCountedPtr<ChannelNode> conn1 =
+      MakeRefCounted<ChannelNode>("fake_target", kEventListMemoryLimit, 0);
   ChannelNodePeer conn1_peer(conn1.get());
   // nesting one level deeper.
   sc1_peer.trace()->AddTraceEventWithReference(
@@ -244,8 +221,8 @@ TEST(ChannelTracerTest, TestNesting) {
   ValidateChannelTrace(&tracer, 5);
   ValidateChannelTrace(conn1_peer.trace(), 1);
   ChannelFixture channel3(kEventListMemoryLimit);
-  RefCountedPtr<ChannelNode> sc2 = MakeRefCounted<ChannelNode>(
-      channel3.channel(), kEventListMemoryLimit, true);
+  RefCountedPtr<ChannelNode> sc2 =
+      MakeRefCounted<ChannelNode>("fake_target", kEventListMemoryLimit, 0);
   tracer.AddTraceEventWithReference(
       ChannelTrace::Severity::Info,
       grpc_slice_from_static_string("subchannel two created"), sc2);
@@ -262,7 +239,7 @@ TEST(ChannelTracerTest, TestNesting) {
 }
 
 TEST(ChannelTracerTest, TestSmallMemoryLimit) {
-  grpc_core::ExecCtx exec_ctx;
+  ExecCtx exec_ctx;
   // doesn't make sense, but serves a testing purpose for the channel tracing
   // bookkeeping. All tracing events added should will get immediately garbage
   // collected.
@@ -286,7 +263,7 @@ TEST(ChannelTracerTest, TestSmallMemoryLimit) {
 }
 
 TEST(ChannelTracerTest, TestEviction) {
-  grpc_core::ExecCtx exec_ctx;
+  ExecCtx exec_ctx;
   const int kTraceEventSize = GetSizeofTraceEvent();
   const int kNumEvents = 5;
   ChannelTrace tracer(kTraceEventSize * kNumEvents);
@@ -303,7 +280,7 @@ TEST(ChannelTracerTest, TestEviction) {
 }
 
 TEST(ChannelTracerTest, TestMultipleEviction) {
-  grpc_core::ExecCtx exec_ctx;
+  ExecCtx exec_ctx;
   const int kTraceEventSize = GetSizeofTraceEvent();
   const int kNumEvents = 5;
   ChannelTrace tracer(kTraceEventSize * kNumEvents);
@@ -322,7 +299,7 @@ TEST(ChannelTracerTest, TestMultipleEviction) {
 }
 
 TEST(ChannelTracerTest, TestTotalEviction) {
-  grpc_core::ExecCtx exec_ctx;
+  ExecCtx exec_ctx;
   const int kTraceEventSize = GetSizeofTraceEvent();
   const int kNumEvents = 5;
   ChannelTrace tracer(kTraceEventSize * kNumEvents);
@@ -342,7 +319,7 @@ TEST(ChannelTracerTest, TestTotalEviction) {
 }  // namespace grpc_core
 
 int main(int argc, char** argv) {
-  grpc_test_init(argc, argv);
+  grpc::testing::TestEnvironment env(&argc, argv);
   grpc_init();
   ::testing::InitGoogleTest(&argc, argv);
   int ret = RUN_ALL_TESTS();

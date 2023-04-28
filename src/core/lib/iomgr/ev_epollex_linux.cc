@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (2d982d Upgrade gRPC to 1.17.1.)
 /*
  *
  * Copyright 2017 gRPC authors.
@@ -1679,3 +1680,5 @@ const grpc_event_engine_vtable* grpc_init_epollex_linux(
 #endif /* defined(GRPC_POSIX_SOCKET_EV_EPOLLEX) */
 
 #endif /* !defined(GRPC_LINUX_EPOLL_CREATE1) */
+=======
+>>>>>>> BRANCH (6847e0 [Release] Bump version to 1.54.0 (on v1.54.x branch) (#32859)
