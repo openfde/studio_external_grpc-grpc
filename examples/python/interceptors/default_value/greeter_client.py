@@ -15,11 +15,12 @@
 
 from __future__ import print_function
 
-import grpc
+import logging
 
+import default_value_client_interceptor
+import grpc
 import helloworld_pb2
 import helloworld_pb2_grpc
-import default_value_client_interceptor
 
 
 def run():
@@ -39,4 +40,5 @@ def run():
 
 
 if __name__ == '__main__':
+    logging.basicConfig()
     run()

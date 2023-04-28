@@ -15,11 +15,12 @@
 
 from __future__ import print_function
 
-import grpc
+import logging
 
+import grpc
+import header_manipulator_client_interceptor
 import helloworld_pb2
 import helloworld_pb2_grpc
-import header_manipulator_client_interceptor
 
 
 def run():
@@ -37,4 +38,5 @@ def run():
 
 
 if __name__ == '__main__':
+    logging.basicConfig()
     run()

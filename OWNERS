@@ -1,4 +1,10 @@
+<<<<<<< HEAD   (2d982d Upgrade gRPC to 1.17.1.)
 ccross@google.com
 joeo@google.com
 jdesprez@google.com
 krzysio@google.com
+=======
+# Top level ownership
+@markdroth **/OWNERS
+@a11r **/OWNERS
+>>>>>>> BRANCH (6847e0 [Release] Bump version to 1.54.0 (on v1.54.x branch) (#32859)

@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # Copyright 2016 gRPC authors.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -27,27 +27,28 @@ def create_docker_jobspec(name,
                           environ={},
                           flake_retries=0,
                           timeout_retries=0,
-                          copy_rel_path=None):
+                          copy_rel_path=None,
+                          timeout_seconds=30 * 60):
     """Creates jobspec for a task running under docker."""
     environ = environ.copy()
-    environ['RUN_COMMAND'] = shell_command
     # the entire repo will be cloned if copy_rel_path is not set.
     if copy_rel_path:
         environ['RELATIVE_COPY_PATH'] = copy_rel_path
 
     docker_args = []
-    for k, v in environ.items():
+    for k, v in list(environ.items()):
         docker_args += ['-e', '%s=%s' % (k, v)]
     docker_env = {
         'DOCKERFILE_DIR': dockerfile_dir,
-        'DOCKER_RUN_SCRIPT': 'tools/run_tests/dockerize/docker_run.sh'
+        'DOCKER_RUN_SCRIPT': 'tools/run_tests/dockerize/docker_run.sh',
+        'DOCKER_RUN_SCRIPT_COMMAND': shell_command,
     }
     jobspec = jobset.JobSpec(
         cmdline=['tools/run_tests/dockerize/build_and_run_docker.sh'] +
         docker_args,
         environ=docker_env,
         shortname='distribtest.%s' % (name),
-        timeout_seconds=30 * 60,
+        timeout_seconds=timeout_seconds,
         flake_retries=flake_retries,
         timeout_retries=timeout_retries)
     return jobspec
@@ -67,27 +68,32 @@ def create_jobspec(name,
         environ['WORKSPACE_NAME'] = 'workspace_%s' % name
         cmdline = ['bash', 'tools/run_tests/artifacts/run_in_workspace.sh'
                   ] + cmdline
-    jobspec = jobset.JobSpec(
-        cmdline=cmdline,
-        environ=environ,
-        shortname='distribtest.%s' % (name),
-        timeout_seconds=timeout_seconds,
-        flake_retries=flake_retries,
-        timeout_retries=timeout_retries,
-        shell=shell)
+    jobspec = jobset.JobSpec(cmdline=cmdline,
+                             environ=environ,
+                             shortname='distribtest.%s' % (name),
+                             timeout_seconds=timeout_seconds,
+                             flake_retries=flake_retries,
+                             timeout_retries=timeout_retries,
+                             shell=shell)
     return jobspec
 
 
 class CSharpDistribTest(object):
     """Tests C# NuGet package"""
 
-    def __init__(self, platform, arch, docker_suffix=None,
-                 use_dotnet_cli=False):
+    def __init__(self,
+                 platform,
+                 arch,
+                 docker_suffix=None,
+                 use_dotnet_cli=False,
+                 presubmit=False):
         self.name = 'csharp_%s_%s' % (platform, arch)
         self.platform = platform
         self.arch = arch
         self.docker_suffix = docker_suffix
         self.labels = ['distribtest', 'csharp', platform, arch]
+        if presubmit:
+            self.labels.append('presubmit')
         self.script_suffix = ''
         if docker_suffix:
             self.name += '_%s' % docker_suffix
@@ -102,7 +108,8 @@ class CSharpDistribTest(object):
     def pre_build_jobspecs(self):
         return []
 
-    def build_jobspec(self):
+    def build_jobspec(self, inner_jobs=None):
+        del inner_jobs  # arg unused as there is little opportunity for parallelizing whats inside the distribtests
         if self.platform == 'linux':
             return create_docker_jobspec(
                 self.name,
@@ -112,29 +119,21 @@ class CSharpDistribTest(object):
                 self.script_suffix,
                 copy_rel_path='test/distrib')
         elif self.platform == 'macos':
-            return create_jobspec(
-                self.name, [
-                    'test/distrib/csharp/run_distrib_test%s.sh' %
-                    self.script_suffix
-                ],
-                environ={'EXTERNAL_GIT_ROOT': '../../../..'},
-                use_workspace=True)
+            return create_jobspec(self.name, [
+                'test/distrib/csharp/run_distrib_test%s.sh' % self.script_suffix
+            ],
+                                  environ={
+                                      'EXTERNAL_GIT_ROOT': '../../../..',
+                                      'SKIP_NETCOREAPP21_DISTRIBTEST': '1',
+                                      'SKIP_NET50_DISTRIBTEST': '1',
+                                  },
+                                  use_workspace=True)
         elif self.platform == 'windows':
-            if self.arch == 'x64':
-                # Use double leading / as the first occurence gets removed by msys bash
-                # when invoking the .bat file (side-effect of posix path conversion)
-                environ = {
-                    'MSBUILD_EXTRA_ARGS': '//p:Platform=x64',
-                    'DISTRIBTEST_OUTPATH': 'DistribTest\\bin\\x64\\Debug'
-                }
-            else:
-                environ = {'DISTRIBTEST_OUTPATH': 'DistribTest\\bin\\Debug'}
+            # TODO(jtattermusch): re-enable windows distribtest
             return create_jobspec(
-                self.name, [
-                    'test\\distrib\\csharp\\run_distrib_test%s.bat' %
-                    self.script_suffix
-                ],
-                environ=environ,
+                self.name,
+                ['bash', 'tools/run_tests/artifacts/run_distribtest_csharp.sh'],
+                environ={},
                 use_workspace=True)
         else:
             raise Exception("Not supported yet.")
@@ -146,7 +145,12 @@ class CSharpDistribTest(object):
 class PythonDistribTest(object):
     """Tests Python package"""
 
-    def __init__(self, platform, arch, docker_suffix, source=False):
+    def __init__(self,
+                 platform,
+                 arch,
+                 docker_suffix,
+                 source=False,
+                 presubmit=False):
         self.source = source
         if source:
             self.name = 'python_dev_%s_%s_%s' % (platform, arch, docker_suffix)
@@ -156,11 +160,15 @@ class PythonDistribTest(object):
         self.arch = arch
         self.docker_suffix = docker_suffix
         self.labels = ['distribtest', 'python', platform, arch, docker_suffix]
+        if presubmit:
+            self.labels.append('presubmit')
 
     def pre_build_jobspecs(self):
         return []
 
-    def build_jobspec(self):
+    def build_jobspec(self, inner_jobs=None):
+        # TODO(jtattermusch): honor inner_jobs arg for this task.
+        del inner_jobs
         if not self.platform == 'linux':
             raise Exception("Not supported yet.")
 
@@ -186,19 +194,33 @@ class PythonDistribTest(object):
 class RubyDistribTest(object):
     """Tests Ruby package"""
 
-    def __init__(self, platform, arch, docker_suffix, ruby_version=None):
-        self.name = 'ruby_%s_%s_%s_version_%s' % (platform, arch, docker_suffix,
-                                                  ruby_version or 'unspecified')
+    def __init__(self,
+                 platform,
+                 arch,
+                 docker_suffix,
+                 ruby_version=None,
+                 source=False,
+                 presubmit=False):
+        self.package_type = 'binary'
+        if source:
+            self.package_type = 'source'
+        self.name = 'ruby_%s_%s_%s_version_%s_package_type_%s' % (
+            platform, arch, docker_suffix, ruby_version or
+            'unspecified', self.package_type)
         self.platform = platform
         self.arch = arch
         self.docker_suffix = docker_suffix
         self.ruby_version = ruby_version
         self.labels = ['distribtest', 'ruby', platform, arch, docker_suffix]
+        if presubmit:
+            self.labels.append('presubmit')
 
     def pre_build_jobspecs(self):
         return []
 
-    def build_jobspec(self):
+    def build_jobspec(self, inner_jobs=None):
+        # TODO(jtattermusch): honor inner_jobs arg for this task.
+        del inner_jobs
         arch_to_gem_arch = {
             'x64': 'x86_64',
             'x86': 'x86',
@@ -213,39 +235,46 @@ class RubyDistribTest(object):
         return create_docker_jobspec(
             self.name,
             dockerfile_name,
-            'test/distrib/ruby/run_distrib_test.sh %s %s' %
-            (arch_to_gem_arch[self.arch], self.platform),
+            'test/distrib/ruby/run_distrib_test.sh %s %s %s' %
+            (arch_to_gem_arch[self.arch], self.platform, self.package_type),
             copy_rel_path='test/distrib')
 
     def __str__(self):
         return self.name
 
 
-class PHPDistribTest(object):
-    """Tests PHP package"""
+class PHP7DistribTest(object):
+    """Tests PHP7 package"""
 
-    def __init__(self, platform, arch, docker_suffix=None):
-        self.name = 'php_%s_%s_%s' % (platform, arch, docker_suffix)
+    def __init__(self, platform, arch, docker_suffix=None, presubmit=False):
+        self.name = 'php7_%s_%s_%s' % (platform, arch, docker_suffix)
         self.platform = platform
         self.arch = arch
         self.docker_suffix = docker_suffix
-        self.labels = ['distribtest', 'php', platform, arch, docker_suffix]
+        self.labels = ['distribtest', 'php', 'php7', platform, arch]
+        if presubmit:
+            self.labels.append('presubmit')
+        if docker_suffix:
+            self.labels.append(docker_suffix)
 
     def pre_build_jobspecs(self):
         return []
 
-    def build_jobspec(self):
+    def build_jobspec(self, inner_jobs=None):
+        # TODO(jtattermusch): honor inner_jobs arg for this task.
+        del inner_jobs
         if self.platform == 'linux':
             return create_docker_jobspec(
                 self.name,
-                'tools/dockerfile/distribtest/php_%s_%s' % (self.docker_suffix,
-                                                            self.arch),
+                'tools/dockerfile/distribtest/php7_%s_%s' %
+                (self.docker_suffix, self.arch),
                 'test/distrib/php/run_distrib_test.sh',
                 copy_rel_path='test/distrib')
         elif self.platform == 'macos':
             return create_jobspec(
                 self.name, ['test/distrib/php/run_distrib_test_macos.sh'],
                 environ={'EXTERNAL_GIT_ROOT': '../../../..'},
+                timeout_seconds=20 * 60,
                 use_workspace=True)
         else:
             raise Exception("Not supported yet.")
@@ -255,9 +284,14 @@ class PHPDistribTest(object):
 
 
 class CppDistribTest(object):
-    """Tests Cpp make intall by building examples."""
+    """Tests Cpp make install by building examples."""
 
-    def __init__(self, platform, arch, docker_suffix=None, testcase=None):
+    def __init__(self,
+                 platform,
+                 arch,
+                 docker_suffix=None,
+                 testcase=None,
+                 presubmit=False):
         if platform == 'linux':
             self.name = 'cpp_%s_%s_%s_%s' % (platform, arch, docker_suffix,
                                              testcase)
@@ -268,24 +302,40 @@ class CppDistribTest(object):
         self.docker_suffix = docker_suffix
         self.testcase = testcase
         self.labels = [
-            'distribtest', 'cpp', platform, arch, docker_suffix, testcase
+            'distribtest',
+            'cpp',
+            platform,
+            arch,
+            testcase,
         ]
+        if presubmit:
+            self.labels.append('presubmit')
+        if docker_suffix:
+            self.labels.append(docker_suffix)
 
     def pre_build_jobspecs(self):
         return []
 
-    def build_jobspec(self):
+    def build_jobspec(self, inner_jobs=None):
+        environ = {}
+        if inner_jobs is not None:
+            # set number of parallel jobs for the C++ build
+            environ['GRPC_CPP_DISTRIBTEST_BUILD_COMPILER_JOBS'] = str(
+                inner_jobs)
+
         if self.platform == 'linux':
             return create_docker_jobspec(
-                self.name, 'tools/dockerfile/distribtest/cpp_%s_%s' %
+                self.name,
+                'tools/dockerfile/distribtest/cpp_%s_%s' %
                 (self.docker_suffix, self.arch),
-                'test/distrib/cpp/run_distrib_test_%s.sh' % self.testcase)
+                'test/distrib/cpp/run_distrib_test_%s.sh' % self.testcase,
+                timeout_seconds=45 * 60)
         elif self.platform == 'windows':
             return create_jobspec(
                 self.name,
                 ['test\\distrib\\cpp\\run_distrib_test_%s.bat' % self.testcase],
                 environ={},
-                timeout_seconds=30 * 60,
+                timeout_seconds=45 * 60,
                 use_workspace=True)
         else:
             raise Exception("Not supported yet.")
@@ -297,58 +347,105 @@ class CppDistribTest(object):
 def targets():
     """Gets list of supported targets"""
     return [
-        CppDistribTest('linux', 'x64', 'jessie', 'routeguide'),
-        CppDistribTest('linux', 'x64', 'jessie', 'cmake'),
-        CppDistribTest('linux', 'x64', 'jessie', 'cmake_as_externalproject'),
-        CppDistribTest('linux', 'x64', 'jessie', 'cmake_as_submodule'),
-        CppDistribTest('windows', 'x86', testcase='cmake'),
-        CppDistribTest('windows', 'x86', testcase='cmake_as_externalproject'),
-        CSharpDistribTest('linux', 'x64', 'jessie'),
-        CSharpDistribTest('linux', 'x86', 'jessie'),
-        CSharpDistribTest('linux', 'x64', 'centos7'),
-        CSharpDistribTest('linux', 'x64', 'ubuntu1404'),
-        CSharpDistribTest('linux', 'x64', 'ubuntu1604'),
-        CSharpDistribTest('linux', 'x64', 'ubuntu1404', use_dotnet_cli=True),
-        CSharpDistribTest('macos', 'x86'),
-        CSharpDistribTest('windows', 'x86'),
-        CSharpDistribTest('windows', 'x64'),
-        PythonDistribTest('linux', 'x64', 'wheezy'),
-        PythonDistribTest('linux', 'x64', 'jessie'),
-        PythonDistribTest('linux', 'x86', 'jessie'),
-        PythonDistribTest('linux', 'x64', 'centos6'),
-        PythonDistribTest('linux', 'x64', 'centos7'),
-        PythonDistribTest('linux', 'x64', 'fedora20'),
-        PythonDistribTest('linux', 'x64', 'fedora21'),
-        PythonDistribTest('linux', 'x64', 'fedora22'),
-        PythonDistribTest('linux', 'x64', 'fedora23'),
-        PythonDistribTest('linux', 'x64', 'opensuse'),
+        # C++
+        CppDistribTest('linux', 'x64', 'debian10', 'cmake', presubmit=True),
+        CppDistribTest('linux',
+                       'x64',
+                       'debian10',
+                       'cmake_as_submodule',
+                       presubmit=True),
+        CppDistribTest('linux',
+                       'x64',
+                       'debian10',
+                       'cmake_as_externalproject',
+                       presubmit=True),
+        CppDistribTest('linux',
+                       'x64',
+                       'debian10',
+                       'cmake_fetchcontent',
+                       presubmit=True),
+        CppDistribTest('linux',
+                       'x64',
+                       'debian10',
+                       'cmake_module_install',
+                       presubmit=True),
+        CppDistribTest('linux',
+                       'x64',
+                       'debian10',
+                       'cmake_pkgconfig',
+                       presubmit=True),
+        CppDistribTest('linux',
+                       'x64',
+                       'debian10_aarch64_cross',
+                       'cmake_aarch64_cross',
+                       presubmit=True),
+        CppDistribTest('windows', 'x86', testcase='cmake', presubmit=True),
+        CppDistribTest('windows',
+                       'x86',
+                       testcase='cmake_as_externalproject',
+                       presubmit=True),
+        # C#
+        CSharpDistribTest('linux',
+                          'x64',
+                          'debian10',
+                          use_dotnet_cli=True,
+                          presubmit=True),
+        CSharpDistribTest('linux', 'x64', 'ubuntu1604', use_dotnet_cli=True),
+        CSharpDistribTest('linux',
+                          'x64',
+                          'alpine',
+                          use_dotnet_cli=True,
+                          presubmit=True),
+        CSharpDistribTest('linux',
+                          'x64',
+                          'dotnet31',
+                          use_dotnet_cli=True,
+                          presubmit=True),
+        CSharpDistribTest('linux',
+                          'x64',
+                          'dotnet5',
+                          use_dotnet_cli=True,
+                          presubmit=True),
+        CSharpDistribTest('macos', 'x64', use_dotnet_cli=True, presubmit=True),
+        CSharpDistribTest('windows', 'x86', presubmit=True),
+        CSharpDistribTest('windows', 'x64', presubmit=True),
+        # Python
+        PythonDistribTest('linux', 'x64', 'buster', presubmit=True),
+        PythonDistribTest('linux', 'x86', 'buster', presubmit=True),
+        PythonDistribTest('linux', 'x64', 'fedora34'),
         PythonDistribTest('linux', 'x64', 'arch'),
-        PythonDistribTest('linux', 'x64', 'ubuntu1204'),
-        PythonDistribTest('linux', 'x64', 'ubuntu1404'),
-        PythonDistribTest('linux', 'x64', 'ubuntu1604'),
-        PythonDistribTest('linux', 'x64', 'alpine3.7', source=True),
-        PythonDistribTest('linux', 'x64', 'jessie', source=True),
-        PythonDistribTest('linux', 'x86', 'jessie', source=True),
-        PythonDistribTest('linux', 'x64', 'centos7', source=True),
-        PythonDistribTest('linux', 'x64', 'fedora22', source=True),
-        PythonDistribTest('linux', 'x64', 'fedora23', source=True),
+        PythonDistribTest('linux', 'x64', 'alpine'),
+        PythonDistribTest('linux', 'x64', 'ubuntu2004'),
+        PythonDistribTest('linux', 'aarch64', 'python38_buster',
+                          presubmit=True),
+        PythonDistribTest('linux',
+                          'x64',
+                          'alpine3.7',
+                          source=True,
+                          presubmit=True),
+        PythonDistribTest('linux', 'x64', 'buster', source=True,
+                          presubmit=True),
+        PythonDistribTest('linux', 'x86', 'buster', source=True,
+                          presubmit=True),
+        PythonDistribTest('linux', 'x64', 'fedora34', source=True),
         PythonDistribTest('linux', 'x64', 'arch', source=True),
-        PythonDistribTest('linux', 'x64', 'ubuntu1404', source=True),
-        PythonDistribTest('linux', 'x64', 'ubuntu1604', source=True),
-        RubyDistribTest('linux', 'x64', 'wheezy'),
-        RubyDistribTest('linux', 'x64', 'jessie'),
-        RubyDistribTest('linux', 'x86', 'jessie'),
-        RubyDistribTest('linux', 'x64', 'jessie', ruby_version='ruby_2_0_0'),
-        RubyDistribTest('linux', 'x64', 'centos6'),
+        PythonDistribTest('linux', 'x64', 'ubuntu2004', source=True),
+        # Ruby
+        RubyDistribTest('linux',
+                        'x64',
+                        'debian10',
+                        ruby_version='ruby_2_6',
+                        source=True,
+                        presubmit=True),
+        RubyDistribTest('linux',
+                        'x64',
+                        'debian10',
+                        ruby_version='ruby_2_7',
+                        presubmit=True),
         RubyDistribTest('linux', 'x64', 'centos7'),
-        RubyDistribTest('linux', 'x64', 'fedora20'),
-        RubyDistribTest('linux', 'x64', 'fedora21'),
-        RubyDistribTest('linux', 'x64', 'fedora22'),
-        RubyDistribTest('linux', 'x64', 'fedora23'),
-        RubyDistribTest('linux', 'x64', 'opensuse'),
-        RubyDistribTest('linux', 'x64', 'ubuntu1204'),
-        RubyDistribTest('linux', 'x64', 'ubuntu1404'),
         RubyDistribTest('linux', 'x64', 'ubuntu1604'),
-        PHPDistribTest('linux', 'x64', 'jessie'),
-        PHPDistribTest('macos', 'x64'),
+        RubyDistribTest('linux', 'x64', 'ubuntu1804', presubmit=True),
+        # PHP7
+        PHP7DistribTest('linux', 'x64', 'debian10', presubmit=True),
+        PHP7DistribTest('macos', 'x64', presubmit=True),
     ]

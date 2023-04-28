@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (2d982d Upgrade gRPC to 1.17.1.)
 /*
  *
  * Copyright 2015 gRPC authors.
@@ -56,3 +57,5 @@ bool grpc_parse_ipv6_hostport(const char* hostport, grpc_resolved_address* addr,
 uint16_t grpc_strhtons(const char* port);
 
 #endif /* GRPC_CORE_EXT_FILTERS_CLIENT_CHANNEL_PARSE_ADDRESS_H */
+=======
+>>>>>>> BRANCH (6847e0 [Release] Bump version to 1.54.0 (on v1.54.x branch) (#32859)
