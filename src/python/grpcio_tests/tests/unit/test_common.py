@@ -14,11 +14,10 @@
 """Common code used throughout tests of gRPC."""
 
 import collections
+from concurrent import futures
 import threading
 
-from concurrent import futures
 import grpc
-import six
 
 INVOCATION_INITIAL_METADATA = (
     ('0', 'abc'),
@@ -64,7 +63,7 @@ def metadata_transmitted(original_metadata, transmitted_metadata):
     for key, value in transmitted_metadata:
         transmitted[key].append(value)
 
-    for key, values in six.iteritems(original):
+    for key, values in original.items():
         transmitted_values = transmitted[key]
         transmitted_iterator = iter(transmitted_values)
         try:
@@ -100,14 +99,13 @@ def test_secure_channel(target, channel_credentials, server_host_override):
     return channel
 
 
-def test_server(max_workers=10):
+def test_server(max_workers=10, reuse_port=False):
     """Creates an insecure grpc server.
 
      These servers have SO_REUSEPORT disabled to prevent cross-talk.
      """
-    return grpc.server(
-        futures.ThreadPoolExecutor(max_workers=max_workers),
-        options=(('grpc.so_reuseport', 0),))
+    return grpc.server(futures.ThreadPoolExecutor(max_workers=max_workers),
+                       options=(('grpc.so_reuseport', int(reuse_port)),))
 
 
 class WaitGroup(object):
@@ -133,3 +131,14 @@ class WaitGroup(object):
         while self.count > 0:
             self.cv.wait()
         self.cv.release()
+
+
+def running_under_gevent():
+    try:
+        from gevent import monkey
+        import gevent.socket
+    except ImportError:
+        return False
+    else:
+        import socket
+        return socket.socket is gevent.socket.socket

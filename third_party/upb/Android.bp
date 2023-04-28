@@ -1,0 +1,41 @@
+package {
+    default_applicable_licenses: [
+        "external_grpc-grpc_third_party_upb",
+    ],
+}
+
+license {
+    name: "external_grpc-grpc_third_party_upb",
+    visibility: [":__subpackages__"],
+    license_kinds: [
+        "SPDX-license-identifier-BSD",
+        "SPDX-license-identifier-MIT",
+    ],
+    license_text: [
+        "LICENSE",
+        "third_party/utf8_range/LICENSE",
+    ],
+}
+
+cc_library_static {
+    name: "libgrpc_third_party_upb",
+    defaults: ["grpc_deps_defaults"],
+    srcs: [
+        "upb/arena.c",
+        "upb/decode.c",
+        "upb/decode_fast.c",
+        "upb/encode.c",
+        "upb/extension_registry.c",
+        "upb/msg.c",
+        "upb/status.c",
+        "upb/table.c",
+        "upb/upb.c",
+        "third_party/utf8_range/naive.c",
+        "third_party/utf8_range/range2-neon.c",
+        "third_party/utf8_range/range2-sse.c",
+    ],
+    cflags: [
+        "-Wno-unused-parameter",
+    ],
+    export_include_dirs: ["."],
+}
