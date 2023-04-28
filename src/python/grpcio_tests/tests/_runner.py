@@ -15,7 +15,7 @@
 from __future__ import absolute_import
 
 import collections
-import multiprocessing
+import io
 import os
 import select
 import signal
@@ -25,9 +25,6 @@ import threading
 import time
 import unittest
 import uuid
-
-import six
-from six import moves
 
 from tests import _loader
 from tests import _result
@@ -80,8 +77,8 @@ class CaptureFile(object):
     Arguments:
       value (str): What to write to the original file.
     """
-        if six.PY3 and not isinstance(value, six.binary_type):
-            value = bytes(value, 'ascii')
+        if not isinstance(value, bytes):
+            value = value.encode('ascii')
         if self._saved_fd is None:
             os.write(self._redirect_fd, value)
         else:
@@ -115,10 +112,19 @@ class AugmentedCase(collections.namedtuple('AugmentedCase', ['case', 'id'])):
         return super(cls, AugmentedCase).__new__(cls, case, id)
 
 
+# NOTE(lidiz) This complex wrapper is not triggering setUpClass nor
+# tearDownClass. Do not use those methods, or fix this wrapper!
 class Runner(object):
 
-    def __init__(self):
+    def __init__(self, dedicated_threads=False):
+        """Constructs the Runner object.
+
+        Args:
+          dedicated_threads: A bool indicates whether to spawn each unit test
+            in separate thread or not.
+        """
         self._skipped_tests = []
+        self._dedicated_threads = dedicated_threads
 
     def skip_tests(self, tests):
         self._skipped_tests = tests
@@ -139,7 +145,7 @@ class Runner(object):
         ]
         case_id_by_case = dict((augmented_case.case, augmented_case.id)
                                for augmented_case in augmented_cases)
-        result_out = moves.cStringIO()
+        result_out = io.StringIO()
         result = _result.TerminalResult(
             result_out, id_map=lambda case: case_id_by_case[case])
         stdout_pipe = CaptureFile(sys.stdout.fileno())
@@ -175,7 +181,6 @@ class Runner(object):
                 pass
 
         try_set_handler('SIGINT', sigint_handler)
-        try_set_handler('SIGSEGV', fault_handler)
         try_set_handler('SIGBUS', fault_handler)
         try_set_handler('SIGABRT', fault_handler)
         try_set_handler('SIGFPE', fault_handler)
@@ -194,24 +199,31 @@ class Runner(object):
                 sys.stdout.write('Running       {}\n'.format(
                     augmented_case.case.id()))
                 sys.stdout.flush()
-                case_thread = threading.Thread(
-                    target=augmented_case.case.run, args=(result,))
-                try:
-                    with stdout_pipe, stderr_pipe:
-                        case_thread.start()
-                        while case_thread.is_alive():
-                            check_kill_self()
-                            time.sleep(0)
-                        case_thread.join()
-                except:
-                    # re-raise the exception after forcing the with-block to end
-                    raise
-                result.set_output(augmented_case.case, stdout_pipe.output(),
-                                  stderr_pipe.output())
-                sys.stdout.write(result_out.getvalue())
-                sys.stdout.flush()
-                result_out.truncate(0)
-                check_kill_self()
+                if self._dedicated_threads:
+                    # (Deprecated) Spawns dedicated thread for each test case.
+                    case_thread = threading.Thread(
+                        target=augmented_case.case.run, args=(result,))
+                    try:
+                        with stdout_pipe, stderr_pipe:
+                            case_thread.start()
+                            # If the thread is exited unexpected, stop testing.
+                            while case_thread.is_alive():
+                                check_kill_self()
+                                time.sleep(0)
+                            case_thread.join()
+                    except:  # pylint: disable=try-except-raise
+                        # re-raise the exception after forcing the with-block to end
+                        raise
+                    # Records the result of the test case run.
+                    result.set_output(augmented_case.case, stdout_pipe.output(),
+                                      stderr_pipe.output())
+                    sys.stdout.write(result_out.getvalue())
+                    sys.stdout.flush()
+                    result_out.truncate(0)
+                    check_kill_self()
+                else:
+                    # Donates current thread to test case execution.
+                    augmented_case.case.run(result)
         result.stopTestRun()
         stdout_pipe.close()
         stderr_pipe.close()
