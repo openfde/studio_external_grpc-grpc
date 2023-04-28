@@ -24,10 +24,10 @@ import sys
 import tempfile
 import unittest
 
-import six
-
 import grpc
 from grpc_tools import protoc
+import pkg_resources
+
 from tests.unit import test_common
 
 _MESSAGES_IMPORT = b'import "messages.proto";'
@@ -36,6 +36,8 @@ _COMMON_NAMESPACE = b'package grpc_protoc_plugin.invocation_testing;'
 
 _RELATIVE_PROTO_PATH = 'relative_proto_path'
 _RELATIVE_PYTHON_OUT = 'relative_python_out'
+
+_TEST_DIR = os.path.dirname(os.path.realpath(__file__))
 
 
 @contextlib.contextmanager
@@ -142,9 +144,10 @@ class _ProtoBeforeGrpcProtocStyle(object):
     def protoc(self, proto_path, python_out, absolute_proto_file_names):
         pb2_protoc_exit_code = _protoc(proto_path, python_out, None, None,
                                        absolute_proto_file_names)
-        pb2_grpc_protoc_exit_code = _protoc(
-            proto_path, None, 'grpc_2_0', python_out, absolute_proto_file_names)
-        return pb2_protoc_exit_code, pb2_grpc_protoc_exit_code,
+        pb2_grpc_protoc_exit_code = _protoc(proto_path, None, 'grpc_2_0',
+                                            python_out,
+                                            absolute_proto_file_names)
+        return pb2_protoc_exit_code, pb2_grpc_protoc_exit_code
 
 
 class _GrpcBeforeProtoProtocStyle(object):
@@ -156,11 +159,12 @@ class _GrpcBeforeProtoProtocStyle(object):
         return False
 
     def protoc(self, proto_path, python_out, absolute_proto_file_names):
-        pb2_grpc_protoc_exit_code = _protoc(
-            proto_path, None, 'grpc_2_0', python_out, absolute_proto_file_names)
+        pb2_grpc_protoc_exit_code = _protoc(proto_path, None, 'grpc_2_0',
+                                            python_out,
+                                            absolute_proto_file_names)
         pb2_protoc_exit_code = _protoc(proto_path, python_out, None, None,
                                        absolute_proto_file_names)
-        return pb2_grpc_protoc_exit_code, pb2_protoc_exit_code,
+        return pb2_grpc_protoc_exit_code, pb2_protoc_exit_code
 
 
 _PROTOC_STYLES = (
@@ -173,7 +177,7 @@ _PROTOC_STYLES = (
 
 @unittest.skipIf(platform.python_implementation() == 'PyPy',
                  'Skip test if run with PyPy!')
-class _Test(six.with_metaclass(abc.ABCMeta, unittest.TestCase)):
+class _Test(unittest.TestCase, metaclass=abc.ABCMeta):
 
     def setUp(self):
         self._directory = tempfile.mkdtemp(suffix=self.NAME, dir='.')
@@ -196,10 +200,10 @@ class _Test(six.with_metaclass(abc.ABCMeta, unittest.TestCase)):
         messages_proto_relative_file_name_forward_slashes = '/'.join(
             self.MESSAGES_PROTO_RELATIVE_DIRECTORY_NAMES +
             (self.MESSAGES_PROTO_FILE_NAME,))
-        _create_directory_tree(self._proto_path,
-                               (relative_proto_directory_names
-                                for relative_proto_directory_names, _ in
-                                proto_directories_and_names))
+        _create_directory_tree(
+            self._proto_path,
+            (relative_proto_directory_names for relative_proto_directory_names,
+             _ in proto_directories_and_names))
         self._absolute_proto_file_names = set()
         for relative_directory_names, file_name in proto_directories_and_names:
             absolute_proto_file_name = path.join(
@@ -243,9 +247,9 @@ class _Test(six.with_metaclass(abc.ABCMeta, unittest.TestCase)):
 
     def _services_modules(self):
         if self.PROTOC_STYLE.grpc_in_pb2_expected():
-            return self._services_pb2, self._services_pb2_grpc,
+            return self._services_pb2, self._services_pb2_grpc
         else:
-            return self._services_pb2_grpc,
+            return (self._services_pb2_grpc,)
 
     def test_imported_attributes(self):
         self._protoc()
@@ -319,10 +323,30 @@ def _create_test_case_classes():
             yield _create_test_case_class(split_proto, protoc_style)
 
 
+class WellKnownTypesTest(unittest.TestCase):
+
+    def testWellKnownTypes(self):
+        os.chdir(_TEST_DIR)
+        out_dir = tempfile.mkdtemp(suffix="wkt_test", dir='.')
+        well_known_protos_include = pkg_resources.resource_filename(
+            'grpc_tools', '_proto')
+        args = [
+            'grpc_tools.protoc',
+            '--proto_path=protos',
+            '--proto_path={}'.format(well_known_protos_include),
+            '--python_out={}'.format(out_dir),
+            '--grpc_python_out={}'.format(out_dir),
+            'protos/invocation_testing/compiler.proto',
+        ]
+        rc = protoc.main(args)
+        self.assertEqual(0, rc)
+
+
 def load_tests(loader, tests, pattern):
-    tests = tuple(
+    tests = (tuple(
         loader.loadTestsFromTestCase(test_case_class)
-        for test_case_class in _create_test_case_classes())
+        for test_case_class in _create_test_case_classes()) +
+             tuple(loader.loadTestsFromTestCase(WellKnownTypesTest)))
     return unittest.TestSuite(tests=tests)
 
 

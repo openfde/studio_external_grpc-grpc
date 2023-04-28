@@ -13,17 +13,16 @@
 # limitations under the License.
 """Tests exposure of SSL auth context"""
 
+import logging
 import pickle
 import unittest
-import logging
 
 import grpc
 from grpc import _channel
 from grpc.experimental import session_cache
-import six
 
-from tests.unit import test_common
 from tests.unit import resources
+from tests.unit import test_common
 
 _REQUEST = b'\x00\x00\x00'
 _RESPONSE = b'\x00\x00\x00'
@@ -64,26 +63,30 @@ class AuthContextTest(unittest.TestCase):
     def testInsecure(self):
         handler = grpc.method_handlers_generic_handler('test', {
             'UnaryUnary':
-            grpc.unary_unary_rpc_method_handler(handle_unary_unary)
+                grpc.unary_unary_rpc_method_handler(handle_unary_unary)
         })
         server = test_common.test_server()
         server.add_generic_rpc_handlers((handler,))
         port = server.add_insecure_port('[::]:0')
         server.start()
 
-        channel = grpc.insecure_channel('localhost:%d' % port)
-        response = channel.unary_unary(_UNARY_UNARY)(_REQUEST)
+        with grpc.insecure_channel('localhost:%d' % port) as channel:
+            response = channel.unary_unary(_UNARY_UNARY)(_REQUEST)
         server.stop(None)
 
         auth_data = pickle.loads(response)
         self.assertIsNone(auth_data[_ID])
         self.assertIsNone(auth_data[_ID_KEY])
-        self.assertDictEqual({}, auth_data[_AUTH_CTX])
+        self.assertDictEqual(
+            {
+                'security_level': [b'TSI_SECURITY_NONE'],
+                'transport_security_type': [b'insecure'],
+            }, auth_data[_AUTH_CTX])
 
     def testSecureNoCert(self):
         handler = grpc.method_handlers_generic_handler('test', {
             'UnaryUnary':
-            grpc.unary_unary_rpc_method_handler(handle_unary_unary)
+                grpc.unary_unary_rpc_method_handler(handle_unary_unary)
         })
         server = test_common.test_server()
         server.add_generic_rpc_handlers((handler,))
@@ -93,25 +96,27 @@ class AuthContextTest(unittest.TestCase):
 
         channel_creds = grpc.ssl_channel_credentials(
             root_certificates=_TEST_ROOT_CERTIFICATES)
-        channel = grpc.secure_channel(
-            'localhost:{}'.format(port),
-            channel_creds,
-            options=_PROPERTY_OPTIONS)
+        channel = grpc.secure_channel('localhost:{}'.format(port),
+                                      channel_creds,
+                                      options=_PROPERTY_OPTIONS)
         response = channel.unary_unary(_UNARY_UNARY)(_REQUEST)
+        channel.close()
         server.stop(None)
 
         auth_data = pickle.loads(response)
         self.assertIsNone(auth_data[_ID])
         self.assertIsNone(auth_data[_ID_KEY])
-        self.assertDictEqual({
-            'transport_security_type': [b'ssl'],
-            'ssl_session_reused': [b'false'],
-        }, auth_data[_AUTH_CTX])
+        self.assertDictEqual(
+            {
+                'security_level': [b'TSI_PRIVACY_AND_INTEGRITY'],
+                'transport_security_type': [b'ssl'],
+                'ssl_session_reused': [b'false'],
+            }, auth_data[_AUTH_CTX])
 
     def testSecureClientCert(self):
         handler = grpc.method_handlers_generic_handler('test', {
             'UnaryUnary':
-            grpc.unary_unary_rpc_method_handler(handle_unary_unary)
+                grpc.unary_unary_rpc_method_handler(handle_unary_unary)
         })
         server = test_common.test_server()
         server.add_generic_rpc_handlers((handler,))
@@ -126,17 +131,17 @@ class AuthContextTest(unittest.TestCase):
             root_certificates=_TEST_ROOT_CERTIFICATES,
             private_key=_PRIVATE_KEY,
             certificate_chain=_CERTIFICATE_CHAIN)
-        channel = grpc.secure_channel(
-            'localhost:{}'.format(port),
-            channel_creds,
-            options=_PROPERTY_OPTIONS)
+        channel = grpc.secure_channel('localhost:{}'.format(port),
+                                      channel_creds,
+                                      options=_PROPERTY_OPTIONS)
 
         response = channel.unary_unary(_UNARY_UNARY)(_REQUEST)
+        channel.close()
         server.stop(None)
 
         auth_data = pickle.loads(response)
         auth_ctx = auth_data[_AUTH_CTX]
-        six.assertCountEqual(self, _CLIENT_IDS, auth_data[_ID])
+        self.assertCountEqual(_CLIENT_IDS, auth_data[_ID])
         self.assertEqual('x509_subject_alternative_name', auth_data[_ID_KEY])
         self.assertSequenceEqual([b'ssl'], auth_ctx['transport_security_type'])
         self.assertSequenceEqual([b'*.test.google.com'],
@@ -144,8 +149,9 @@ class AuthContextTest(unittest.TestCase):
 
     def _do_one_shot_client_rpc(self, channel_creds, channel_options, port,
                                 expect_ssl_session_reused):
-        channel = grpc.secure_channel(
-            'localhost:{}'.format(port), channel_creds, options=channel_options)
+        channel = grpc.secure_channel('localhost:{}'.format(port),
+                                      channel_creds,
+                                      options=channel_options)
         response = channel.unary_unary(_UNARY_UNARY)(_REQUEST)
         auth_data = pickle.loads(response)
         self.assertEqual(expect_ssl_session_reused,
@@ -156,7 +162,7 @@ class AuthContextTest(unittest.TestCase):
         # Set up a secure server
         handler = grpc.method_handlers_generic_handler('test', {
             'UnaryUnary':
-            grpc.unary_unary_rpc_method_handler(handle_unary_unary)
+                grpc.unary_unary_rpc_method_handler(handle_unary_unary)
         })
         server = test_common.test_server()
         server.add_generic_rpc_handlers((handler,))
@@ -172,18 +178,16 @@ class AuthContextTest(unittest.TestCase):
             ('grpc.ssl_session_cache', cache),)
 
         # Initial connection has no session to resume
-        self._do_one_shot_client_rpc(
-            channel_creds,
-            channel_options,
-            port,
-            expect_ssl_session_reused=[b'false'])
+        self._do_one_shot_client_rpc(channel_creds,
+                                     channel_options,
+                                     port,
+                                     expect_ssl_session_reused=[b'false'])
 
         # Subsequent connections resume sessions
-        self._do_one_shot_client_rpc(
-            channel_creds,
-            channel_options,
-            port,
-            expect_ssl_session_reused=[b'true'])
+        self._do_one_shot_client_rpc(channel_creds,
+                                     channel_options,
+                                     port,
+                                     expect_ssl_session_reused=[b'true'])
         server.stop(None)
 
 
