@@ -1,4 +1,4 @@
-#!/usr/bin/env python2.7
+#!/usr/bin/env python3
 #
 # Copyright 2017 gRPC authors.
 #
@@ -17,10 +17,10 @@
 # Reads stdin to find error_refcount log lines, and prints reference leaks
 # to stdout
 
-# usege: python error_ref_leak < logfile.txt
+# usage: python error_ref_leak < logfile.txt
 
-import sys
 import re
+import sys
 
 data = sys.stdin.readlines()
 
@@ -44,4 +44,4 @@ for line in data:
             assert (err in errs)
             errs.remove(err)
 
-print "leaked:", errs
+print(("leaked:", errs))

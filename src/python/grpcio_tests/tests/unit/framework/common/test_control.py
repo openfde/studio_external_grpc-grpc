@@ -17,8 +17,6 @@ import abc
 import contextlib
 import threading
 
-import six
-
 
 class Defect(Exception):
     """Simulates a programming defect raised into in a system under test.
@@ -28,13 +26,20 @@ class Defect(Exception):
   """
 
 
-class Control(six.with_metaclass(abc.ABCMeta)):
+class NestedDefect(Exception):
+    """Simulates a nested programming defect raised into in a system under test."""
+
+    def __str__(self):
+        raise Exception('Nested Exception')
+
+
+class Control(abc.ABC):
     """An object that accepts program control from a system under test.
 
   Systems under test passed a Control should call its control() method
   frequently during execution. The control() method may block, raise an
   exception, or do nothing, all according to the enclosing test's desire for
-  the system under test to simulate hanging, failing, or functioning.
+  the system under test to simulate freezing, failing, or functioning.
   """
 
     @abc.abstractmethod
