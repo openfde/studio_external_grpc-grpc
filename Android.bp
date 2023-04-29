@@ -1320,10 +1320,24 @@ cc_library_static {
     ],
 }
 
+cc_defaults {
+    name: "grpc_library_version",
+    target: {
+        vendor: {
+            // This suffix should be updated whenever a new version of gRPC
+            // is imported.
+            suffix: "-1.17.1",
+        },
+    },
+}
+
 // gRPC C++ library target with no encryption or authentication
 cc_library_shared {
     name: "libgrpc++_unsecure",
-    defaults: ["grpc_defaults"],
+    defaults: [
+        "grpc_defaults",
+        "grpc_library_version",
+    ],
     srcs: [
         "src/cpp/client/insecure_credentials.cc",
         "src/cpp/common/insecure_create_auth_context.cc",
@@ -1348,7 +1362,10 @@ cc_library_shared {
 // Secured gRPC C++ library target
 cc_library_shared {
     name: "libgrpc++",
-    defaults: ["grpc_defaults"],
+    defaults: [
+        "grpc_defaults",
+        "grpc_library_version",
+    ],
     srcs: [
         "src/cpp/client/insecure_credentials.cc",
         "src/cpp/client/secure_credentials.cc",
