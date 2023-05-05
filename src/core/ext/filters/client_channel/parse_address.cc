@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (4a77e2 Add gRPC internal headers module.)
 /*
  *
  * Copyright 2016 gRPC authors.
@@ -241,3 +242,5 @@ uint16_t grpc_strhtons(const char* port) {
   }
   return htons(static_cast<unsigned short>(atoi(port)));
 }
+=======
+>>>>>>> BRANCH (6847e0 [Release] Bump version to 1.54.0 (on v1.54.x branch) (#32859)

@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (4a77e2 Add gRPC internal headers module.)
 /*
  *
  * Copyright 2015 gRPC authors.
@@ -744,3 +745,5 @@ void GrpcUdpListener::OnDestroy() {
 }
 
 #endif
+=======
+>>>>>>> BRANCH (6847e0 [Release] Bump version to 1.54.0 (on v1.54.x branch) (#32859)

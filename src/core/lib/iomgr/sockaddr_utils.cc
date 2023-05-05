@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (4a77e2 Add gRPC internal headers module.)
 /*
  *
  * Copyright 2016 gRPC authors.
@@ -321,3 +322,5 @@ int grpc_sockaddr_set_port(const grpc_resolved_address* resolved_addr,
       return 0;
   }
 }
+=======
+>>>>>>> BRANCH (6847e0 [Release] Bump version to 1.54.0 (on v1.54.x branch) (#32859)
