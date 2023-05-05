@@ -12,15 +12,16 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import time
-import threading
-import unittest
 import platform
+import threading
+import time
+import unittest
 
 from grpc._cython import cygrpc
-from tests.unit._cython import test_utilities
-from tests.unit import test_common
+
 from tests.unit import resources
+from tests.unit import test_common
+from tests.unit._cython import test_utilities
 
 _SSL_HOST_OVERRIDE = b'foo.test.google.fr'
 _CALL_CREDENTIALS_METADATA_KEY = 'call-creds-key'
@@ -42,12 +43,10 @@ class TypeSmokeTest(unittest.TestCase):
         del completion_queue
 
     def testServerUpDown(self):
-        server = cygrpc.Server(set([
-            (
-                b'grpc.so_reuseport',
-                0,
-            ),
-        ]))
+        server = cygrpc.Server(set([(
+            b'grpc.so_reuseport',
+            0,
+        )]), False)
         del server
 
     def testChannelUpDown(self):
@@ -59,12 +58,10 @@ class TypeSmokeTest(unittest.TestCase):
                                              b'test plugin name!')
 
     def testServerStartNoExplicitShutdown(self):
-        server = cygrpc.Server([
-            (
-                b'grpc.so_reuseport',
-                0,
-            ),
-        ])
+        server = cygrpc.Server([(
+            b'grpc.so_reuseport',
+            0,
+        )], False)
         completion_queue = cygrpc.CompletionQueue()
         server.register_completion_queue(completion_queue)
         port = server.add_http2_port(b'[::]:0')
@@ -79,7 +76,7 @@ class TypeSmokeTest(unittest.TestCase):
                 b'grpc.so_reuseport',
                 0,
             ),
-        ])
+        ], False)
         server.add_http2_port(b'[::]:0')
         server.register_completion_queue(completion_queue)
         server.start()
@@ -97,12 +94,10 @@ class ServerClientMixin(object):
 
     def setUpMixin(self, server_credentials, client_credentials, host_override):
         self.server_completion_queue = cygrpc.CompletionQueue()
-        self.server = cygrpc.Server([
-            (
-                b'grpc.so_reuseport',
-                0,
-            ),
-        ])
+        self.server = cygrpc.Server([(
+            b'grpc.so_reuseport',
+            0,
+        )], False)
         self.server.register_completion_queue(self.server_completion_queue)
         if server_credentials:
             self.port = self.server.add_http2_port(b'[::]:0',
@@ -116,12 +111,12 @@ class ServerClientMixin(object):
                 cygrpc.ChannelArgKey.ssl_target_name_override,
                 host_override,
             ),)
-            self.client_channel = cygrpc.Channel('localhost:{}'.format(
-                self.port).encode(), client_channel_arguments,
-                                                 client_credentials)
+            self.client_channel = cygrpc.Channel(
+                'localhost:{}'.format(self.port).encode(),
+                client_channel_arguments, client_credentials)
         else:
-            self.client_channel = cygrpc.Channel('localhost:{}'.format(
-                self.port).encode(), set(), None)
+            self.client_channel = cygrpc.Channel(
+                'localhost:{}'.format(self.port).encode(), set(), None)
         if host_override:
             self.host_argument = None  # default host
             self.expected_host = host_override
@@ -227,12 +222,20 @@ class ServerClientMixin(object):
                                              request_event.invocation_metadata))
         self.assertEqual(METHOD, request_event.call_details.method)
         self.assertEqual(self.expected_host, request_event.call_details.host)
-        self.assertLess(
-            abs(DEADLINE - request_event.call_details.deadline),
-            DEADLINE_TOLERANCE)
+        self.assertLess(abs(DEADLINE - request_event.call_details.deadline),
+                        DEADLINE_TOLERANCE)
 
         server_call_tag = object()
         server_call = request_event.call
+        server_start_batch_result = server_call.start_server_batch([
+            cygrpc.ReceiveMessageOperation(_EMPTY_FLAGS),
+        ], server_call_tag)
+        self.assertEqual(cygrpc.CallError.ok, server_start_batch_result)
+
+        server_message_event = self.server_completion_queue.poll(
+            deadline=DEADLINE)
+
+        server_call_tag = object()
         server_initial_metadata = ((
             SERVER_INITIAL_METADATA_KEY,
             SERVER_INITIAL_METADATA_VALUE,
@@ -244,7 +247,6 @@ class ServerClientMixin(object):
         server_start_batch_result = server_call.start_server_batch([
             cygrpc.SendInitialMetadataOperation(server_initial_metadata,
                                                 _EMPTY_FLAGS),
-            cygrpc.ReceiveMessageOperation(_EMPTY_FLAGS),
             cygrpc.SendMessageOperation(RESPONSE, _EMPTY_FLAGS),
             cygrpc.ReceiveCloseOnServerOperation(_EMPTY_FLAGS),
             cygrpc.SendStatusFromServerOperation(
@@ -288,7 +290,21 @@ class ServerClientMixin(object):
                 cygrpc.OperationType.receive_status_on_client
             ]), found_client_op_types)
 
-        self.assertEqual(5, len(server_event.batch_operations))
+        self.assertEqual(1, len(server_message_event.batch_operations))
+        found_server_op_types = set()
+        for server_result in server_message_event.batch_operations:
+            self.assertNotIn(server_result.type(), found_server_op_types)
+            found_server_op_types.add(server_result.type())
+            if server_result.type() == cygrpc.OperationType.receive_message:
+                self.assertEqual(REQUEST, server_result.message())
+            elif server_result.type(
+            ) == cygrpc.OperationType.receive_close_on_server:
+                self.assertFalse(server_result.cancelled())
+        self.assertEqual(set([
+            cygrpc.OperationType.receive_message,
+        ]), found_server_op_types)
+
+        self.assertEqual(4, len(server_event.batch_operations))
         found_server_op_types = set()
         for server_result in server_event.batch_operations:
             self.assertNotIn(server_result.type(), found_server_op_types)
@@ -301,7 +317,6 @@ class ServerClientMixin(object):
         self.assertEqual(
             set([
                 cygrpc.OperationType.send_initial_metadata,
-                cygrpc.OperationType.receive_message,
                 cygrpc.OperationType.send_message,
                 cygrpc.OperationType.receive_close_on_server,
                 cygrpc.OperationType.send_status_from_server
@@ -323,19 +338,21 @@ class ServerClientMixin(object):
                                  self.server_completion_queue,
                                  server_request_tag)
         client_call = self.client_channel.segregated_call(
-            0, METHOD, self.host_argument, DEADLINE, None, None, ([(
+            0, METHOD, self.host_argument, DEADLINE, None, None,
+            ([(
                 [
                     cygrpc.SendInitialMetadataOperation(empty_metadata,
                                                         _EMPTY_FLAGS),
                     cygrpc.ReceiveInitialMetadataOperation(_EMPTY_FLAGS),
                 ],
                 object(),
-            ), (
-                [
-                    cygrpc.ReceiveStatusOnClientOperation(_EMPTY_FLAGS),
-                ],
-                object(),
-            )]))
+            ),
+              (
+                  [
+                      cygrpc.ReceiveStatusOnClientOperation(_EMPTY_FLAGS),
+                  ],
+                  object(),
+              )]))
 
         client_initial_metadata_event_future = test_utilities.SimpleFuture(
             client_call.next_event)
@@ -376,10 +393,10 @@ class ServerClientMixin(object):
             cygrpc.SendCloseFromClientOperation(_EMPTY_FLAGS),
         ], "Client epilogue")
         # One for ReceiveStatusOnClient, one for SendCloseFromClient.
-        client_events_future = test_utilities.SimpleFuture(
-            lambda: {
-                client_call.next_event(),
-                client_call.next_event(),})
+        client_events_future = test_utilities.SimpleFuture(lambda: {
+            client_call.next_event(),
+            client_call.next_event(),
+        })
 
         server_event_future = perform_server_operations([
             cygrpc.ReceiveCloseOnServerOperation(_EMPTY_FLAGS),

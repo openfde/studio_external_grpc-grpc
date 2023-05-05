@@ -13,10 +13,8 @@
 # limitations under the License.
 """Test of gRPC Python's application-layer API."""
 
-import unittest
 import logging
-
-import six
+import unittest
 
 import grpc
 
@@ -31,7 +29,9 @@ class AllTest(unittest.TestCase):
             'FutureCancelledError',
             'Future',
             'ChannelConnectivity',
+            'Compression',
             'StatusCode',
+            'Status',
             'RpcError',
             'RpcContext',
             'Call',
@@ -58,6 +58,11 @@ class AllTest(unittest.TestCase):
             'ServiceRpcHandler',
             'Server',
             'ServerInterceptor',
+            'LocalConnectionType',
+            'local_channel_credentials',
+            'local_server_credentials',
+            'alts_channel_credentials',
+            'alts_server_credentials',
             'unary_unary_rpc_method_handler',
             'unary_stream_rpc_method_handler',
             'stream_unary_rpc_method_handler',
@@ -69,6 +74,7 @@ class AllTest(unittest.TestCase):
             'access_token_call_credentials',
             'composite_call_credentials',
             'composite_channel_credentials',
+            'compute_engine_channel_credentials',
             'ssl_server_credentials',
             'ssl_server_certificate_configuration',
             'dynamic_ssl_server_credentials',
@@ -77,10 +83,16 @@ class AllTest(unittest.TestCase):
             'secure_channel',
             'intercept_channel',
             'server',
+            'protos',
+            'services',
+            'protos_and_services',
+            'xds_channel_credentials',
+            'xds_server_credentials',
+            'insecure_server_credentials',
         )
 
-        six.assertCountEqual(self, expected_grpc_code_elements,
-                             _from_grpc_import_star.GRPC_ELEMENTS)
+        self.assertCountEqual(expected_grpc_code_elements,
+                              _from_grpc_import_star.GRPC_ELEMENTS)
 
 
 class ChannelConnectivityTest(unittest.TestCase):
@@ -100,6 +112,7 @@ class ChannelTest(unittest.TestCase):
     def test_secure_channel(self):
         channel_credentials = grpc.ssl_channel_credentials()
         channel = grpc.secure_channel('google.com:443', channel_credentials)
+        channel.close()
 
 
 if __name__ == '__main__':

@@ -13,8 +13,8 @@
 # limitations under the License.
 """Tests of credentials."""
 
-import unittest
 import logging
+import unittest
 
 import grpc
 
@@ -52,6 +52,15 @@ class CredentialsTest(unittest.TestCase):
         self.assertIsInstance(channel_first_and_second, grpc.ChannelCredentials)
         self.assertIsInstance(channel_first_second_and_third,
                               grpc.ChannelCredentials)
+
+    def test_invalid_string_certificate(self):
+        self.assertRaises(
+            TypeError,
+            grpc.ssl_channel_credentials,
+            root_certificates='A Certificate',
+            private_key=None,
+            certificate_chain=None,
+        )
 
 
 if __name__ == '__main__':
