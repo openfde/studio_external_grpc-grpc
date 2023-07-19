@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (452105 Remove com.android.btservices from apex_available am: 4c07d0)
 /*
  *
  * Copyright 2016 gRPC authors.
@@ -260,3 +261,5 @@ uint16_t grpc_strhtons(const char* port) {
   }
   return htons(static_cast<unsigned short>(atoi(port)));
 }
+=======
+>>>>>>> BRANCH (fae298 [ssl] Fix SSL stack to handle large handshake messages whose)

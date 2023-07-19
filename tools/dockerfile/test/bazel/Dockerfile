@@ -12,7 +12,11 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-FROM gcr.io/oss-fuzz-base/base-builder
+# Pinned version of the base image is used to avoid regressions caused
+# by rebuilding of this docker image. To see available versions, you can run
+# "gcloud container images list-tags gcr.io/oss-fuzz-base/base-builder"
+# Image(a4ad7a70fe10) is built on Apr 19, 2023
+FROM gcr.io/oss-fuzz-base/base-builder@sha256:a4ad7a70fe10674c880ca8618a564860114a31dcdd6f9896aac89f0b2f86112a
 
 # -------------------------- WARNING --------------------------------------
 # If you are making changes to this file, consider changing
@@ -20,42 +24,47 @@ FROM gcr.io/oss-fuzz-base/base-builder
 # accordingly.
 # -------------------------------------------------------------------------
 
-# Install basic packages and Bazel dependencies.
-RUN apt-get update && apt-get install -y software-properties-common python-software-properties
-RUN add-apt-repository ppa:webupd8team/java
+# Install basic packages
 RUN apt-get update && apt-get -y install \
   autoconf \
   build-essential \
   curl \
   libtool \
   make \
-  openjdk-8-jdk \
-  vim
-
-#====================
-# Python dependencies
-
-# Install dependencies
-
-RUN apt-get update && apt-get install -y \
-    python-all-dev \
-    python3-all-dev \
-    python-pip
-
-# Install Python packages from PyPI
-RUN pip install --upgrade pip==10.0.1
-RUN pip install virtualenv
-RUN pip install futures==2.2.0 enum34==1.0.4 protobuf==3.5.2.post1 six==1.10.0 twisted==17.5.0
-
+  vim \
+  wget
 
 #========================
 # Bazel installation
 
-RUN apt-get update && apt-get install -y wget && apt-get clean
-RUN wget https://github.com/bazelbuild/bazel/releases/download/0.20.0/bazel-0.20.0-installer-linux-x86_64.sh && \
-  bash ./bazel-0.20.0-installer-linux-x86_64.sh && \
-  rm bazel-0.20.0-installer-linux-x86_64.sh
+# Must be in sync with tools/bazel
+ENV BAZEL_VERSION 6.1.2
 
+# The correct bazel version is already preinstalled, no need to use //tools/bazel wrapper.
+ENV DISABLE_BAZEL_WRAPPER 1
+
+# Download the correct bazel version and make sure it's on path.
+RUN BAZEL_ARCH_SUFFIX="$(uname -m | sed s/aarch64/arm64/)" \
+  && curl -sSL --fail -o /usr/local/bin/bazel "https://github.com/bazelbuild/bazel/releases/download/$BAZEL_VERSION/bazel-$BAZEL_VERSION-linux-$BAZEL_ARCH_SUFFIX" \
+  && chmod a+x /usr/local/bin/bazel
+
+# Normally we would run "bazel --version" here to make sure bazel
+# was correctly installed, but we can't do that because
+# of # https://github.com/bazelbuild/bazel/issues/11379.
+# We want to keep the arm64 version of the image buildable
+# on x64 with use of qemu-user-static & binfmt emulation,
+# but the self-extraction is broken for bazel currently.
+# The binary will work correctly when run on real arm64
+# hardware, when qemu-user-static isn't getting into the way.
+
+#=================
+# Setup git to access working directory across docker boundary
+
+RUN git config --global --add safe.directory /var/local/jenkins/grpc
+RUN git config --global protocol.file.allow always
+
+
+RUN apt-get install -y gdb
 
 RUN mkdir -p /var/local/jenkins
 
