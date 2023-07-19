@@ -1,0 +1,30 @@
+package {
+    default_applicable_licenses: [
+        "external_grpc-grpc_third_party_utf8_range",
+    ],
+}
+
+license {
+    name: "external_grpc-grpc_third_party_utf8_range",
+    visibility: [":__subpackages__"],
+    license_kinds: [
+        "SPDX-license-identifier-MIT",
+    ],
+    license_text: [
+        "LICENSE",
+    ],
+}
+
+cc_library_static {
+    name: "libgrpc_third_party_utf8_range",
+    defaults: ["grpc_deps_defaults"],
+    srcs: [
+        "naive.c",
+        "range2-neon.c",
+        "range2-sse.c",
+    ],
+    cflags: [
+        "-Wno-unused-parameter",
+    ],
+    export_include_dirs: ["."],
+}
