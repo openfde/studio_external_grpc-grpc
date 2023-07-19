@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (452105 Remove com.android.btservices from apex_available am: 4c07d0)
 /*
  *
  * Copyright 2016 gRPC authors.
@@ -322,3 +323,5 @@ int grpc_sockaddr_set_port(const grpc_resolved_address* resolved_addr,
       return 0;
   }
 }
+=======
+>>>>>>> BRANCH (fae298 [ssl] Fix SSL stack to handle large handshake messages whose)
