@@ -17,28 +17,38 @@
  */
 
 #import "GRPCCallOptions.h"
+#import "GRPCTransport.h"
 #import "internal/GRPCCallOptions+Internal.h"
 
 // The default values for the call options.
 static NSString *const kDefaultServerAuthority = nil;
 static const NSTimeInterval kDefaultTimeout = 0;
-static NSDictionary *const kDefaultInitialMetadata = nil;
+static const BOOL kDefaultFlowControlEnabled = NO;
+static NSArray<id<GRPCInterceptorFactory>> *const kDefaultInterceptorFactories = nil;
+static GRPCMetadataDictionary *const kDefaultInitialMetadata = nil;
 static NSString *const kDefaultUserAgentPrefix = nil;
+static NSString *const kDefaultUserAgentSuffix = nil;
 static const NSUInteger kDefaultResponseSizeLimit = 0;
 static const GRPCCompressionAlgorithm kDefaultCompressionAlgorithm = GRPCCompressNone;
 static const BOOL kDefaultRetryEnabled = YES;
+static const NSTimeInterval kDefaultMaxRetryInterval =
+    0;  // Use transport's default max retry interval
+static const NSTimeInterval kDefaultMinRetryInterval =
+    0;                                        // Use transport's default min retry interval
+static const double kDefaultRetryFactor = 0;  // Use transport's default retry factor
 static const NSTimeInterval kDefaultKeepaliveInterval = 0;
 static const NSTimeInterval kDefaultKeepaliveTimeout = 0;
 static const NSTimeInterval kDefaultConnectMinTimeout = 0;
 static const NSTimeInterval kDefaultConnectInitialBackoff = 0;
 static const NSTimeInterval kDefaultConnectMaxBackoff = 0;
-static NSDictionary *const kDefaultAdditionalChannelArgs = nil;
+static GRPCMetadataDictionary *const kDefaultAdditionalChannelArgs = nil;
 static NSString *const kDefaultPEMRootCertificates = nil;
 static NSString *const kDefaultPEMPrivateKey = nil;
 static NSString *const kDefaultPEMCertificateChain = nil;
 static NSString *const kDefaultOauth2AccessToken = nil;
 static const id<GRPCAuthorizationProtocol> kDefaultAuthTokenProvider = nil;
 static const GRPCTransportType kDefaultTransportType = GRPCTransportTypeChttp2BoringSSL;
+static const GRPCTransportID kDefaultTransport = NULL;
 static NSString *const kDefaultHostNameOverride = nil;
 static const id kDefaultLogContext = nil;
 static NSString *const kDefaultChannelPoolDomain = nil;
@@ -59,23 +69,30 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
  @protected
   NSString *_serverAuthority;
   NSTimeInterval _timeout;
+  BOOL _flowControlEnabled;
+  NSArray<id<GRPCInterceptorFactory>> *_interceptorFactories;
   NSString *_oauth2AccessToken;
   id<GRPCAuthorizationProtocol> _authTokenProvider;
-  NSDictionary *_initialMetadata;
+  GRPCMetadataDictionary *_initialMetadata;
   NSString *_userAgentPrefix;
+  NSString *_userAgentSuffix;
   NSUInteger _responseSizeLimit;
   GRPCCompressionAlgorithm _compressionAlgorithm;
   BOOL _retryEnabled;
+  NSTimeInterval _maxRetryInterval;
+  NSTimeInterval _minRetryInterval;
+  double _retryFactor;
   NSTimeInterval _keepaliveInterval;
   NSTimeInterval _keepaliveTimeout;
   NSTimeInterval _connectMinTimeout;
   NSTimeInterval _connectInitialBackoff;
   NSTimeInterval _connectMaxBackoff;
-  NSDictionary *_additionalChannelArgs;
+  GRPCMetadataDictionary *_additionalChannelArgs;
   NSString *_PEMRootCertificates;
   NSString *_PEMPrivateKey;
   NSString *_PEMCertificateChain;
   GRPCTransportType _transportType;
+  GRPCTransportID _transport;
   NSString *_hostNameOverride;
   id<NSObject> _logContext;
   NSString *_channelPoolDomain;
@@ -84,13 +101,19 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
 
 @synthesize serverAuthority = _serverAuthority;
 @synthesize timeout = _timeout;
+@synthesize flowControlEnabled = _flowControlEnabled;
+@synthesize interceptorFactories = _interceptorFactories;
 @synthesize oauth2AccessToken = _oauth2AccessToken;
 @synthesize authTokenProvider = _authTokenProvider;
 @synthesize initialMetadata = _initialMetadata;
 @synthesize userAgentPrefix = _userAgentPrefix;
+@synthesize userAgentSuffix = _userAgentSuffix;
 @synthesize responseSizeLimit = _responseSizeLimit;
 @synthesize compressionAlgorithm = _compressionAlgorithm;
 @synthesize retryEnabled = _retryEnabled;
+@synthesize maxRetryInterval = _maxRetryInterval;
+@synthesize minRetryInterval = _minRetryInterval;
+@synthesize retryFactor = _retryFactor;
 @synthesize keepaliveInterval = _keepaliveInterval;
 @synthesize keepaliveTimeout = _keepaliveTimeout;
 @synthesize connectMinTimeout = _connectMinTimeout;
@@ -101,6 +124,7 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
 @synthesize PEMPrivateKey = _PEMPrivateKey;
 @synthesize PEMCertificateChain = _PEMCertificateChain;
 @synthesize transportType = _transportType;
+@synthesize transport = _transport;
 @synthesize hostNameOverride = _hostNameOverride;
 @synthesize logContext = _logContext;
 @synthesize channelPoolDomain = _channelPoolDomain;
@@ -109,13 +133,19 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
 - (instancetype)init {
   return [self initWithServerAuthority:kDefaultServerAuthority
                                timeout:kDefaultTimeout
+                    flowControlEnabled:kDefaultFlowControlEnabled
+                  interceptorFactories:kDefaultInterceptorFactories
                      oauth2AccessToken:kDefaultOauth2AccessToken
                      authTokenProvider:kDefaultAuthTokenProvider
                        initialMetadata:kDefaultInitialMetadata
                        userAgentPrefix:kDefaultUserAgentPrefix
+                       userAgentSuffix:kDefaultUserAgentSuffix
                      responseSizeLimit:kDefaultResponseSizeLimit
                   compressionAlgorithm:kDefaultCompressionAlgorithm
                           retryEnabled:kDefaultRetryEnabled
+                      maxRetryInterval:kDefaultMaxRetryInterval
+                      minRetryInterval:kDefaultMinRetryInterval
+                           retryFactor:kDefaultRetryFactor
                      keepaliveInterval:kDefaultKeepaliveInterval
                       keepaliveTimeout:kDefaultKeepaliveTimeout
                      connectMinTimeout:kDefaultConnectMinTimeout
@@ -126,6 +156,7 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
                          PEMPrivateKey:kDefaultPEMPrivateKey
                    PEMCertificateChain:kDefaultPEMCertificateChain
                          transportType:kDefaultTransportType
+                             transport:kDefaultTransport
                       hostNameOverride:kDefaultHostNameOverride
                             logContext:kDefaultLogContext
                      channelPoolDomain:kDefaultChannelPoolDomain
@@ -134,23 +165,30 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
 
 - (instancetype)initWithServerAuthority:(NSString *)serverAuthority
                                 timeout:(NSTimeInterval)timeout
+                     flowControlEnabled:(BOOL)flowControlEnabled
+                   interceptorFactories:(NSArray<id<GRPCInterceptorFactory>> *)interceptorFactories
                       oauth2AccessToken:(NSString *)oauth2AccessToken
                       authTokenProvider:(id<GRPCAuthorizationProtocol>)authTokenProvider
-                        initialMetadata:(NSDictionary *)initialMetadata
+                        initialMetadata:(GRPCMetadataDictionary *)initialMetadata
                         userAgentPrefix:(NSString *)userAgentPrefix
+                        userAgentSuffix:(NSString *)userAgentSuffix
                       responseSizeLimit:(NSUInteger)responseSizeLimit
                    compressionAlgorithm:(GRPCCompressionAlgorithm)compressionAlgorithm
                            retryEnabled:(BOOL)retryEnabled
+                       maxRetryInterval:(NSTimeInterval)maxRetryInterval
+                       minRetryInterval:(NSTimeInterval)minRetryInterval
+                            retryFactor:(double)retryFactor
                       keepaliveInterval:(NSTimeInterval)keepaliveInterval
                        keepaliveTimeout:(NSTimeInterval)keepaliveTimeout
                       connectMinTimeout:(NSTimeInterval)connectMinTimeout
                   connectInitialBackoff:(NSTimeInterval)connectInitialBackoff
                       connectMaxBackoff:(NSTimeInterval)connectMaxBackoff
-                  additionalChannelArgs:(NSDictionary *)additionalChannelArgs
+                  additionalChannelArgs:(GRPCMetadataDictionary *)additionalChannelArgs
                     PEMRootCertificates:(NSString *)PEMRootCertificates
                           PEMPrivateKey:(NSString *)PEMPrivateKey
                     PEMCertificateChain:(NSString *)PEMCertificateChain
                           transportType:(GRPCTransportType)transportType
+                              transport:(GRPCTransportID)transport
                        hostNameOverride:(NSString *)hostNameOverride
                              logContext:(id)logContext
                       channelPoolDomain:(NSString *)channelPoolDomain
@@ -158,29 +196,36 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
   if ((self = [super init])) {
     _serverAuthority = [serverAuthority copy];
     _timeout = timeout < 0 ? 0 : timeout;
+    _flowControlEnabled = flowControlEnabled;
+    _interceptorFactories = interceptorFactories;
     _oauth2AccessToken = [oauth2AccessToken copy];
     _authTokenProvider = authTokenProvider;
-    _initialMetadata =
-        initialMetadata == nil
-            ? nil
-            : [[NSDictionary alloc] initWithDictionary:initialMetadata copyItems:YES];
+    _initialMetadata = initialMetadata == nil
+                           ? nil
+                           : [[NSDictionary alloc] initWithDictionary:initialMetadata
+                                                            copyItems:YES];
     _userAgentPrefix = [userAgentPrefix copy];
+    _userAgentSuffix = [userAgentSuffix copy];
     _responseSizeLimit = responseSizeLimit;
     _compressionAlgorithm = compressionAlgorithm;
     _retryEnabled = retryEnabled;
+    _maxRetryInterval = maxRetryInterval;
+    _minRetryInterval = minRetryInterval;
+    _retryFactor = retryFactor;
     _keepaliveInterval = keepaliveInterval < 0 ? 0 : keepaliveInterval;
     _keepaliveTimeout = keepaliveTimeout < 0 ? 0 : keepaliveTimeout;
     _connectMinTimeout = connectMinTimeout < 0 ? 0 : connectMinTimeout;
     _connectInitialBackoff = connectInitialBackoff < 0 ? 0 : connectInitialBackoff;
     _connectMaxBackoff = connectMaxBackoff < 0 ? 0 : connectMaxBackoff;
-    _additionalChannelArgs =
-        additionalChannelArgs == nil
-            ? nil
-            : [[NSDictionary alloc] initWithDictionary:additionalChannelArgs copyItems:YES];
+    _additionalChannelArgs = additionalChannelArgs == nil
+                                 ? nil
+                                 : [[NSDictionary alloc] initWithDictionary:additionalChannelArgs
+                                                                  copyItems:YES];
     _PEMRootCertificates = [PEMRootCertificates copy];
     _PEMPrivateKey = [PEMPrivateKey copy];
     _PEMCertificateChain = [PEMCertificateChain copy];
     _transportType = transportType;
+    _transport = transport;
     _hostNameOverride = [hostNameOverride copy];
     _logContext = logContext;
     _channelPoolDomain = [channelPoolDomain copy];
@@ -193,13 +238,19 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
   GRPCCallOptions *newOptions =
       [[GRPCCallOptions allocWithZone:zone] initWithServerAuthority:_serverAuthority
                                                             timeout:_timeout
+                                                 flowControlEnabled:_flowControlEnabled
+                                               interceptorFactories:_interceptorFactories
                                                   oauth2AccessToken:_oauth2AccessToken
                                                   authTokenProvider:_authTokenProvider
                                                     initialMetadata:_initialMetadata
                                                     userAgentPrefix:_userAgentPrefix
+                                                    userAgentSuffix:_userAgentSuffix
                                                   responseSizeLimit:_responseSizeLimit
                                                compressionAlgorithm:_compressionAlgorithm
                                                        retryEnabled:_retryEnabled
+                                                   maxRetryInterval:_maxRetryInterval
+                                                   minRetryInterval:_minRetryInterval
+                                                        retryFactor:_retryFactor
                                                   keepaliveInterval:_keepaliveInterval
                                                    keepaliveTimeout:_keepaliveTimeout
                                                   connectMinTimeout:_connectMinTimeout
@@ -210,6 +261,7 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
                                                       PEMPrivateKey:_PEMPrivateKey
                                                 PEMCertificateChain:_PEMCertificateChain
                                                       transportType:_transportType
+                                                          transport:_transport
                                                    hostNameOverride:_hostNameOverride
                                                          logContext:_logContext
                                                   channelPoolDomain:_channelPoolDomain
@@ -221,14 +273,20 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
   GRPCMutableCallOptions *newOptions = [[GRPCMutableCallOptions allocWithZone:zone]
       initWithServerAuthority:[_serverAuthority copy]
                       timeout:_timeout
+           flowControlEnabled:_flowControlEnabled
+         interceptorFactories:_interceptorFactories
             oauth2AccessToken:[_oauth2AccessToken copy]
             authTokenProvider:_authTokenProvider
               initialMetadata:[[NSDictionary alloc] initWithDictionary:_initialMetadata
                                                              copyItems:YES]
               userAgentPrefix:[_userAgentPrefix copy]
+              userAgentSuffix:[_userAgentSuffix copy]
             responseSizeLimit:_responseSizeLimit
          compressionAlgorithm:_compressionAlgorithm
                  retryEnabled:_retryEnabled
+             maxRetryInterval:_maxRetryInterval
+             minRetryInterval:_minRetryInterval
+                  retryFactor:_retryFactor
             keepaliveInterval:_keepaliveInterval
              keepaliveTimeout:_keepaliveTimeout
             connectMinTimeout:_connectMinTimeout
@@ -240,6 +298,7 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
                 PEMPrivateKey:[_PEMPrivateKey copy]
           PEMCertificateChain:[_PEMCertificateChain copy]
                 transportType:_transportType
+                    transport:_transport
              hostNameOverride:[_hostNameOverride copy]
                    logContext:_logContext
             channelPoolDomain:[_channelPoolDomain copy]
@@ -250,9 +309,13 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
 - (BOOL)hasChannelOptionsEqualTo:(GRPCCallOptions *)callOptions {
   if (callOptions == nil) return NO;
   if (!areObjectsEqual(callOptions.userAgentPrefix, _userAgentPrefix)) return NO;
+  if (!areObjectsEqual(callOptions.userAgentSuffix, _userAgentSuffix)) return NO;
   if (!(callOptions.responseSizeLimit == _responseSizeLimit)) return NO;
   if (!(callOptions.compressionAlgorithm == _compressionAlgorithm)) return NO;
   if (!(callOptions.retryEnabled == _retryEnabled)) return NO;
+  if (!(callOptions.maxRetryInterval == _maxRetryInterval)) return NO;
+  if (!(callOptions.minRetryInterval == _minRetryInterval)) return NO;
+  if (!(callOptions.retryFactor == _retryFactor)) return NO;
   if (!(callOptions.keepaliveInterval == _keepaliveInterval)) return NO;
   if (!(callOptions.keepaliveTimeout == _keepaliveTimeout)) return NO;
   if (!(callOptions.connectMinTimeout == _connectMinTimeout)) return NO;
@@ -264,6 +327,7 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
   if (!areObjectsEqual(callOptions.PEMCertificateChain, _PEMCertificateChain)) return NO;
   if (!areObjectsEqual(callOptions.hostNameOverride, _hostNameOverride)) return NO;
   if (!(callOptions.transportType == _transportType)) return NO;
+  if (!(TransportIDIsEqual(callOptions.transport, _transport))) return NO;
   if (!areObjectsEqual(callOptions.logContext, _logContext)) return NO;
   if (!areObjectsEqual(callOptions.channelPoolDomain, _channelPoolDomain)) return NO;
   if (!(callOptions.channelID == _channelID)) return NO;
@@ -274,6 +338,7 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
 - (NSUInteger)channelOptionsHash {
   NSUInteger result = 0;
   result ^= _userAgentPrefix.hash;
+  result ^= _userAgentSuffix.hash;
   result ^= _responseSizeLimit;
   result ^= _compressionAlgorithm;
   result ^= _retryEnabled;
@@ -288,6 +353,7 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
   result ^= _PEMCertificateChain.hash;
   result ^= _hostNameOverride.hash;
   result ^= _transportType;
+  result ^= TransportIDHash(_transport);
   result ^= _logContext.hash;
   result ^= _channelPoolDomain.hash;
   result ^= _channelID;
@@ -301,13 +367,19 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
 
 @dynamic serverAuthority;
 @dynamic timeout;
+@dynamic flowControlEnabled;
+@dynamic interceptorFactories;
 @dynamic oauth2AccessToken;
 @dynamic authTokenProvider;
 @dynamic initialMetadata;
 @dynamic userAgentPrefix;
+@dynamic userAgentSuffix;
 @dynamic responseSizeLimit;
 @dynamic compressionAlgorithm;
 @dynamic retryEnabled;
+@dynamic maxRetryInterval;
+@dynamic minRetryInterval;
+@dynamic retryFactor;
 @dynamic keepaliveInterval;
 @dynamic keepaliveTimeout;
 @dynamic connectMinTimeout;
@@ -318,6 +390,7 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
 @dynamic PEMPrivateKey;
 @dynamic PEMCertificateChain;
 @dynamic transportType;
+@dynamic transport;
 @dynamic hostNameOverride;
 @dynamic logContext;
 @dynamic channelPoolDomain;
@@ -326,13 +399,19 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
 - (instancetype)init {
   return [self initWithServerAuthority:kDefaultServerAuthority
                                timeout:kDefaultTimeout
+                    flowControlEnabled:kDefaultFlowControlEnabled
+                  interceptorFactories:kDefaultInterceptorFactories
                      oauth2AccessToken:kDefaultOauth2AccessToken
                      authTokenProvider:kDefaultAuthTokenProvider
                        initialMetadata:kDefaultInitialMetadata
                        userAgentPrefix:kDefaultUserAgentPrefix
+                       userAgentSuffix:kDefaultUserAgentSuffix
                      responseSizeLimit:kDefaultResponseSizeLimit
                   compressionAlgorithm:kDefaultCompressionAlgorithm
                           retryEnabled:kDefaultRetryEnabled
+                      maxRetryInterval:kDefaultMaxRetryInterval
+                      minRetryInterval:kDefaultMinRetryInterval
+                           retryFactor:kDefaultRetryFactor
                      keepaliveInterval:kDefaultKeepaliveInterval
                       keepaliveTimeout:kDefaultKeepaliveTimeout
                      connectMinTimeout:kDefaultConnectMinTimeout
@@ -343,6 +422,7 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
                          PEMPrivateKey:kDefaultPEMPrivateKey
                    PEMCertificateChain:kDefaultPEMCertificateChain
                          transportType:kDefaultTransportType
+                             transport:kDefaultTransport
                       hostNameOverride:kDefaultHostNameOverride
                             logContext:kDefaultLogContext
                      channelPoolDomain:kDefaultChannelPoolDomain
@@ -353,13 +433,19 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
   GRPCCallOptions *newOptions =
       [[GRPCCallOptions allocWithZone:zone] initWithServerAuthority:_serverAuthority
                                                             timeout:_timeout
+                                                 flowControlEnabled:_flowControlEnabled
+                                               interceptorFactories:_interceptorFactories
                                                   oauth2AccessToken:_oauth2AccessToken
                                                   authTokenProvider:_authTokenProvider
                                                     initialMetadata:_initialMetadata
                                                     userAgentPrefix:_userAgentPrefix
+                                                    userAgentSuffix:_userAgentSuffix
                                                   responseSizeLimit:_responseSizeLimit
                                                compressionAlgorithm:_compressionAlgorithm
                                                        retryEnabled:_retryEnabled
+                                                   maxRetryInterval:_maxRetryInterval
+                                                   minRetryInterval:_minRetryInterval
+                                                        retryFactor:_retryFactor
                                                   keepaliveInterval:_keepaliveInterval
                                                    keepaliveTimeout:_keepaliveTimeout
                                                   connectMinTimeout:_connectMinTimeout
@@ -370,6 +456,7 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
                                                       PEMPrivateKey:_PEMPrivateKey
                                                 PEMCertificateChain:_PEMCertificateChain
                                                       transportType:_transportType
+                                                          transport:_transport
                                                    hostNameOverride:_hostNameOverride
                                                          logContext:_logContext
                                                   channelPoolDomain:_channelPoolDomain
@@ -381,13 +468,19 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
   GRPCMutableCallOptions *newOptions = [[GRPCMutableCallOptions allocWithZone:zone]
       initWithServerAuthority:_serverAuthority
                       timeout:_timeout
+           flowControlEnabled:_flowControlEnabled
+         interceptorFactories:_interceptorFactories
             oauth2AccessToken:_oauth2AccessToken
             authTokenProvider:_authTokenProvider
               initialMetadata:_initialMetadata
               userAgentPrefix:_userAgentPrefix
+              userAgentSuffix:_userAgentSuffix
             responseSizeLimit:_responseSizeLimit
          compressionAlgorithm:_compressionAlgorithm
                  retryEnabled:_retryEnabled
+             maxRetryInterval:_maxRetryInterval
+             minRetryInterval:_minRetryInterval
+                  retryFactor:_retryFactor
             keepaliveInterval:_keepaliveInterval
              keepaliveTimeout:_keepaliveTimeout
             connectMinTimeout:_connectMinTimeout
@@ -398,6 +491,7 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
                 PEMPrivateKey:_PEMPrivateKey
           PEMCertificateChain:_PEMCertificateChain
                 transportType:_transportType
+                    transport:_transport
              hostNameOverride:_hostNameOverride
                    logContext:_logContext
             channelPoolDomain:_channelPoolDomain
@@ -417,6 +511,14 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
   }
 }
 
+- (void)setFlowControlEnabled:(BOOL)flowControlEnabled {
+  _flowControlEnabled = flowControlEnabled;
+}
+
+- (void)setInterceptorFactories:(NSArray<id<GRPCInterceptorFactory>> *)interceptorFactories {
+  _interceptorFactories = interceptorFactories;
+}
+
 - (void)setOauth2AccessToken:(NSString *)oauth2AccessToken {
   _oauth2AccessToken = [oauth2AccessToken copy];
 }
@@ -425,12 +527,16 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
   _authTokenProvider = authTokenProvider;
 }
 
-- (void)setInitialMetadata:(NSDictionary *)initialMetadata {
+- (void)setInitialMetadata:(GRPCMetadataDictionary *)initialMetadata {
   _initialMetadata = [[NSDictionary alloc] initWithDictionary:initialMetadata copyItems:YES];
 }
 
 - (void)setUserAgentPrefix:(NSString *)userAgentPrefix {
   _userAgentPrefix = [userAgentPrefix copy];
+}
+
+- (void)setUserAgentSuffix:(NSString *)userAgentSuffix {
+  _userAgentSuffix = [userAgentSuffix copy];
 }
 
 - (void)setResponseSizeLimit:(NSUInteger)responseSizeLimit {
@@ -443,6 +549,18 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
 
 - (void)setRetryEnabled:(BOOL)retryEnabled {
   _retryEnabled = retryEnabled;
+}
+
+- (void)setMaxRetryInterval:(NSTimeInterval)maxRetryInterval {
+  _maxRetryInterval = maxRetryInterval;
+}
+
+- (void)setMinRetryInterval:(NSTimeInterval)minRetryInterval {
+  _minRetryInterval = minRetryInterval;
+}
+
+- (void)setRetryFactor:(double)retryFactor {
+  _retryFactor = retryFactor;
 }
 
 - (void)setKeepaliveInterval:(NSTimeInterval)keepaliveInterval {
@@ -485,9 +603,9 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
   }
 }
 
-- (void)setAdditionalChannelArgs:(NSDictionary *)additionalChannelArgs {
-  _additionalChannelArgs =
-      [[NSDictionary alloc] initWithDictionary:additionalChannelArgs copyItems:YES];
+- (void)setAdditionalChannelArgs:(GRPCMetadataDictionary *)additionalChannelArgs {
+  _additionalChannelArgs = [[NSDictionary alloc] initWithDictionary:additionalChannelArgs
+                                                          copyItems:YES];
 }
 
 - (void)setPEMRootCertificates:(NSString *)PEMRootCertificates {
@@ -504,6 +622,10 @@ static BOOL areObjectsEqual(id obj1, id obj2) {
 
 - (void)setTransportType:(GRPCTransportType)transportType {
   _transportType = transportType;
+}
+
+- (void)setTransport:(GRPCTransportID)transport {
+  _transport = transport;
 }
 
 - (void)setHostNameOverride:(NSString *)hostNameOverride {
