@@ -1,0 +1,49 @@
+package {
+    default_applicable_licenses: [
+        "external_grpc-grpc_third_party_upb",
+    ],
+}
+
+license {
+    name: "external_grpc-grpc_third_party_upb",
+    visibility: [":__subpackages__"],
+    license_kinds: [
+        "SPDX-license-identifier-BSD",
+    ],
+    license_text: [
+        "LICENSE",
+    ],
+}
+
+cc_library_static {
+    name: "libgrpc_third_party_upb",
+    defaults: ["grpc_deps_defaults"],
+    srcs: [
+        "upb/base/status.c",
+        "upb/collections/array.c",
+        "upb/collections/map.c",
+        "upb/collections/map_sorter.c",
+        "upb/hash/common.c",
+        "upb/lex/atoi.c",
+        "upb/lex/round_trip.c",
+        "upb/lex/strtod.c",
+        "upb/lex/unicode.c",
+        "upb/mem/alloc.c",
+        "upb/mem/arena.c",
+        "upb/message/message.c",
+        "upb/mini_table/common.c",
+        "upb/mini_table/decode.c",
+        "upb/mini_table/encode.c",
+        "upb/mini_table/extension_registry.c",
+        "upb/wire/decode.c",
+        "upb/wire/decode_fast.c",
+        "upb/wire/encode.c",
+        "upb/wire/eps_copy_input_stream.c",
+        "upb/wire/reader.c",
+    ],
+    cflags: [
+        "-Wno-unused-parameter",
+    ],
+    whole_static_libs: ["libgrpc_third_party_utf8_range"],
+    export_include_dirs: ["."],
+}
