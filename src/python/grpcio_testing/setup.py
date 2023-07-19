@@ -18,6 +18,9 @@ import sys
 
 import setuptools
 
+_PACKAGE_PATH = os.path.realpath(os.path.dirname(__file__))
+_README_PATH = os.path.join(_PACKAGE_PATH, "README.rst")
+
 # Ensure we're in the proper directory whether or not we're being used by pip.
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
@@ -28,7 +31,7 @@ import grpc_version
 class _NoOpCommand(setuptools.Command):
     """No-op command."""
 
-    description = ''
+    description = ""
     user_options = []
 
     def initialize_options(self):
@@ -42,36 +45,39 @@ class _NoOpCommand(setuptools.Command):
 
 
 PACKAGE_DIRECTORIES = {
-    '': '.',
+    "": ".",
 }
 
 INSTALL_REQUIRES = (
-    'protobuf>=3.6.0',
-    'grpcio>={version}'.format(version=grpc_version.VERSION),
+    "protobuf>=4.21.6",
+    "grpcio>={version}".format(version=grpc_version.VERSION),
 )
 
 try:
     import testing_commands as _testing_commands
+
     # we are in the build environment, otherwise the above import fails
     COMMAND_CLASS = {
         # Run preprocess from the repository *before* doing any packaging!
-        'preprocess': _testing_commands.Preprocess,
+        "preprocess": _testing_commands.Preprocess,
     }
 except ImportError:
     COMMAND_CLASS = {
         # wire up commands to no-op not to break the external dependencies
-        'preprocess': _NoOpCommand,
+        "preprocess": _NoOpCommand,
     }
 
 setuptools.setup(
-    name='grpcio-testing',
+    name="grpcio-testing",
     version=grpc_version.VERSION,
-    license='Apache License 2.0',
-    description='Testing utilities for gRPC Python',
-    author='The gRPC Authors',
-    author_email='grpc-io@googlegroups.com',
-    url='https://grpc.io',
+    license="Apache License 2.0",
+    description="Testing utilities for gRPC Python",
+    long_description=open(_README_PATH, "r").read(),
+    author="The gRPC Authors",
+    author_email="grpc-io@googlegroups.com",
+    url="https://grpc.io",
     package_dir=PACKAGE_DIRECTORIES,
-    packages=setuptools.find_packages('.'),
+    packages=setuptools.find_packages("."),
     install_requires=INSTALL_REQUIRES,
-    cmdclass=COMMAND_CLASS)
+    cmdclass=COMMAND_CLASS,
+)
