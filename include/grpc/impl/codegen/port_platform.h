@@ -19,14 +19,9 @@
 #ifndef GRPC_IMPL_CODEGEN_PORT_PLATFORM_H
 #define GRPC_IMPL_CODEGEN_PORT_PLATFORM_H
 
-/*
- * Define GPR_BACKWARDS_COMPATIBILITY_MODE to try harder to be ABI
- * compatible with older platforms (currently only on Linux)
- * Causes:
- *  - some libc calls to be gotten via dlsym
- *  - some syscalls to be made directly
- */
+// IWYU pragma: private
 
+<<<<<<< HEAD   (452105 Remove com.android.btservices from apex_available am: 4c07d0)
 /* Get windows.h included everywhere (we need it) */
 #if defined(_WIN64) || defined(WIN64) || defined(_WIN32) || defined(WIN32)
 #ifndef WIN32_LEAN_AND_MEAN
@@ -604,5 +599,9 @@ typedef unsigned __int64 uint64_t;
 #ifndef __STDC_FORMAT_MACROS
 #define __STDC_FORMAT_MACROS
 #endif
+=======
+/// TODO(chengyuc): Remove this file after solving compatibility.
+#include <grpc/support/port_platform.h>
+>>>>>>> BRANCH (fae298 [ssl] Fix SSL stack to handle large handshake messages whose)
 
 #endif /* GRPC_IMPL_CODEGEN_PORT_PLATFORM_H */

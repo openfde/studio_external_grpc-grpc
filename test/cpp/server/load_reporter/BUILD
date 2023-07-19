@@ -12,9 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-licenses(["notice"])  # Apache v2
+load("//bazel:grpc_build_system.bzl", "grpc_cc_test", "grpc_package")
 
-load("//bazel:grpc_build_system.bzl", "grpc_cc_binary", "grpc_cc_library", "grpc_cc_test", "grpc_package")
+licenses(["notice"])
 
 grpc_package(name = "test/cpp/server/load_reporter")
 
@@ -35,14 +35,14 @@ grpc_cc_test(
     srcs = ["load_reporter_test.cc"],
     external_deps = [
         "gtest",
-        "gmock",
         "opencensus-stats-test",
     ],
+    tags = ["no_windows"],
     deps = [
         "//:gpr",
         "//:grpc",
         "//:lb_load_reporter",
-        "//:lb_server_load_reporting_filter",
+        "//src/core:lb_server_load_reporting_filter",
         "//test/core/util:grpc_test_util",
     ],
 )
