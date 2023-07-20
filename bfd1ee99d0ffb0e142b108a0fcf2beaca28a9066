@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59efb279_5a676f89",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1307979
+      },
+      "writtenOn": "2023-07-20T05:47:16Z",
+      "side": 1,
+      "message": "Added update_android_bp.sh",
+      "parentUuid": "1ade49d4_7969272a",
+      "revId": "bfd1ee99d0ffb0e142b108a0fcf2beaca28a9066",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91fda5ee_6e78dac0",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-07-19T19:15:25Z",
       "side": 1,
       "message": "and",
+      "range": {
+        "startLine": 46,
+        "startChar": 25,
+        "endLine": 46,
+        "endChar": 32
+      },
+      "revId": "bfd1ee99d0ffb0e142b108a0fcf2beaca28a9066",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86be22e5_237e482e",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1307979
+      },
+      "writtenOn": "2023-07-20T05:47:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91fda5ee_6e78dac0",
       "range": {
         "startLine": 46,
         "startChar": 25,
