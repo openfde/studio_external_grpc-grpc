@@ -1,4 +1,10 @@
+<<<<<<< HEAD   (452105 Remove com.android.btservices from apex_available am: 4c07d0)
 ccross@google.com
 joeo@google.com
 jdesprez@google.com
 krzysio@google.com
+=======
+# Top level ownership
+@markdroth **/OWNERS
+@a11r **/OWNERS
+>>>>>>> BRANCH (fae298 [ssl] Fix SSL stack to handle large handshake messages whose)
