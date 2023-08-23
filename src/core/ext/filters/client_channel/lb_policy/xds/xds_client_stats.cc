@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (3ef1b5 Upgrade gRPC to version 1.24.3.)
 /*
  *
  * Copyright 2018 gRPC authors.
@@ -195,3 +196,5 @@ void XdsClientStats::AddCallDropped(const UniquePtr<char>& category) {
 }
 
 }  // namespace grpc_core
+=======
+>>>>>>> BRANCH (c1d176 Merge pull request #20948 from yashykt/v1.25.0-bump)
