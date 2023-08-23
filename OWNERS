@@ -1,4 +1,12 @@
+<<<<<<< HEAD   (87fc22 Upgrade gRPC to version 1.25.0.)
 ccross@google.com
 joeo@google.com
 jdesprez@google.com
 krzysio@google.com
+=======
+# Top level ownership
+@markdroth **/OWNERS
+@nicolasnoble **/OWNERS
+@a11r **/OWNERS
+
+>>>>>>> BRANCH (de893a Merge pull request #21502 from gnossen/v1.26.x)
