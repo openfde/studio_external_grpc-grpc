@@ -14,4 +14,8 @@
 
 # AUTO-GENERATED FROM `$REPO_ROOT/templates/src/python/grpcio/grpc/_grpcio_metadata.py.template`!!!
 
+<<<<<<< HEAD   (de2041 Upgrade gRPC to version 1.27.3.)
 __version__ = """1.27.3"""
+=======
+__version__ = """1.28.2"""
+>>>>>>> BRANCH (e122aa Merge pull request #23010 from stanley-cheung/bump-1-28-for-)

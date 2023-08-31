@@ -14,6 +14,10 @@
 
 module GRPC
   module Tools
+<<<<<<< HEAD   (de2041 Upgrade gRPC to version 1.27.3.)
     VERSION = '1.27.3'
+=======
+    VERSION = '1.28.2'
+>>>>>>> BRANCH (e122aa Merge pull request #23010 from stanley-cheung/bump-1-28-for-)
   end
 end
