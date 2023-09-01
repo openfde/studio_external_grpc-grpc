@@ -44,15 +44,33 @@ class XdsApi {
   static const char* kCdsTypeUrl;
   static const char* kEdsTypeUrl;
 
-  struct RdsUpdate {
-    // The name to use in the CDS request.
+  struct RdsRoute {
+    std::string service;
+    std::string method;
     std::string cluster_name;
 
+<<<<<<< HEAD   (1d7bf7 Upgrade gRPC to version 1.28.2.)
     bool operator==(const RdsUpdate& other) const {
       return cluster_name == other.cluster_name;
+=======
+    bool operator==(const RdsRoute& other) const {
+      return (service == other.service && method == other.method &&
+              cluster_name == other.cluster_name);
+>>>>>>> BRANCH (7d89db Merge pull request #23014 from stanley-cheung/bump-1-29-for-)
     }
   };
 
+<<<<<<< HEAD   (1d7bf7 Upgrade gRPC to version 1.28.2.)
+=======
+  struct RdsUpdate {
+    std::vector<RdsRoute> routes;
+
+    bool operator==(const RdsUpdate& other) const {
+      return routes == other.routes;
+    }
+  };
+
+>>>>>>> BRANCH (7d89db Merge pull request #23014 from stanley-cheung/bump-1-29-for-)
   // TODO(roth): When we can use absl::variant<>, consider using that
   // here, to enforce the fact that only one of the two fields can be set.
   struct LdsUpdate {
@@ -247,6 +265,10 @@ class XdsApi {
       const grpc_slice& encoded_response,
       const std::string& expected_server_name,
       const std::string& expected_route_config_name,
+<<<<<<< HEAD   (1d7bf7 Upgrade gRPC to version 1.28.2.)
+=======
+      const bool xds_routing_enabled,
+>>>>>>> BRANCH (7d89db Merge pull request #23014 from stanley-cheung/bump-1-29-for-)
       const std::set<StringView>& expected_cluster_names,
       const std::set<StringView>& expected_eds_service_names,
       absl::optional<LdsUpdate>* lds_update,

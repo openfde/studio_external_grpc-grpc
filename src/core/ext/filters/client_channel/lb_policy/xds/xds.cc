@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (1d7bf7 Upgrade gRPC to version 1.28.2.)
 /*
  *
  * Copyright 2018 gRPC authors.
@@ -1752,3 +1753,5 @@ void grpc_lb_policy_xds_init() {
 }
 
 void grpc_lb_policy_xds_shutdown() {}
+=======
+>>>>>>> BRANCH (7d89db Merge pull request #23014 from stanley-cheung/bump-1-29-for-)

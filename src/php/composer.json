@@ -2,7 +2,11 @@
   "name": "grpc/grpc-dev",
   "description": "gRPC library for PHP - for Development use only",
   "license": "Apache-2.0",
+<<<<<<< HEAD   (1d7bf7 Upgrade gRPC to version 1.28.2.)
   "version": "1.28.2",
+=======
+  "version": "1.29.1",
+>>>>>>> BRANCH (7d89db Merge pull request #23014 from stanley-cheung/bump-1-29-for-)
   "require": {
     "php": ">=5.5.0",
     "google/protobuf": "^v3.3.0"

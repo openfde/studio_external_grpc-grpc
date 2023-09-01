@@ -22,6 +22,10 @@
 #include <limits.h>
 #include <string.h>
 
+<<<<<<< HEAD   (1d7bf7 Upgrade gRPC to version 1.28.2.)
+=======
+#include "absl/strings/str_format.h"
+>>>>>>> BRANCH (7d89db Merge pull request #23014 from stanley-cheung/bump-1-29-for-)
 #include "absl/strings/str_join.h"
 
 #include <grpc/byte_buffer_reader.h>
@@ -896,6 +900,7 @@ void XdsClient::ChannelState::AdsCallState::AcceptLdsUpdate(
   }
   if (GRPC_TRACE_FLAG_ENABLED(grpc_xds_client_trace)) {
     gpr_log(GPR_INFO,
+<<<<<<< HEAD   (1d7bf7 Upgrade gRPC to version 1.28.2.)
             "[xds_client %p] LDS update received: route_config_name=%s, "
             "cluster_name=%s",
             xds_client(),
@@ -905,6 +910,24 @@ void XdsClient::ChannelState::AdsCallState::AcceptLdsUpdate(
             (lds_update->rds_update.has_value()
                  ? lds_update->rds_update->cluster_name.c_str()
                  : "<to be obtained via RDS>"));
+=======
+            "[xds_client %p] LDS update received: route_config_name=%s",
+            xds_client(),
+            (!lds_update->route_config_name.empty()
+                 ? lds_update->route_config_name.c_str()
+                 : "<inlined>"));
+    if (lds_update->rds_update.has_value()) {
+      gpr_log(GPR_INFO, "  RouteConfiguration contains %" PRIuPTR " routes",
+              lds_update->rds_update.value().routes.size());
+      for (const auto& route : lds_update->rds_update.value().routes) {
+        gpr_log(GPR_INFO,
+                "  route: { service=\"%s\", "
+                "method=\"%s\" }, cluster=\"%s\" }",
+                route.service.c_str(), route.method.c_str(),
+                route.cluster_name.c_str());
+      }
+    }
+>>>>>>> BRANCH (7d89db Merge pull request #23014 from stanley-cheung/bump-1-29-for-)
   }
   auto& lds_state = state_map_[XdsApi::kLdsTypeUrl];
   auto& state = lds_state.subscribed_resources[xds_client()->server_name_];
@@ -930,7 +953,11 @@ void XdsClient::ChannelState::AdsCallState::AcceptLdsUpdate(
     // the watcher immediately.
     RefCountedPtr<ServiceConfig> service_config;
     grpc_error* error = xds_client()->CreateServiceConfig(
+<<<<<<< HEAD   (1d7bf7 Upgrade gRPC to version 1.28.2.)
         xds_client()->lds_result_->rds_update->cluster_name, &service_config);
+=======
+        xds_client()->lds_result_->rds_update.value(), &service_config);
+>>>>>>> BRANCH (7d89db Merge pull request #23014 from stanley-cheung/bump-1-29-for-)
     if (error == GRPC_ERROR_NONE) {
       xds_client()->service_config_watcher_->OnServiceConfigChanged(
           std::move(service_config));
@@ -947,7 +974,20 @@ void XdsClient::ChannelState::AdsCallState::AcceptLdsUpdate(
 void XdsClient::ChannelState::AdsCallState::AcceptRdsUpdate(
     absl::optional<XdsApi::RdsUpdate> rds_update) {
   if (!rds_update.has_value()) {
+<<<<<<< HEAD   (1d7bf7 Upgrade gRPC to version 1.28.2.)
+=======
     gpr_log(GPR_INFO,
+            "[xds_client %p] RDS update does not include requested resource",
+            xds_client());
+    xds_client()->service_config_watcher_->OnError(
+        GRPC_ERROR_CREATE_FROM_STATIC_STRING(
+            "RDS update does not include requested resource"));
+    return;
+  }
+  if (GRPC_TRACE_FLAG_ENABLED(grpc_xds_client_trace)) {
+>>>>>>> BRANCH (7d89db Merge pull request #23014 from stanley-cheung/bump-1-29-for-)
+    gpr_log(GPR_INFO,
+<<<<<<< HEAD   (1d7bf7 Upgrade gRPC to version 1.28.2.)
             "[xds_client %p] RDS update does not include requested resource",
             xds_client());
     xds_client()->service_config_watcher_->OnError(
@@ -958,6 +998,18 @@ void XdsClient::ChannelState::AdsCallState::AcceptRdsUpdate(
   if (GRPC_TRACE_FLAG_ENABLED(grpc_xds_client_trace)) {
     gpr_log(GPR_INFO, "[xds_client %p] RDS update received: cluster_name=%s",
             xds_client(), rds_update->cluster_name.c_str());
+=======
+            "[xds_client %p] RDS update received;  RouteConfiguration contains "
+            "%" PRIuPTR " routes",
+            this, rds_update.value().routes.size());
+    for (const auto& route : rds_update.value().routes) {
+      gpr_log(GPR_INFO,
+              "  route: { service=\"%s\", "
+              "method=\"%s\" }, cluster=\"%s\" }",
+              route.service.c_str(), route.method.c_str(),
+              route.cluster_name.c_str());
+    }
+>>>>>>> BRANCH (7d89db Merge pull request #23014 from stanley-cheung/bump-1-29-for-)
   }
   auto& rds_state = state_map_[XdsApi::kRdsTypeUrl];
   auto& state =
@@ -977,7 +1029,11 @@ void XdsClient::ChannelState::AdsCallState::AcceptRdsUpdate(
   // Notify the watcher.
   RefCountedPtr<ServiceConfig> service_config;
   grpc_error* error = xds_client()->CreateServiceConfig(
+<<<<<<< HEAD   (1d7bf7 Upgrade gRPC to version 1.28.2.)
       xds_client()->rds_result_->cluster_name, &service_config);
+=======
+      xds_client()->rds_result_.value(), &service_config);
+>>>>>>> BRANCH (7d89db Merge pull request #23014 from stanley-cheung/bump-1-29-for-)
   if (error == GRPC_ERROR_NONE) {
     xds_client()->service_config_watcher_->OnServiceConfigChanged(
         std::move(service_config));
@@ -1226,7 +1282,11 @@ void XdsClient::ChannelState::AdsCallState::OnResponseReceivedLocked(
       (xds_client->lds_result_.has_value()
            ? xds_client->lds_result_->route_config_name
            : ""),
+<<<<<<< HEAD   (1d7bf7 Upgrade gRPC to version 1.28.2.)
       ads_calld->ClusterNamesForRequest(),
+=======
+      xds_client->xds_routing_enabled_, ads_calld->ClusterNamesForRequest(),
+>>>>>>> BRANCH (7d89db Merge pull request #23014 from stanley-cheung/bump-1-29-for-)
       ads_calld->EdsServiceNamesForRequest(), &lds_update, &rds_update,
       &cds_update_map, &eds_update_map, &version, &nonce, &type_url);
   grpc_slice_unref_internal(response_slice);
@@ -1801,6 +1861,14 @@ grpc_millis GetRequestTimeout(const grpc_channel_args& args) {
       {15000, 0, INT_MAX});
 }
 
+<<<<<<< HEAD   (1d7bf7 Upgrade gRPC to version 1.28.2.)
+=======
+bool GetXdsRoutingEnabled(const grpc_channel_args& args) {
+  return grpc_channel_args_find_bool(&args, GRPC_ARG_XDS_ROUTING_ENABLED,
+                                     false);
+}
+
+>>>>>>> BRANCH (7d89db Merge pull request #23014 from stanley-cheung/bump-1-29-for-)
 }  // namespace
 
 XdsClient::XdsClient(Combiner* combiner, grpc_pollset_set* interested_parties,
@@ -1809,6 +1877,10 @@ XdsClient::XdsClient(Combiner* combiner, grpc_pollset_set* interested_parties,
                      const grpc_channel_args& channel_args, grpc_error** error)
     : InternallyRefCounted<XdsClient>(&grpc_xds_client_trace),
       request_timeout_(GetRequestTimeout(channel_args)),
+<<<<<<< HEAD   (1d7bf7 Upgrade gRPC to version 1.28.2.)
+=======
+      xds_routing_enabled_(GetXdsRoutingEnabled(channel_args)),
+>>>>>>> BRANCH (7d89db Merge pull request #23014 from stanley-cheung/bump-1-29-for-)
       combiner_(GRPC_COMBINER_REF(combiner, "xds_client")),
       interested_parties_(interested_parties),
       bootstrap_(
@@ -2034,22 +2106,69 @@ void XdsClient::ResetBackoff() {
   }
 }
 
+namespace {
+std::string CreateServiceConfigActionCluster(const std::string& cluster_name) {
+  return absl::StrFormat(
+      "      \"cds:%s\":{\n"
+      "        \"child_policy\":[ {\n"
+      "          \"cds_experimental\":{\n"
+      "            \"cluster\": \"%s\"\n"
+      "          }\n"
+      "        } ]\n"
+      "       }",
+      cluster_name.c_str(), cluster_name.c_str());
+}
+
+std::string CreateServiceConfigRoute(const std::string& cluster_name,
+                                     const std::string& service,
+                                     const std::string& method) {
+  return absl::StrFormat(
+      "      { \n"
+      "         \"methodName\": {\n"
+      "           \"service\": \"%s\",\n"
+      "           \"method\": \"%s\"\n"
+      "        },\n"
+      "        \"action\": \"cds:%s\"\n"
+      "      }",
+      service.c_str(), method.c_str(), cluster_name.c_str());
+}
+}  // namespace
+
 grpc_error* XdsClient::CreateServiceConfig(
-    const std::string& cluster_name,
+    const XdsApi::RdsUpdate& rds_update,
     RefCountedPtr<ServiceConfig>* service_config) const {
-  char* json;
-  gpr_asprintf(&json,
-               "{\n"
-               "  \"loadBalancingConfig\":[\n"
-               "    { \"cds_experimental\":{\n"
-               "      \"cluster\": \"%s\"\n"
-               "    } }\n"
-               "  ]\n"
-               "}",
-               cluster_name.c_str());
+  std::vector<std::string> config_parts;
+  config_parts.push_back(
+      "{\n"
+      "  \"loadBalancingConfig\":[\n"
+      "    { \"xds_routing_experimental\":{\n"
+      "      \"actions\":{\n");
+  std::vector<std::string> actions_vector;
+  for (size_t i = 0; i < rds_update.routes.size(); ++i) {
+    auto route = rds_update.routes[i];
+    actions_vector.push_back(
+        CreateServiceConfigActionCluster(route.cluster_name.c_str()));
+  }
+  config_parts.push_back(absl::StrJoin(actions_vector, ",\n"));
+  config_parts.push_back(
+      "    },\n"
+      "      \"routes\":[\n");
+  std::vector<std::string> routes_vector;
+  for (size_t i = 0; i < rds_update.routes.size(); ++i) {
+    auto route_info = rds_update.routes[i];
+    routes_vector.push_back(CreateServiceConfigRoute(
+        route_info.cluster_name.c_str(), route_info.service.c_str(),
+        route_info.method.c_str()));
+  }
+  config_parts.push_back(absl::StrJoin(routes_vector, ",\n"));
+  config_parts.push_back(
+      "    ]\n"
+      "    } }\n"
+      "  ]\n"
+      "}");
+  std::string json = absl::StrJoin(config_parts, "");
   grpc_error* error = GRPC_ERROR_NONE;
-  *service_config = ServiceConfig::Create(json, &error);
-  gpr_free(json);
+  *service_config = ServiceConfig::Create(json.c_str(), &error);
   return error;
 }
 

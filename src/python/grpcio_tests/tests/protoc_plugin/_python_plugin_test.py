@@ -504,8 +504,13 @@ class PythonPluginTest(unittest.TestCase):
         service.server.stop(None)
 
 
+<<<<<<< HEAD   (1d7bf7 Upgrade gRPC to version 1.28.2.)
 @unittest.skipIf(sys.version_info[0] != 3 or sys.version_info[1] < 6,
                  "Unsupported on interpreters older than 3.6.")
+=======
+@unittest.skipIf(sys.version_info[0] < 3 or sys.version_info[1] < 6,
+                 "Unsupported on Python 2.")
+>>>>>>> BRANCH (7d89db Merge pull request #23014 from stanley-cheung/bump-1-29-for-)
 class SimpleStubsPluginTest(unittest.TestCase):
     servicer_methods = _ServicerMethods()
 

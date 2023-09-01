@@ -226,7 +226,7 @@ class XdsClient : public InternallyRefCounted<XdsClient> {
   void NotifyOnError(grpc_error* error);
 
   grpc_error* CreateServiceConfig(
-      const std::string& cluster_name,
+      const XdsApi::RdsUpdate& rds_update,
       RefCountedPtr<ServiceConfig>* service_config) const;
 
   XdsApi::ClusterLoadReportMap BuildLoadReportSnapshot(
@@ -241,6 +241,11 @@ class XdsClient : public InternallyRefCounted<XdsClient> {
 
   const grpc_millis request_timeout_;
 
+<<<<<<< HEAD   (1d7bf7 Upgrade gRPC to version 1.28.2.)
+=======
+  const bool xds_routing_enabled_;
+
+>>>>>>> BRANCH (7d89db Merge pull request #23014 from stanley-cheung/bump-1-29-for-)
   Combiner* combiner_;
   grpc_pollset_set* interested_parties_;
 

@@ -1630,12 +1630,18 @@ void ChannelData::ProcessLbPolicy(
   // If not, try the setting from channel args.
   const char* policy_name = nullptr;
   if (parsed_service_config != nullptr &&
+<<<<<<< HEAD   (1d7bf7 Upgrade gRPC to version 1.28.2.)
       parsed_service_config->parsed_deprecated_lb_policy() != nullptr) {
     policy_name = parsed_service_config->parsed_deprecated_lb_policy();
+=======
+      !parsed_service_config->parsed_deprecated_lb_policy().empty()) {
+    policy_name = parsed_service_config->parsed_deprecated_lb_policy().c_str();
+>>>>>>> BRANCH (7d89db Merge pull request #23014 from stanley-cheung/bump-1-29-for-)
   } else {
     const grpc_arg* channel_arg =
         grpc_channel_args_find(resolver_result.args, GRPC_ARG_LB_POLICY_NAME);
     policy_name = grpc_channel_arg_get_string(channel_arg);
+<<<<<<< HEAD   (1d7bf7 Upgrade gRPC to version 1.28.2.)
   }
   // Special case: If at least one balancer address is present, we use
   // the grpclb policy, regardless of what the resolver has returned.
@@ -1655,6 +1661,8 @@ void ChannelData::ProcessLbPolicy(
               policy_name);
     }
     policy_name = "grpclb";
+=======
+>>>>>>> BRANCH (7d89db Merge pull request #23014 from stanley-cheung/bump-1-29-for-)
   }
   // Use pick_first if nothing was specified and we didn't select grpclb
   // above.

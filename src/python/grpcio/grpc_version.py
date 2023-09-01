@@ -14,4 +14,8 @@
 
 # AUTO-GENERATED FROM `$REPO_ROOT/templates/src/python/grpcio/grpc_version.py.template`!!!
 
+<<<<<<< HEAD   (1d7bf7 Upgrade gRPC to version 1.28.2.)
 VERSION = '1.28.2'
+=======
+VERSION = '1.29.1'
+>>>>>>> BRANCH (7d89db Merge pull request #23014 from stanley-cheung/bump-1-29-for-)

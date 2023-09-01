@@ -28,3 +28,7 @@
 - 1.26 'g' stands for ['gon'](https://github.com/grpc/grpc/tree/v1.26.x)
 - 1.27 'g' stands for ['guantao'](https://github.com/grpc/grpc/tree/v1.27.x)
 - 1.28 'g' stands for ['galactic'](https://github.com/grpc/grpc/tree/v1.28.x)
+<<<<<<< HEAD   (1d7bf7 Upgrade gRPC to version 1.28.2.)
+=======
+- 1.29 'g' stands for ['gringotts'](https://github.com/grpc/grpc/tree/master)
+>>>>>>> BRANCH (7d89db Merge pull request #23014 from stanley-cheung/bump-1-29-for-)

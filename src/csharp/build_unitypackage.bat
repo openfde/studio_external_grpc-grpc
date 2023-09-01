@@ -13,7 +13,11 @@
 @rem limitations under the License.
 
 @rem Current package versions
+<<<<<<< HEAD   (1d7bf7 Upgrade gRPC to version 1.28.2.)
 set VERSION=2.28.2
+=======
+set VERSION=2.29.1
+>>>>>>> BRANCH (7d89db Merge pull request #23014 from stanley-cheung/bump-1-29-for-)
 
 @rem Adjust the location of nuget.exe
 set NUGET=C:\nuget\nuget.exe
