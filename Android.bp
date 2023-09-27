@@ -507,6 +507,7 @@ GRPC_UNSECURE_SRCS = [
 cc_defaults {
     name: "grpc_deps_defaults",
     host_supported: true,
+    product_available: true,
     vendor_available: true,
     apex_available: [
         "//apex_available:platform",
@@ -542,8 +543,11 @@ cc_defaults {
 cc_defaults {
     name: "grpc_version_defaults",
     target: {
+        // Needs to be updated when a new version is imported.
         vendor: {
-            // Needs to be updated when a new version is imported.
+            suffix: "-1.33.2",
+        },
+        product: {
             suffix: "-1.33.2",
         },
     },
