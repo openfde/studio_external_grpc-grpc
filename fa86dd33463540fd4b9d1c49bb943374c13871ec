@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaed6fc2_bd015c3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307979
+      },
+      "writtenOn": "2023-09-30T03:33:30Z",
+      "side": 1,
+      "message": "Library size before: 2754920\n\nLibrary size after: 2827896\n\nThere are many unnecessary exports in both versions of the library, so I\u0027ll try to add a suitable version script in the next CL.",
+      "revId": "fa86dd33463540fd4b9d1c49bb943374c13871ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
