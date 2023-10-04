@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (d103ca Upgrade gRPC to version 1.33.2.)
 @rem Copyright 2018 The gRPC Authors
 @rem
 @rem Licensed under the Apache License, Version 2.0 (the "License");
@@ -83,3 +84,5 @@ goto :EOF
 :error
 echo Failed!
 exit /b %errorlevel%
+=======
+>>>>>>> BRANCH (e5276e Merge pull request #25135 from yulin-liang/fix_macos_distrib)

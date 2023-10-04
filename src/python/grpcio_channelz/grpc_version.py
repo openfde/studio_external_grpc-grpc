@@ -14,4 +14,8 @@
 
 # AUTO-GENERATED FROM `$REPO_ROOT/templates/src/python/grpcio_channelz/grpc_version.py.template`!!!
 
+<<<<<<< HEAD   (d103ca Upgrade gRPC to version 1.33.2.)
 VERSION = '1.33.2'
+=======
+VERSION = '1.34.1'
+>>>>>>> BRANCH (e5276e Merge pull request #25135 from yulin-liang/fix_macos_distrib)
