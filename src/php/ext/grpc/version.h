@@ -20,6 +20,10 @@
 #ifndef VERSION_H
 #define VERSION_H
 
+<<<<<<< HEAD   (d103ca Upgrade gRPC to version 1.33.2.)
 #define PHP_GRPC_VERSION "1.33.2"
+=======
+#define PHP_GRPC_VERSION "1.34.1"
+>>>>>>> BRANCH (e5276e Merge pull request #25135 from yulin-liang/fix_macos_distrib)
 
 #endif /* VERSION_H */

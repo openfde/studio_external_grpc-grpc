@@ -52,6 +52,7 @@ static grpc_error* posix_blocking_resolve_address(
   size_t i;
   grpc_error* err;
 
+<<<<<<< HEAD   (d103ca Upgrade gRPC to version 1.33.2.)
   if (name[0] == 'u' && name[1] == 'n' && name[2] == 'i' && name[3] == 'x' &&
       name[4] == ':' && name[5] != 0) {
     return grpc_resolve_unix_domain_address(name + 5, addresses);
@@ -62,6 +63,8 @@ static grpc_error* posix_blocking_resolve_address(
     return grpc_resolve_vsock_address(name + 6, addresses);
   }
 
+=======
+>>>>>>> BRANCH (e5276e Merge pull request #25135 from yulin-liang/fix_macos_distrib)
   std::string host;
   std::string port;
   /* parse name, splitting it into host and port parts */
@@ -72,6 +75,7 @@ static grpc_error* posix_blocking_resolve_address(
         GRPC_ERROR_STR_TARGET_ADDRESS, grpc_slice_from_copied_string(name));
     goto done;
   }
+
   if (port.empty()) {
     if (default_port == nullptr) {
       err = grpc_error_set_str(

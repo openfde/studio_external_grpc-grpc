@@ -1,7 +1,11 @@
 <!-- This file is generated -->
 <Project>
   <PropertyGroup>
+<<<<<<< HEAD   (d103ca Upgrade gRPC to version 1.33.2.)
     <GrpcCsharpVersion>2.33.2</GrpcCsharpVersion>
+=======
+    <GrpcCsharpVersion>2.34.1</GrpcCsharpVersion>
+>>>>>>> BRANCH (e5276e Merge pull request #25135 from yulin-liang/fix_macos_distrib)
     <GoogleProtobufVersion>3.13.0</GoogleProtobufVersion>
   </PropertyGroup>
 </Project>
