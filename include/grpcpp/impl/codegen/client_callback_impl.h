@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (c50092 Upgrade gRPC to version 1.32.0.)
 /*
  *
  * Copyright 2019 gRPC authors.
@@ -1197,3 +1198,5 @@ class ClientCallbackUnaryFactory {
 }  // namespace internal
 }  // namespace grpc_impl
 #endif  // GRPCPP_IMPL_CODEGEN_CLIENT_CALLBACK_IMPL_H
+=======
+>>>>>>> BRANCH (ee5b76 Merge pull request #24583 from donnadionne/release)
