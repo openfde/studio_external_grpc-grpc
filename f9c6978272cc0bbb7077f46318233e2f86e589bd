@@ -88,6 +88,24 @@
       "parentUuid": "c16d4e09_60163db0",
       "revId": "f9c6978272cc0bbb7077f46318233e2f86e589bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c98b3afe_59ef9cd4",
+        "filename": "Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1307979
+      },
+      "writtenOn": "2023-10-05T21:54:38Z",
+      "side": 1,
+      "message": "Hmm, I did an experiment and it seems you are right. Updated the topic to use static_libs, but this is blocked on a change in ABSL to add a unified host library. I don\u0027t want to add any more references to per-directory targets.",
+      "parentUuid": "7b88479a_cfb395b5",
+      "revId": "f9c6978272cc0bbb7077f46318233e2f86e589bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
