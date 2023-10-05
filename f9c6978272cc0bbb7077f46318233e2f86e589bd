@@ -16,6 +16,24 @@
       "message": "Why whole_static_libs here?",
       "revId": "f9c6978272cc0bbb7077f46318233e2f86e589bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a61f06fc_6830dd6f",
+        "filename": "Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1307979
+      },
+      "writtenOn": "2023-10-05T17:13:39Z",
+      "side": 1,
+      "message": "Flags in grpc_cli_libs were migrated from gflags to ABSL flags in this release and now require some symbols from libabsl at link time. (gflags is a header-only library)",
+      "parentUuid": "939b3389_92fec13d",
+      "revId": "f9c6978272cc0bbb7077f46318233e2f86e589bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
