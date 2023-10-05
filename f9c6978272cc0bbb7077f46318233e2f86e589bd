@@ -52,6 +52,24 @@
       "parentUuid": "a61f06fc_6830dd6f",
       "revId": "f9c6978272cc0bbb7077f46318233e2f86e589bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c16d4e09_60163db0",
+        "filename": "Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1307979
+      },
+      "writtenOn": "2023-10-05T17:36:55Z",
+      "side": 1,
+      "message": "What is the issue we are trying to solve? Adding whole_static_libs here does not allow Cuttlefish to directly access ABSL by accident because its headers are not exported.",
+      "parentUuid": "682a9b3e_fcbec96a",
+      "revId": "f9c6978272cc0bbb7077f46318233e2f86e589bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
