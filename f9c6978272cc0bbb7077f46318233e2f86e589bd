@@ -34,6 +34,24 @@
       "parentUuid": "939b3389_92fec13d",
       "revId": "f9c6978272cc0bbb7077f46318233e2f86e589bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "682a9b3e_fcbec96a",
+        "filename": "Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2023-10-05T17:20:03Z",
+      "side": 1,
+      "message": "I think the unfortunate preferred solution here while we don\u0027t have transitive static library support is to add libabsl to the cuttlefish modules that link against this.",
+      "parentUuid": "a61f06fc_6830dd6f",
+      "revId": "f9c6978272cc0bbb7077f46318233e2f86e589bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
