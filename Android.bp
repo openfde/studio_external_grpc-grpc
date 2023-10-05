@@ -658,7 +658,6 @@ cc_library_host_static {
         "reflection_proto_cc",
     ],
     static_libs: [
-        "libgrpc++_common",
         "libprotobuf-cpp-full",
     ],
     visibility: ["//visibility:public"],
@@ -708,7 +707,7 @@ cc_library_headers {
 }
 
 cc_library_static {
-    name: "libgrpc++_common",
+    name: "libgrpc_subset_common",
     defaults: ["grpc_defaults"],
     srcs: GRPC_COMMON_SRCS,
     static_libs: [
@@ -718,20 +717,29 @@ cc_library_static {
     shared_libs: ["liblog"],
 }
 
-// gRPC C++ library target with no encryption or authentication
-cc_library_shared {
-    name: "libgrpc++_unsecure",
-    defaults: [
-        "grpc_defaults",
-        "grpc_version_defaults",
-    ],
+cc_library_static {
+    name: "libgrpc_subset_unsecure",
+    defaults: ["grpc_defaults"],
     srcs: GRPC_UNSECURE_SRCS,
     static_libs: [
         "libgrpc_third_party_upb",
         "libgrpc_upb_protos",
     ],
+    shared_libs: ["liblog"],
+}
+
+cc_defaults {
+    name: "grpc_public_library_defaults",
+    defaults: [
+        "grpc_defaults",
+        "grpc_version_defaults",
+    ],
+    static_libs: [
+        "libgrpc_third_party_upb",
+        "libgrpc_upb_protos",
+    ],
     whole_static_libs: [
-        "libgrpc++_common",
+        "libgrpc_subset_common",
     ],
     shared_libs: [
         "liblog",
@@ -739,33 +747,36 @@ cc_library_shared {
     export_include_dirs: [
         "include",
     ],
+    target: {
+        android: {
+            version_script: "android_exports.lds",
+        },
+    },
     visibility: ["//visibility:public"],
+}
+
+// gRPC C++ library target with no encryption or authentication
+cc_library_shared {
+    name: "libgrpc++_unsecure",
+    defaults: [
+        "grpc_public_library_defaults",
+    ],
+    whole_static_libs: [
+        "libgrpc_subset_unsecure",
+    ],
 }
 
 // Secured gRPC C++ library target
 cc_library_shared {
     name: "libgrpc++",
     defaults: [
-        "grpc_defaults",
-        "grpc_version_defaults",
+        "grpc_public_library_defaults",
     ],
     srcs: GRPC_SECURE_SRCS,
-    static_libs: [
-        "libgrpc_third_party_upb",
-        "libgrpc_upb_protos",
-    ],
-    whole_static_libs: [
-        "libgrpc++_common",
-    ],
     shared_libs: [
-        "liblog",
         "libcrypto",
         "libssl",
     ],
-    export_include_dirs: [
-        "include",
-    ],
-    visibility: ["//visibility:public"],
 }
 
 cc_library_static {
@@ -795,9 +806,6 @@ cc_library_static {
     header_libs: [
         "libgrpc++_internal_headers",
     ],
-    static_libs: [
-        "libgrpc++_common",
-    ],
 }
 
 cc_test {
@@ -812,8 +820,12 @@ cc_test {
     ],
     static_libs: [
         "libgpr_test_util",
+        "libgrpc_subset_common",
+        "libgrpc_subset_unsecure",
+        "libgrpc_third_party_upb",
+        "libgrpc_upb_protos",
     ],
     shared_libs: [
-        "libgrpc++_unsecure",
+        "liblog",
     ],
 }
