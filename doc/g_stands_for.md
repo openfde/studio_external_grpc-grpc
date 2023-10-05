@@ -33,3 +33,8 @@
 - 1.31 'g' stands for ['galore'](https://github.com/grpc/grpc/tree/v1.31.x)
 - 1.32 'g' stands for ['giggle'](https://github.com/grpc/grpc/tree/v1.32.x)
 - 1.33 'g' stands for ['geeky'](https://github.com/grpc/grpc/tree/v1.33.x)
+<<<<<<< HEAD   (d103ca Upgrade gRPC to version 1.33.2.)
+=======
+- 1.34 'g' stands for ['gauntlet'](https://github.com/grpc/grpc/tree/v1.34.x)
+- 1.35 'g' stands for ['gecko'](https://github.com/grpc/grpc/tree/master)
+>>>>>>> BRANCH (e5276e Merge pull request #25135 from yulin-liang/fix_macos_distrib)
