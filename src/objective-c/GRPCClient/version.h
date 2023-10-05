@@ -22,4 +22,8 @@
 // instead. This file can be regenerated from the template by running
 // `tools/buildgen/generate_projects.sh`.
 
+<<<<<<< HEAD   (d103ca Upgrade gRPC to version 1.33.2.)
 #define GRPC_OBJC_VERSION_STRING @"1.33.2"
+=======
+#define GRPC_OBJC_VERSION_STRING @"1.34.1"
+>>>>>>> BRANCH (e5276e Merge pull request #25135 from yulin-liang/fix_macos_distrib)
