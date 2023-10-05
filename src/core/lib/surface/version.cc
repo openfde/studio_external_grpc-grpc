@@ -23,6 +23,10 @@
 
 #include <grpc/grpc.h>
 
+<<<<<<< HEAD   (d103ca Upgrade gRPC to version 1.33.2.)
 const char* grpc_version_string(void) { return "13.0.0"; }
+=======
+const char* grpc_version_string(void) { return "14.0.0"; }
+>>>>>>> BRANCH (e5276e Merge pull request #25135 from yulin-liang/fix_macos_distrib)
 
-const char* grpc_g_stands_for(void) { return "geeky"; }
+const char* grpc_g_stands_for(void) { return "gauntlet"; }
