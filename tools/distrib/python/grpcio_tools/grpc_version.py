@@ -14,5 +14,9 @@
 
 # AUTO-GENERATED FROM `$REPO_ROOT/templates/tools/distrib/python/grpcio_tools/grpc_version.py.template`!!!
 
+<<<<<<< HEAD   (d97d55 Merge "Fix memory leak in the VSOCK patch." into main)
 VERSION = '1.35.0'
+=======
+VERSION = '1.36.4'
+>>>>>>> BRANCH (3e53db Bump version to 1.36.4 (#25744))
 PROTOBUF_VERSION = '3.14.0'

@@ -22,5 +22,9 @@
 #include <grpcpp/grpcpp.h>
 
 namespace grpc {
+<<<<<<< HEAD   (d97d55 Merge "Fix memory leak in the VSOCK patch." into main)
 std::string Version() { return "1.35.0"; }
+=======
+std::string Version() { return "1.36.4"; }
+>>>>>>> BRANCH (3e53db Bump version to 1.36.4 (#25744))
 }  // namespace grpc

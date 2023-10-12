@@ -22,4 +22,8 @@
 // instead. This file can be regenerated from the template by running
 // `tools/buildgen/generate_projects.sh`.
 
+<<<<<<< HEAD   (d97d55 Merge "Fix memory leak in the VSOCK patch." into main)
 #define GRPC_OBJC_VERSION_STRING @"1.35.0"
+=======
+#define GRPC_OBJC_VERSION_STRING @"1.36.4"
+>>>>>>> BRANCH (3e53db Bump version to 1.36.4 (#25744))
