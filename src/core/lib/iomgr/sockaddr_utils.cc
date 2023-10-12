@@ -201,8 +201,8 @@ std::string grpc_sockaddr_to_string(const grpc_resolved_address* resolved_addr,
 void grpc_string_to_sockaddr(grpc_resolved_address* out, const char* addr,
                              int port) {
   memset(out, 0, sizeof(grpc_resolved_address));
-  grpc_sockaddr_in6* addr6 = (grpc_sockaddr_in6*)out->addr;
-  grpc_sockaddr_in* addr4 = (grpc_sockaddr_in*)out->addr;
+  grpc_sockaddr_in6* addr6 = reinterpret_cast<grpc_sockaddr_in6*>(out->addr);
+  grpc_sockaddr_in* addr4 = reinterpret_cast<grpc_sockaddr_in*>(out->addr);
   if (grpc_inet_pton(GRPC_AF_INET6, addr, &addr6->sin6_addr) == 1) {
     addr6->sin6_family = GRPC_AF_INET6;
     out->len = sizeof(grpc_sockaddr_in6);
@@ -266,8 +266,10 @@ int grpc_sockaddr_get_port(const grpc_resolved_address* resolved_addr) {
       reinterpret_cast<const grpc_sockaddr*>(resolved_addr->addr);
   switch (addr->sa_family) {
     case GRPC_AF_INET:
-      return grpc_ntohs(((grpc_sockaddr_in*)addr)->sin_port);
+      return grpc_ntohs(
+          (reinterpret_cast<const grpc_sockaddr_in*>(addr))->sin_port);
     case GRPC_AF_INET6:
+<<<<<<< HEAD   (d9cfc2 Merge "Upgrade gRPC to version 1.34.1." into main)
       return grpc_ntohs(((grpc_sockaddr_in6*)addr)->sin6_port);
 #ifdef GRPC_AF_VSOCK
     case GRPC_AF_VSOCK:
@@ -278,6 +280,10 @@ int grpc_sockaddr_get_port(const grpc_resolved_address* resolved_addr) {
       return 0;
 #endif /* GRPC_HAVE_LINUX_VSOCK */
 #endif /* GRPC_AF_VSOCK */
+=======
+      return grpc_ntohs(
+          (reinterpret_cast<const grpc_sockaddr_in6*>(addr))->sin6_port);
+>>>>>>> BRANCH (257d00 Merge pull request #25186 from stanley-cheung/bump-to-1_35)
     default:
       if (grpc_is_unix_socket(resolved_addr)) {
         return 1;
@@ -288,19 +294,24 @@ int grpc_sockaddr_get_port(const grpc_resolved_address* resolved_addr) {
   }
 }
 
+<<<<<<< HEAD   (d9cfc2 Merge "Upgrade gRPC to version 1.34.1." into main)
 int grpc_sockaddr_set_port(const grpc_resolved_address* resolved_addr,
                            int port) {
   grpc_sockaddr* addr =
       const_cast<grpc_sockaddr*>(reinterpret_cast<const grpc_sockaddr*>(resolved_addr->addr));
+=======
+int grpc_sockaddr_set_port(grpc_resolved_address* resolved_addr, int port) {
+  grpc_sockaddr* addr = reinterpret_cast<grpc_sockaddr*>(resolved_addr->addr);
+>>>>>>> BRANCH (257d00 Merge pull request #25186 from stanley-cheung/bump-to-1_35)
   switch (addr->sa_family) {
     case GRPC_AF_INET:
       GPR_ASSERT(port >= 0 && port < 65536);
-      ((grpc_sockaddr_in*)addr)->sin_port =
+      (reinterpret_cast<grpc_sockaddr_in*>(addr))->sin_port =
           grpc_htons(static_cast<uint16_t>(port));
       return 1;
     case GRPC_AF_INET6:
       GPR_ASSERT(port >= 0 && port < 65536);
-      ((grpc_sockaddr_in6*)addr)->sin6_port =
+      (reinterpret_cast<grpc_sockaddr_in6*>(addr))->sin6_port =
           grpc_htons(static_cast<uint16_t>(port));
       return 1;
 #ifdef GRPC_AF_VSOCK

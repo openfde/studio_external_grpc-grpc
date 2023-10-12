@@ -34,4 +34,8 @@
 - 1.32 'g' stands for ['giggle'](https://github.com/grpc/grpc/tree/v1.32.x)
 - 1.33 'g' stands for ['geeky'](https://github.com/grpc/grpc/tree/v1.33.x)
 - 1.34 'g' stands for ['gauntlet'](https://github.com/grpc/grpc/tree/v1.34.x)
+<<<<<<< HEAD   (d9cfc2 Merge "Upgrade gRPC to version 1.34.1." into main)
 - 1.35 'g' stands for ['gecko'](https://github.com/grpc/grpc/tree/master)
+=======
+- 1.35 'g' stands for ['gecko'](https://github.com/grpc/grpc/tree/v1.35.x)
+>>>>>>> BRANCH (257d00 Merge pull request #25186 from stanley-cheung/bump-to-1_35)

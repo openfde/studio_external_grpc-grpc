@@ -20,6 +20,10 @@
 #ifndef VERSION_H
 #define VERSION_H
 
+<<<<<<< HEAD   (d9cfc2 Merge "Upgrade gRPC to version 1.34.1." into main)
 #define PHP_GRPC_VERSION "1.34.1"
+=======
+#define PHP_GRPC_VERSION "1.35.0"
+>>>>>>> BRANCH (257d00 Merge pull request #25186 from stanley-cheung/bump-to-1_35)
 
 #endif /* VERSION_H */

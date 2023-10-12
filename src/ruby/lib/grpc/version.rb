@@ -14,5 +14,9 @@
 
 # GRPC contains the General RPC module.
 module GRPC
+<<<<<<< HEAD   (d9cfc2 Merge "Upgrade gRPC to version 1.34.1." into main)
   VERSION = '1.34.1'
+=======
+  VERSION = '1.35.0'
+>>>>>>> BRANCH (257d00 Merge pull request #25186 from stanley-cheung/bump-to-1_35)
 end

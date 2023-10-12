@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (d9cfc2 Merge "Upgrade gRPC to version 1.34.1." into main)
 //
 // Copyright 2018 gRPC authors.
 //
@@ -907,3 +908,5 @@ void grpc_lb_policy_eds_init() {
 }
 
 void grpc_lb_policy_eds_shutdown() {}
+=======
+>>>>>>> BRANCH (257d00 Merge pull request #25186 from stanley-cheung/bump-to-1_35)
