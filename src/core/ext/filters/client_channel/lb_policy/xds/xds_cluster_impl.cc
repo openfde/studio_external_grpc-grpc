@@ -145,9 +145,13 @@ class XdsClusterImplLbConfig : public LoadBalancingPolicy::Config {
   const absl::optional<std::string>& lrs_load_reporting_server_name() const {
     return lrs_load_reporting_server_name_;
   };
+<<<<<<< HEAD   (d97d55 Merge "Fix memory leak in the VSOCK patch." into main)
   uint32_t max_concurrent_requests() const {
     return max_concurrent_requests_;
   }
+=======
+  uint32_t max_concurrent_requests() const { return max_concurrent_requests_; }
+>>>>>>> BRANCH (3e53db Bump version to 1.36.4 (#25744))
   RefCountedPtr<XdsApi::EdsUpdate::DropConfig> drop_config() const {
     return drop_config_;
   }

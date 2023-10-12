@@ -20,6 +20,10 @@
 #ifndef VERSION_H
 #define VERSION_H
 
+<<<<<<< HEAD   (d97d55 Merge "Fix memory leak in the VSOCK patch." into main)
 #define PHP_GRPC_VERSION "1.35.0"
+=======
+#define PHP_GRPC_VERSION "1.36.4"
+>>>>>>> BRANCH (3e53db Bump version to 1.36.4 (#25744))
 
 #endif /* VERSION_H */

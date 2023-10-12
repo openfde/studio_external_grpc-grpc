@@ -33,11 +33,15 @@ namespace Grpc.Core
         /// <summary>
         /// Current <c>AssemblyFileVersion</c> of gRPC C# assemblies
         /// </summary>
-        public const string CurrentAssemblyFileVersion = "2.35.0.0";
+        public const string CurrentAssemblyFileVersion = "2.36.4.0";
 
         /// <summary>
         /// Current version of gRPC C#
         /// </summary>
+<<<<<<< HEAD   (d97d55 Merge "Fix memory leak in the VSOCK patch." into main)
         public const string CurrentVersion = "2.35.0";
+=======
+        public const string CurrentVersion = "2.36.4";
+>>>>>>> BRANCH (3e53db Bump version to 1.36.4 (#25744))
     }
 }
