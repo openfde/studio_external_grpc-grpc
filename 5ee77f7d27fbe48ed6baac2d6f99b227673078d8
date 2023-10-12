@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19237777_a0ae956a",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2023-10-12T19:40:21Z",
+      "side": 1,
+      "message": "What is this filegroup for?",
+      "revId": "5ee77f7d27fbe48ed6baac2d6f99b227673078d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
