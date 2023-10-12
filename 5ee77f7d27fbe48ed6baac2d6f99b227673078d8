@@ -16,6 +16,24 @@
       "message": "What is this filegroup for?",
       "revId": "5ee77f7d27fbe48ed6baac2d6f99b227673078d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "649efcd1_c5e0f6ce",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1307979
+      },
+      "writtenOn": "2023-10-12T19:44:02Z",
+      "side": 1,
+      "message": "Forgot to remove this. I added it because I initially thought the generated UPB code was removed from third_party/upb, but it was only moved to another directory.",
+      "parentUuid": "19237777_a0ae956a",
+      "revId": "5ee77f7d27fbe48ed6baac2d6f99b227673078d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
