@@ -42,7 +42,11 @@ Pod::Spec.new do |s|
   # exclamation mark ensures that other "regular" pods will be able to find it as it'll be installed
   # before them.
   s.name     = '!ProtoCompiler-gRPCCppPlugin'
+<<<<<<< HEAD   (d9cfc2 Merge "Upgrade gRPC to version 1.34.1." into main)
   v = '1.34.1'
+=======
+  v = '1.35.0'
+>>>>>>> BRANCH (257d00 Merge pull request #25186 from stanley-cheung/bump-to-1_35)
   s.version  = v
   s.summary  = 'The gRPC ProtoC plugin generates C++ files from .proto services.'
   s.description = <<-DESC
@@ -100,7 +104,7 @@ Pod::Spec.new do |s|
   s.preserve_paths = plugin
 
   # Restrict the protoc version to the one supported by this plugin.
-  s.dependency '!ProtoCompiler', '3.13.0'
+  s.dependency '!ProtoCompiler', '3.14.0'
   # For the Protobuf dependency not to complain:
   s.ios.deployment_target = '9.0'
   s.osx.deployment_target = '10.10'

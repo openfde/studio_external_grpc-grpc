@@ -33,11 +33,19 @@ namespace Grpc.Core
         /// <summary>
         /// Current <c>AssemblyFileVersion</c> of gRPC C# assemblies
         /// </summary>
+<<<<<<< HEAD   (d9cfc2 Merge "Upgrade gRPC to version 1.34.1." into main)
         public const string CurrentAssemblyFileVersion = "2.34.1.0";
+=======
+        public const string CurrentAssemblyFileVersion = "2.35.0.0";
+>>>>>>> BRANCH (257d00 Merge pull request #25186 from stanley-cheung/bump-to-1_35)
 
         /// <summary>
         /// Current version of gRPC C#
         /// </summary>
+<<<<<<< HEAD   (d9cfc2 Merge "Upgrade gRPC to version 1.34.1." into main)
         public const string CurrentVersion = "2.34.1";
+=======
+        public const string CurrentVersion = "2.35.0";
+>>>>>>> BRANCH (257d00 Merge pull request #25186 from stanley-cheung/bump-to-1_35)
     }
 }
