@@ -234,6 +234,7 @@ grpc_cc_test(
 )
 
 grpc_cc_test(
+<<<<<<< HEAD   (d8cb14 Upgrade gRPC to version 1.37.1.)
     name = "sockaddr_utils_test",
     srcs = ["sockaddr_utils_test.cc"],
     external_deps = [
@@ -248,6 +249,8 @@ grpc_cc_test(
 )
 
 grpc_cc_test(
+=======
+>>>>>>> BRANCH (96b732 Bump v1.38.x to 1.38.1 (#26511))
     name = "socket_utils_test",
     srcs = ["socket_utils_test.cc"],
     language = "C++",
@@ -386,30 +389,6 @@ grpc_cc_test(
         "//:gpr",
         "//:grpc",
         "//test/core/end2end:cq_verifier",
-        "//test/core/util:grpc_test_util",
-    ],
-)
-
-grpc_cc_test(
-    name = "parse_address_test",
-    srcs = ["parse_address_test.cc"],
-    language = "C++",
-    deps = [
-        "//:gpr",
-        "//:grpc",
-        "//test/core/util:grpc_test_util",
-    ],
-)
-
-grpc_cc_test(
-    name = "parse_address_with_named_scope_id_test",
-    srcs = ["parse_address_with_named_scope_id_test.cc"],
-    language = "C++",
-    tags = ["no_windows"],
-    uses_polling = False,
-    deps = [
-        "//:gpr",
-        "//:grpc",
         "//test/core/util:grpc_test_util",
     ],
 )

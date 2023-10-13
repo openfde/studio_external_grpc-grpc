@@ -14,5 +14,9 @@
 
 # GRPC contains the General RPC module.
 module GRPC
+<<<<<<< HEAD   (d8cb14 Upgrade gRPC to version 1.37.1.)
   VERSION = '1.37.1'
+=======
+  VERSION = '1.38.1'
+>>>>>>> BRANCH (96b732 Bump v1.38.x to 1.38.1 (#26511))
 end
