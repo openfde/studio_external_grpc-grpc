@@ -14,4 +14,8 @@
 
 # AUTO-GENERATED FROM `$REPO_ROOT/templates/src/python/grpcio/grpc_version.py.template`!!!
 
+<<<<<<< HEAD   (d85e05 Upgrade gRPC to version 1.38.1.)
 VERSION = '1.38.1'
+=======
+VERSION = '1.39.1'
+>>>>>>> BRANCH (2d6b8f Bump 1.39.x branch to 1.39.1 (#26900))
