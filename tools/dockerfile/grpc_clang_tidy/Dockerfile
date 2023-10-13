@@ -12,39 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-FROM debian:10
-  
-# Install Git and basic packages.
-RUN apt-get update && apt-get install -y \
-  autoconf \
-  autotools-dev \
-  build-essential \
-  bzip2 \
-  ccache \
-  curl \
-  dnsutils \
-  gcc \
-  gcc-multilib \
-  git \
-  golang \
-  gyp \
-  lcov \
-  libc6 \
-  libc6-dbg \
-  libc6-dev \
-  libgtest-dev \
-  libtool \
-  make \
-  perl \
-  strace \
-  python-dev \
-  python-setuptools \
-  python-yaml \
-  telnet \
-  unzip \
-  wget \
-  zip && apt-get clean
+FROM debian:bullseye
 
+<<<<<<< HEAD   (2077bd Upgrade gRPC to version 1.36.4.)
 #================
 # Build profiling
 RUN apt-get update && apt-get install -y time && apt-get clean
@@ -67,6 +37,11 @@ RUN echo "deb http://deb.debian.org/debian buster-backports main" | tee /etc/apt
 # Install clang-tidy 7
 RUN apt-get update && apt-get install -y clang-tidy-8 jq
 ENV CLANG_TIDY=clang-tidy-8
+=======
+# Install clang-tidy 11
+RUN apt-get update && apt-get install -y clang-tidy-11 jq
+ENV CLANG_TIDY=clang-tidy-11
+>>>>>>> BRANCH (8664c8 Bump to 1.37.1 (#26040))
 
 ADD clang_tidy_all_the_things.sh /
 

@@ -21,7 +21,11 @@
 
 Pod::Spec.new do |s|
   s.name     = 'gRPC-RxLibrary'
+<<<<<<< HEAD   (2077bd Upgrade gRPC to version 1.36.4.)
   version = '1.36.4'
+=======
+  version = '1.37.1'
+>>>>>>> BRANCH (8664c8 Bump to 1.37.1 (#26040))
   s.version  = version
   s.summary  = 'Reactive Extensions library for iOS/OSX.'
   s.homepage = 'https://grpc.io'

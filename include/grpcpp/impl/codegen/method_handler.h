@@ -77,8 +77,13 @@ void UnaryRunHandlerHelper(const MethodHandler::HandlerParameter& param,
 /// A helper function with reduced templating to do deserializing.
 
 template <class RequestType>
+<<<<<<< HEAD   (2077bd Upgrade gRPC to version 1.36.4.)
 void* UnaryDeserializeHelper(grpc_call* /*call*/, grpc_byte_buffer* req,
                              ::grpc::Status* status, RequestType* request) {
+=======
+void* UnaryDeserializeHelper(grpc_byte_buffer* req, ::grpc::Status* status,
+                             RequestType* request) {
+>>>>>>> BRANCH (8664c8 Bump to 1.37.1 (#26040))
   ::grpc::ByteBuffer buf;
   buf.set_buffer(req);
   *status = ::grpc::SerializationTraits<RequestType>::Deserialize(
@@ -123,7 +128,7 @@ class RpcMethodHandler : public ::grpc::internal::MethodHandler {
     auto* request =
         new (::grpc::g_core_codegen_interface->grpc_call_arena_alloc(
             call, sizeof(RequestType))) RequestType;
-    return UnaryDeserializeHelper(call, req, status,
+    return UnaryDeserializeHelper(req, status,
                                   static_cast<BaseRequestType*>(request));
   }
 
