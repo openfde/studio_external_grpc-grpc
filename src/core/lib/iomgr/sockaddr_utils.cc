@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (d8cb14 Upgrade gRPC to version 1.37.1.)
 /*
  *
  * Copyright 2016 gRPC authors.
@@ -440,3 +441,5 @@ bool grpc_sockaddr_match_subnet(const grpc_resolved_address* address,
   }
   return false;
 }
+=======
+>>>>>>> BRANCH (96b732 Bump v1.38.x to 1.38.1 (#26511))

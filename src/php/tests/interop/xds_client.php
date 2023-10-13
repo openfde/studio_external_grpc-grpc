@@ -28,7 +28,14 @@ require_once $autoload_path;
 class XdsUpdateClientConfigureService
         extends \Grpc\Testing\XdsUpdateClientConfigureServiceStub
 {
+<<<<<<< HEAD   (d8cb14 Upgrade gRPC to version 1.37.1.)
     function configure(\Grpc\Testing\ClientConfigureRequest $request) {
+=======
+    function configure(
+        \Grpc\Testing\ClientConfigureRequest $request,
+        \Grpc\ServerContext $context
+    ): ?\Grpc\Testing\ClientConfigureResponse {
+>>>>>>> BRANCH (96b732 Bump v1.38.x to 1.38.1 (#26511))
         $rpc_types = $request->getTypes();
         $all_metadata = $request->getMetadata();
         $rpcs_to_send = [];
@@ -75,7 +82,10 @@ class XdsUpdateClientConfigureService
 class LoadBalancerStatsService
     extends \Grpc\Testing\LoadBalancerStatsServiceStub
 {
-    function getClientStats(\Grpc\Testing\LoadBalancerStatsRequest $request) {
+    function getClientStats(
+        \Grpc\Testing\LoadBalancerStatsRequest $request,
+        \Grpc\ServerContext $context
+    ): ?\Grpc\Testing\LoadBalancerStatsResponse {
         $num_rpcs = $request->getNumRpcs();
         $timeout_sec = $request->getTimeoutSec();
         $rpcs_by_method = [];
@@ -155,8 +165,15 @@ class LoadBalancerStatsService
         return $response;
     }
 
+<<<<<<< HEAD   (d8cb14 Upgrade gRPC to version 1.37.1.)
     function getClientAccumulatedStats(
         \Grpc\Testing\LoadBalancerAccumulatedStatsRequest $request) {
+=======
+    function GetClientAccumulatedStats(
+        \Grpc\Testing\LoadBalancerAccumulatedStatsRequest $request,
+        \Grpc\ServerContext $context
+    ): ?\Grpc\Testing\LoadBalancerAccumulatedStatsResponse {
+>>>>>>> BRANCH (96b732 Bump v1.38.x to 1.38.1 (#26511))
         global $client_thread;
         $response = new Grpc\Testing\LoadBalancerAccumulatedStatsResponse();
         $response->setNumRpcsStartedByMethod(

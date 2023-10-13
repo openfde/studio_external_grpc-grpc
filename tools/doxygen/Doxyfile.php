@@ -40,7 +40,11 @@ PROJECT_NAME           = "GRPC PHP"
 # could be handy for archiving the generated documentation or if some version
 # control system is used.
 
+<<<<<<< HEAD   (d8cb14 Upgrade gRPC to version 1.37.1.)
 PROJECT_NUMBER         = 1.37.1
+=======
+PROJECT_NUMBER         = 1.38.1
+>>>>>>> BRANCH (96b732 Bump v1.38.x to 1.38.1 (#26511))
 
 # Using the PROJECT_BRIEF tag one can provide an optional one line description
 # for a project that appears at the top of each page and should give viewer a

@@ -26,27 +26,28 @@
 
 #include <grpc/support/log.h>
 
-void grpc_create_socketpair_if_unix(int sv[2]) {
+void grpc_create_socketpair_if_unix(int /* sv */[2]) {
   // TODO: Either implement this for the non-Unix socket case or make
   // sure that it is never called in any such case. Until then, leave an
   // assertion to notify if this gets called inadvertently
   GPR_ASSERT(0);
 }
 
-grpc_error* grpc_resolve_unix_domain_address(
-    const char* name, grpc_resolved_addresses** addresses) {
+grpc_error_handle grpc_resolve_unix_domain_address(
+    const char* /* name */, grpc_resolved_addresses** addresses) {
   *addresses = NULL;
   return GRPC_ERROR_CREATE_FROM_STATIC_STRING(
       "Unix domain sockets are not supported on Windows");
 }
 
-grpc_error* grpc_resolve_unix_abstract_domain_address(
+grpc_error_handle grpc_resolve_unix_abstract_domain_address(
     absl::string_view, grpc_resolved_addresses** addresses) {
   *addresses = NULL;
   return GRPC_ERROR_CREATE_FROM_STATIC_STRING(
       "Unix domain sockets are not supported on Windows");
 }
 
+<<<<<<< HEAD   (d8cb14 Upgrade gRPC to version 1.37.1.)
 grpc_error* grpc_resolve_vsock_address(
     const char* name, grpc_resolved_addresses** addrs) {
   *addresses = NULL;
@@ -55,13 +56,23 @@ grpc_error* grpc_resolve_vsock_address(
 }
 
 int grpc_is_unix_socket(const grpc_resolved_address* addr) { return false; }
+=======
+int grpc_is_unix_socket(const grpc_resolved_address* /* addr */) {
+  return false;
+}
+>>>>>>> BRANCH (96b732 Bump v1.38.x to 1.38.1 (#26511))
 
+<<<<<<< HEAD   (d8cb14 Upgrade gRPC to version 1.37.1.)
 int grpc_is_vsock(const grpc_resolved_address* resolved_addr) { return 0; }
 
 void grpc_unlink_if_unix_domain_socket(const grpc_resolved_address* addr) {}
+=======
+void grpc_unlink_if_unix_domain_socket(
+    const grpc_resolved_address* /* addr */) {}
+>>>>>>> BRANCH (96b732 Bump v1.38.x to 1.38.1 (#26511))
 
 std::string grpc_sockaddr_to_uri_unix_if_possible(
-    const grpc_resolved_address* addr) {
+    const grpc_resolved_address* /* addr */) {
   return "";
 }
 
