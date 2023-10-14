@@ -14,6 +14,10 @@
 
 module GRPC
   module Tools
+<<<<<<< HEAD   (7037f3 Upgrade gRPC to version 1.39.1.)
     VERSION = '1.39.1'
+=======
+    VERSION = '1.40.0'
+>>>>>>> BRANCH (ab6beb C++ opencensus filter: Fix point of creating context for ove)
   end
 end

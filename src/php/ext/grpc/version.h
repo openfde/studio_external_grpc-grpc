@@ -20,6 +20,10 @@
 #ifndef VERSION_H
 #define VERSION_H
 
+<<<<<<< HEAD   (7037f3 Upgrade gRPC to version 1.39.1.)
 #define PHP_GRPC_VERSION "1.39.1"
+=======
+#define PHP_GRPC_VERSION "1.40.0"
+>>>>>>> BRANCH (ab6beb C++ opencensus filter: Fix point of creating context for ove)
 
 #endif /* VERSION_H */

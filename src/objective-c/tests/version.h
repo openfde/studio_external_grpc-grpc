@@ -22,5 +22,9 @@
 // instead. This file can be regenerated from the template by running
 // `tools/buildgen/generate_projects.sh`.
 
+<<<<<<< HEAD   (7037f3 Upgrade gRPC to version 1.39.1.)
 #define GRPC_OBJC_VERSION_STRING @"1.39.1"
+=======
+#define GRPC_OBJC_VERSION_STRING @"1.40.0"
+>>>>>>> BRANCH (ab6beb C++ opencensus filter: Fix point of creating context for ove)
 #define GRPC_C_VERSION_STRING @"18.0.0"

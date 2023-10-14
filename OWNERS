@@ -1,4 +1,13 @@
+<<<<<<< HEAD   (7037f3 Upgrade gRPC to version 1.39.1.)
 ccross@google.com
 joeo@google.com
 jdesprez@google.com
 krzysio@google.com
+=======
+# Top level ownership
+@markdroth **/OWNERS
+@nicolasnoble **/OWNERS
+@a11r **/OWNERS
+@ctiller **/OWNERS
+
+>>>>>>> BRANCH (ab6beb C++ opencensus filter: Fix point of creating context for ove)

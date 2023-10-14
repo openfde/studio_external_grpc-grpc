@@ -2,7 +2,11 @@
   "name": "grpc/grpc-dev",
   "description": "gRPC library for PHP - for Development use only",
   "license": "Apache-2.0",
+<<<<<<< HEAD   (7037f3 Upgrade gRPC to version 1.39.1.)
   "version": "1.39.1",
+=======
+  "version": "1.40.0",
+>>>>>>> BRANCH (ab6beb C++ opencensus filter: Fix point of creating context for ove)
   "require": {
     "php": ">=7.0.0",
     "google/protobuf": "^v3.3.0"

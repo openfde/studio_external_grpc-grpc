@@ -22,5 +22,9 @@
 #include <grpcpp/grpcpp.h>
 
 namespace grpc {
+<<<<<<< HEAD   (7037f3 Upgrade gRPC to version 1.39.1.)
 std::string Version() { return "1.39.1"; }
+=======
+std::string Version() { return "1.40.0"; }
+>>>>>>> BRANCH (ab6beb C++ opencensus filter: Fix point of creating context for ove)
 }  // namespace grpc

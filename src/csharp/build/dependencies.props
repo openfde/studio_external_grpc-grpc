@@ -1,7 +1,11 @@
 <!-- This file is generated -->
 <Project>
   <PropertyGroup>
+<<<<<<< HEAD   (7037f3 Upgrade gRPC to version 1.39.1.)
     <GrpcCsharpVersion>2.39.1</GrpcCsharpVersion>
+=======
+    <GrpcCsharpVersion>2.40.0</GrpcCsharpVersion>
+>>>>>>> BRANCH (ab6beb C++ opencensus filter: Fix point of creating context for ove)
     <GoogleProtobufVersion>3.15.8</GoogleProtobufVersion>
   </PropertyGroup>
 </Project>

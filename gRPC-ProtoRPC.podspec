@@ -21,7 +21,11 @@
 
 Pod::Spec.new do |s|
   s.name     = 'gRPC-ProtoRPC'
+<<<<<<< HEAD   (7037f3 Upgrade gRPC to version 1.39.1.)
   version = '1.39.1'
+=======
+  version = '1.40.0'
+>>>>>>> BRANCH (ab6beb C++ opencensus filter: Fix point of creating context for ove)
   s.version  = version
   s.summary  = 'RPC library for Protocol Buffers, based on gRPC'
   s.homepage = 'https://grpc.io'

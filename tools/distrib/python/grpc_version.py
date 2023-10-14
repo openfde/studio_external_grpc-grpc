@@ -14,5 +14,9 @@
 
 # AUTO-GENERATED FROM `$REPO_ROOT/templates/tools/distrib/python/grpcio_tools/grpc_version.py.template`!!!
 
+<<<<<<< HEAD   (7037f3 Upgrade gRPC to version 1.39.1.)
 VERSION = '1.39.1'
+=======
+VERSION = '1.40.0'
+>>>>>>> BRANCH (ab6beb C++ opencensus filter: Fix point of creating context for ove)
 PROTOBUF_VERSION = '3.15.8'

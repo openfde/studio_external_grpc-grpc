@@ -42,7 +42,11 @@ Pod::Spec.new do |s|
   # exclamation mark ensures that other "regular" pods will be able to find it as it'll be installed
   # before them.
   s.name     = '!ProtoCompiler-gRPCCppPlugin'
+<<<<<<< HEAD   (7037f3 Upgrade gRPC to version 1.39.1.)
   v = '1.39.1'
+=======
+  v = '1.40.0'
+>>>>>>> BRANCH (ab6beb C++ opencensus filter: Fix point of creating context for ove)
   s.version  = v
   s.summary  = 'The gRPC ProtoC plugin generates C++ files from .proto services.'
   s.description = <<-DESC
