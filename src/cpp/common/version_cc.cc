@@ -22,5 +22,9 @@
 #include <grpcpp/grpcpp.h>
 
 namespace grpc {
+<<<<<<< HEAD   (319560 Upgrade gRPC to version 1.40.0.)
 std::string Version() { return "1.40.0"; }
+=======
+std::string Version() { return "1.41.1"; }
+>>>>>>> BRANCH (635693 Fix rvm ruby install failure (#27769))
 }  // namespace grpc

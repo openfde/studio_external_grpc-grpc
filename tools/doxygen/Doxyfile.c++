@@ -40,7 +40,11 @@ PROJECT_NAME           = "GRPC C++"
 # could be handy for archiving the generated documentation or if some version
 # control system is used.
 
+<<<<<<< HEAD   (319560 Upgrade gRPC to version 1.40.0.)
 PROJECT_NUMBER         = 1.40.0
+=======
+PROJECT_NUMBER         = 1.41.1
+>>>>>>> BRANCH (635693 Fix rvm ruby install failure (#27769))
 
 # Using the PROJECT_BRIEF tag one can provide an optional one line description
 # for a project that appears at the top of each page and should give viewer a

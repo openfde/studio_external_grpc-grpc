@@ -1,7 +1,12 @@
 <!-- This file is generated -->
 <Project>
   <PropertyGroup>
+<<<<<<< HEAD   (319560 Upgrade gRPC to version 1.40.0.)
     <GrpcCsharpVersion>2.40.0</GrpcCsharpVersion>
     <GoogleProtobufVersion>3.15.8</GoogleProtobufVersion>
+=======
+    <GrpcCsharpVersion>2.41.1</GrpcCsharpVersion>
+    <GoogleProtobufVersion>3.17.3</GoogleProtobufVersion>
+>>>>>>> BRANCH (635693 Fix rvm ruby install failure (#27769))
   </PropertyGroup>
 </Project>

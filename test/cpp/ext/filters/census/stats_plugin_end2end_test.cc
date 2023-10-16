@@ -24,13 +24,18 @@
 #include "absl/strings/string_view.h"
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
-#include "include/grpc++/grpc++.h"
-#include "include/grpcpp/opencensus.h"
 #include "opencensus/stats/stats.h"
 #include "opencensus/stats/tag_key.h"
 #include "opencensus/stats/testing/test_utils.h"
 #include "opencensus/tags/tag_map.h"
 #include "opencensus/tags/with_tag_map.h"
+<<<<<<< HEAD   (319560 Upgrade gRPC to version 1.40.0.)
+=======
+
+#include <grpc++/grpc++.h>
+#include <grpcpp/opencensus.h>
+
+>>>>>>> BRANCH (635693 Fix rvm ruby install failure (#27769))
 #include "src/cpp/ext/filters/census/context.h"
 #include "src/cpp/ext/filters/census/grpc_plugin.h"
 #include "src/proto/grpc/testing/echo.grpc.pb.h"

@@ -21,7 +21,11 @@
 
 Pod::Spec.new do |s|
   s.name     = 'gRPC-ProtoRPC'
+<<<<<<< HEAD   (319560 Upgrade gRPC to version 1.40.0.)
   version = '1.40.0'
+=======
+  version = '1.41.1'
+>>>>>>> BRANCH (635693 Fix rvm ruby install failure (#27769))
   s.version  = version
   s.summary  = 'RPC library for Protocol Buffers, based on gRPC'
   s.homepage = 'https://grpc.io'

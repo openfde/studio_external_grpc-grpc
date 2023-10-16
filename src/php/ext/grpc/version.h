@@ -20,6 +20,10 @@
 #ifndef VERSION_H
 #define VERSION_H
 
+<<<<<<< HEAD   (319560 Upgrade gRPC to version 1.40.0.)
 #define PHP_GRPC_VERSION "1.40.0"
+=======
+#define PHP_GRPC_VERSION "1.41.1"
+>>>>>>> BRANCH (635693 Fix rvm ruby install failure (#27769))
 
 #endif /* VERSION_H */

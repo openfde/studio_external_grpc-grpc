@@ -14,5 +14,9 @@
 
 # GRPC contains the General RPC module.
 module GRPC
+<<<<<<< HEAD   (319560 Upgrade gRPC to version 1.40.0.)
   VERSION = '1.40.0'
+=======
+  VERSION = '1.41.1'
+>>>>>>> BRANCH (635693 Fix rvm ruby install failure (#27769))
 end

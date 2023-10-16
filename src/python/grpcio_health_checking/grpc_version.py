@@ -14,4 +14,8 @@
 
 # AUTO-GENERATED FROM `$REPO_ROOT/templates/src/python/grpcio_health_checking/grpc_version.py.template`!!!
 
+<<<<<<< HEAD   (319560 Upgrade gRPC to version 1.40.0.)
 VERSION = '1.40.0'
+=======
+VERSION = '1.41.1'
+>>>>>>> BRANCH (635693 Fix rvm ruby install failure (#27769))

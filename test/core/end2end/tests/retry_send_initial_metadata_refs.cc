@@ -16,6 +16,7 @@
  *
  */
 
+<<<<<<< HEAD   (319560 Upgrade gRPC to version 1.40.0.)
 #include "test/core/end2end/end2end_tests.h"
 
 #include <stdio.h>
@@ -35,6 +36,25 @@
 #include "src/core/lib/transport/static_metadata.h"
 
 #include "test/core/end2end/cq_verifier.h"
+=======
+#include <stdio.h>
+#include <string.h>
+
+#include <grpc/byte_buffer.h>
+#include <grpc/grpc.h>
+#include <grpc/support/alloc.h>
+#include <grpc/support/log.h>
+#include <grpc/support/string_util.h>
+#include <grpc/support/time.h>
+
+#include "src/core/lib/channel/channel_args.h"
+#include "src/core/lib/gpr/string.h"
+#include "src/core/lib/gpr/useful.h"
+#include "src/core/lib/iomgr/exec_ctx.h"
+#include "src/core/lib/transport/static_metadata.h"
+#include "test/core/end2end/cq_verifier.h"
+#include "test/core/end2end/end2end_tests.h"
+>>>>>>> BRANCH (635693 Fix rvm ruby install failure (#27769))
 #include "test/core/end2end/tests/cancel_test_helpers.h"
 
 static void* tag(intptr_t t) { return reinterpret_cast<void*>(t); }

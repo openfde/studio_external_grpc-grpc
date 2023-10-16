@@ -22,4 +22,8 @@
 // instead. This file can be regenerated from the template by running
 // `tools/buildgen/generate_projects.sh`.
 
+<<<<<<< HEAD   (319560 Upgrade gRPC to version 1.40.0.)
 #define GRPC_OBJC_VERSION_STRING @"1.40.0"
+=======
+#define GRPC_OBJC_VERSION_STRING @"1.41.1"
+>>>>>>> BRANCH (635693 Fix rvm ruby install failure (#27769))
