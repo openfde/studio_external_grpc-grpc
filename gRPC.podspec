@@ -20,7 +20,11 @@
 
 Pod::Spec.new do |s|
   s.name     = 'gRPC'
+<<<<<<< HEAD   (e5bd9a Upgrade gRPC to version 1.43.2.)
   version = '1.43.2'
+=======
+  version = '1.44.1'
+>>>>>>> BRANCH (208d6e Version bump to v1.44.1 (#32375))
   s.version  = version
   s.summary  = 'gRPC client library for iOS/OSX'
   s.homepage = 'https://grpc.io'

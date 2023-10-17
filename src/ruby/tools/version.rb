@@ -14,6 +14,10 @@
 
 module GRPC
   module Tools
+<<<<<<< HEAD   (e5bd9a Upgrade gRPC to version 1.43.2.)
     VERSION = '1.43.2'
+=======
+    VERSION = '1.44.1'
+>>>>>>> BRANCH (208d6e Version bump to v1.44.1 (#32375))
   end
 end

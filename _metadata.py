@@ -14,4 +14,8 @@
 
 # AUTO-GENERATED FROM `$REPO_ROOT/templates/_metadata.py.template`!!!
 
+<<<<<<< HEAD   (e5bd9a Upgrade gRPC to version 1.43.2.)
 __version__ = """1.43.2"""
+=======
+__version__ = """1.44.1"""
+>>>>>>> BRANCH (208d6e Version bump to v1.44.1 (#32375))
