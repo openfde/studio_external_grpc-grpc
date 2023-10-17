@@ -13,5 +13,9 @@
 # limitations under the License.
 
 module GrpcBuildConfig
+<<<<<<< HEAD   (eb5be2 Upgrade gRPC to version 1.41.1.)
   CORE_WINDOWS_DLL = '/tmp/libs/opt/grpc-19.dll'
+=======
+  CORE_WINDOWS_DLL = '/tmp/libs/opt/grpc-20.dll'
+>>>>>>> BRANCH (11f004 internal_ci: rename grpc_xds_k8s to psm-security as part of )
 end

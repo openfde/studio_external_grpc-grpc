@@ -69,7 +69,11 @@
 
   Pod::Spec.new do |s|
     s.name     = 'BoringSSL-GRPC'
+<<<<<<< HEAD   (eb5be2 Upgrade gRPC to version 1.41.1.)
     version = '0.0.21'
+=======
+    version = '0.0.22'
+>>>>>>> BRANCH (11f004 internal_ci: rename grpc_xds_k8s to psm-security as part of )
     s.version  = version
     s.summary  = 'BoringSSL is a fork of OpenSSL that is designed to meet Google\'s needs.'
     # Adapted from the homepage:
@@ -182,6 +186,7 @@
     end
 
     s.prepare_command = <<-END_OF_COMMAND
+      set -e
       # Add a module map and an umbrella header
       mkdir -p src/include/openssl
       cat > src/include/openssl/umbrella.h <<EOF

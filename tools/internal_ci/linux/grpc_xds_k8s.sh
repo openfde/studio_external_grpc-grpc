@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (eb5be2 Upgrade gRPC to version 1.41.1.)
 #!/usr/bin/env bash
 # Copyright 2021 gRPC authors.
 #
@@ -155,3 +156,5 @@ main() {
 }
 
 main "$@"
+=======
+>>>>>>> BRANCH (11f004 internal_ci: rename grpc_xds_k8s to psm-security as part of )

@@ -23,6 +23,10 @@
 
 #include <grpc/grpc.h>
 
+<<<<<<< HEAD   (eb5be2 Upgrade gRPC to version 1.41.1.)
 const char* grpc_version_string(void) { return "19.0.0"; }
+=======
+const char* grpc_version_string(void) { return "20.0.0"; }
+>>>>>>> BRANCH (11f004 internal_ci: rename grpc_xds_k8s to psm-security as part of )
 
-const char* grpc_g_stands_for(void) { return "goat"; }
+const char* grpc_g_stands_for(void) { return "granola"; }

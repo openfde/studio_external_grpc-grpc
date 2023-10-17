@@ -22,5 +22,9 @@
 #include <grpcpp/grpcpp.h>
 
 namespace grpc {
+<<<<<<< HEAD   (eb5be2 Upgrade gRPC to version 1.41.1.)
 std::string Version() { return "1.41.1"; }
+=======
+std::string Version() { return "1.42.0"; }
+>>>>>>> BRANCH (11f004 internal_ci: rename grpc_xds_k8s to psm-security as part of )
 }  // namespace grpc

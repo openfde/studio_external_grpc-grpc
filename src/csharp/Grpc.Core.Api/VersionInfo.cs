@@ -33,11 +33,19 @@ namespace Grpc.Core
         /// <summary>
         /// Current <c>AssemblyFileVersion</c> of gRPC C# assemblies
         /// </summary>
+<<<<<<< HEAD   (eb5be2 Upgrade gRPC to version 1.41.1.)
         public const string CurrentAssemblyFileVersion = "2.41.1.0";
+=======
+        public const string CurrentAssemblyFileVersion = "2.42.0.0";
+>>>>>>> BRANCH (11f004 internal_ci: rename grpc_xds_k8s to psm-security as part of )
 
         /// <summary>
         /// Current version of gRPC C#
         /// </summary>
+<<<<<<< HEAD   (eb5be2 Upgrade gRPC to version 1.41.1.)
         public const string CurrentVersion = "2.41.1";
+=======
+        public const string CurrentVersion = "2.42.0";
+>>>>>>> BRANCH (11f004 internal_ci: rename grpc_xds_k8s to psm-security as part of )
     }
 }

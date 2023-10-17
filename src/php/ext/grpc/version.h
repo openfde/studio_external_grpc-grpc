@@ -20,6 +20,10 @@
 #ifndef VERSION_H
 #define VERSION_H
 
+<<<<<<< HEAD   (eb5be2 Upgrade gRPC to version 1.41.1.)
 #define PHP_GRPC_VERSION "1.41.1"
+=======
+#define PHP_GRPC_VERSION "1.42.0"
+>>>>>>> BRANCH (11f004 internal_ci: rename grpc_xds_k8s to psm-security as part of )
 
 #endif /* VERSION_H */

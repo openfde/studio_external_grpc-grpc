@@ -22,4 +22,8 @@
 // instead. This file can be regenerated from the template by running
 // `tools/buildgen/generate_projects.sh`.
 
+<<<<<<< HEAD   (eb5be2 Upgrade gRPC to version 1.41.1.)
 #define GRPC_OBJC_VERSION_STRING @"1.41.1"
+=======
+#define GRPC_OBJC_VERSION_STRING @"1.42.0"
+>>>>>>> BRANCH (11f004 internal_ci: rename grpc_xds_k8s to psm-security as part of )

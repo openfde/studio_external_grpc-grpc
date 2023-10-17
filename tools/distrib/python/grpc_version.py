@@ -14,5 +14,10 @@
 
 # AUTO-GENERATED FROM `$REPO_ROOT/templates/tools/distrib/python/grpcio_tools/grpc_version.py.template`!!!
 
+<<<<<<< HEAD   (eb5be2 Upgrade gRPC to version 1.41.1.)
 VERSION = '1.41.1'
 PROTOBUF_VERSION = '3.17.3'
+=======
+VERSION = '1.42.0'
+PROTOBUF_VERSION = '3.18.1'
+>>>>>>> BRANCH (11f004 internal_ci: rename grpc_xds_k8s to psm-security as part of )
