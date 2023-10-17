@@ -12,11 +12,19 @@ settings:
   '#08': Use "-preN" suffixes to identify pre-release versions
   '#09': Per-language overrides are possible with (eg) ruby_version tag here
   '#10': See the expand_version.py for all the quirks here
+<<<<<<< HEAD   (68dfa2 Upgrade gRPC to version 1.42.0.)
   core_version: 20.0.0
+=======
+  core_version: 21.0.0
+>>>>>>> BRANCH (dc7858 Bump version to 1.43.2 (#28706))
   csharp_major_version: 2
-  g_stands_for: granola
+  g_stands_for: green
   protobuf_version: 3.18.1
+<<<<<<< HEAD   (68dfa2 Upgrade gRPC to version 1.42.0.)
   version: 1.42.0
+=======
+  version: 1.43.2
+>>>>>>> BRANCH (dc7858 Bump version to 1.43.2 (#28706))
 targets:
 - name: check_epollexclusive
   build: tool

@@ -42,3 +42,7 @@
 - 1.40 'g' stands for ['guileless'](https://github.com/grpc/grpc/tree/v1.40.x)
 - 1.41 'g' stands for ['goat'](https://github.com/grpc/grpc/tree/v1.41.x)
 - 1.42 'g' stands for ['granola'](https://github.com/grpc/grpc/tree/v1.42.x)
+<<<<<<< HEAD   (68dfa2 Upgrade gRPC to version 1.42.0.)
+=======
+- 1.43 'g' stands for ['green'](https://github.com/grpc/grpc/tree/v1.43.x)
+>>>>>>> BRANCH (dc7858 Bump version to 1.43.2 (#28706))

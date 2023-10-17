@@ -33,11 +33,15 @@ namespace Grpc.Core
         /// <summary>
         /// Current <c>AssemblyFileVersion</c> of gRPC C# assemblies
         /// </summary>
-        public const string CurrentAssemblyFileVersion = "2.42.0.0";
+        public const string CurrentAssemblyFileVersion = "2.43.2.0";
 
         /// <summary>
         /// Current version of gRPC C#
         /// </summary>
+<<<<<<< HEAD   (68dfa2 Upgrade gRPC to version 1.42.0.)
         public const string CurrentVersion = "2.42.0";
+=======
+        public const string CurrentVersion = "2.43.2";
+>>>>>>> BRANCH (dc7858 Bump version to 1.43.2 (#28706))
     }
 }

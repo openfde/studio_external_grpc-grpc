@@ -14,4 +14,8 @@
 
 # AUTO-GENERATED FROM `$REPO_ROOT/templates/src/python/grpcio/grpc/_grpcio_metadata.py.template`!!!
 
+<<<<<<< HEAD   (68dfa2 Upgrade gRPC to version 1.42.0.)
 __version__ = """1.42.0"""
+=======
+__version__ = """1.43.2"""
+>>>>>>> BRANCH (dc7858 Bump version to 1.43.2 (#28706))

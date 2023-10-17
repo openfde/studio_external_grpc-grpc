@@ -13,5 +13,9 @@
 # limitations under the License.
 
 module GrpcBuildConfig
+<<<<<<< HEAD   (68dfa2 Upgrade gRPC to version 1.42.0.)
   CORE_WINDOWS_DLL = '/tmp/libs/opt/grpc-20.dll'
+=======
+  CORE_WINDOWS_DLL = '/tmp/libs/opt/grpc-21.dll'
+>>>>>>> BRANCH (dc7858 Bump version to 1.43.2 (#28706))
 end

@@ -23,6 +23,10 @@
 
 #include <grpc/grpc.h>
 
+<<<<<<< HEAD   (68dfa2 Upgrade gRPC to version 1.42.0.)
 const char* grpc_version_string(void) { return "20.0.0"; }
+=======
+const char* grpc_version_string(void) { return "21.0.0"; }
+>>>>>>> BRANCH (dc7858 Bump version to 1.43.2 (#28706))
 
-const char* grpc_g_stands_for(void) { return "granola"; }
+const char* grpc_g_stands_for(void) { return "green"; }
