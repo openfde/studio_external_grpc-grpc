@@ -176,17 +176,23 @@ pip_install_dir() {
   cd "$PWD"
 }
 
+<<<<<<< HEAD   (e5bd9a Upgrade gRPC to version 1.43.2.)
 case "$VENV" in
   *py36_gevent*)
+=======
+# Install gevent
+if [[ "$VENV" == "py36" ]]; then
+>>>>>>> BRANCH (208d6e Version bump to v1.44.1 (#32375))
   # TODO(https://github.com/grpc/grpc/issues/15411) unpin this
   pip_install gevent==1.3.b1
-  ;;
-  *gevent*)
+else
   pip_install -U gevent
-  ;;
-esac
+fi
 
+<<<<<<< HEAD   (e5bd9a Upgrade gRPC to version 1.43.2.)
 
+=======
+>>>>>>> BRANCH (208d6e Version bump to v1.44.1 (#32375))
 pip_install --upgrade cython
 pip_install --upgrade six protobuf
 

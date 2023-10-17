@@ -15,6 +15,9 @@
 
 set -ex
 
+# avoid slow finalization after the script has exited.
+source $(dirname $0)/../../../tools/internal_ci/helper_scripts/move_src_tree_and_respawn_itself_rc
+
 # change to grpc repo root
 cd $(dirname $0)/../../..
 
@@ -37,10 +40,15 @@ update_rubygems
 
 # needed to build ruby artifacts
 time bash tools/distrib/build_ruby_environment_macos.sh
+<<<<<<< HEAD   (e5bd9a Upgrade gRPC to version 1.43.2.)
 
 tools/run_tests/task_runner.py -f artifact macos || FAILED="true"
+=======
+>>>>>>> BRANCH (208d6e Version bump to v1.44.1 (#32375))
 
-tools/internal_ci/helper_scripts/delete_nonartifacts.sh || true
+tools/run_tests/task_runner.py -f artifact macos ${TASK_RUNNER_EXTRA_FILTERS} || FAILED="true"
+
+tools/internal_ci/helper_scripts/store_artifacts_from_moved_src_tree.sh
 
 if [ "$FAILED" != "" ]
 then
