@@ -1,7 +1,12 @@
 <!-- This file is generated -->
 <Project>
   <PropertyGroup>
+<<<<<<< HEAD   (e5bd9a Upgrade gRPC to version 1.43.2.)
     <GrpcCsharpVersion>2.43.2</GrpcCsharpVersion>
     <GoogleProtobufVersion>3.18.1</GoogleProtobufVersion>
+=======
+    <GrpcCsharpVersion>2.44.1</GrpcCsharpVersion>
+    <GoogleProtobufVersion>3.19.2</GoogleProtobufVersion>
+>>>>>>> BRANCH (208d6e Version bump to v1.44.1 (#32375))
   </PropertyGroup>
 </Project>

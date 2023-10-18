@@ -32,11 +32,11 @@
 
 void grpc_create_socketpair_if_unix(int sv[2]);
 
-grpc_error_handle grpc_resolve_unix_domain_address(
-    absl::string_view name, grpc_resolved_addresses** addresses);
+absl::StatusOr<std::vector<grpc_resolved_address>>
+grpc_resolve_unix_domain_address(absl::string_view name);
 
-grpc_error_handle grpc_resolve_unix_abstract_domain_address(
-    absl::string_view name, grpc_resolved_addresses** addresses);
+absl::StatusOr<std::vector<grpc_resolved_address>>
+grpc_resolve_unix_abstract_domain_address(absl::string_view name);
 
 grpc_error_handle grpc_resolve_vsock_address(
     absl::string_view name, grpc_resolved_addresses** addrs);
@@ -48,10 +48,13 @@ int grpc_is_vsock(const grpc_resolved_address* resolved_addr);
 void grpc_unlink_if_unix_domain_socket(
     const grpc_resolved_address* resolved_addr);
 
+<<<<<<< HEAD   (e5bd9a Upgrade gRPC to version 1.43.2.)
 std::string grpc_sockaddr_to_uri_unix_if_possible(
     const grpc_resolved_address* resolved_addr);
 
 std::string grpc_sockaddr_to_uri_vsock_if_possible(
     const grpc_resolved_address* resolved_addr);
 
+=======
+>>>>>>> BRANCH (208d6e Version bump to v1.44.1 (#32375))
 #endif /* GRPC_CORE_LIB_IOMGR_UNIX_SOCKETS_POSIX_H */
