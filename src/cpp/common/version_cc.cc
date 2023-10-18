@@ -22,5 +22,9 @@
 #include <grpcpp/grpcpp.h>
 
 namespace grpc {
+<<<<<<< HEAD   (2e1b7a Upgrade gRPC to version 1.44.1.)
 std::string Version() { return "1.44.1"; }
+=======
+std::string Version() { return "1.45.3"; }
+>>>>>>> BRANCH (4b12e0 Version bump to v1.45.3 (#32386))
 }  // namespace grpc

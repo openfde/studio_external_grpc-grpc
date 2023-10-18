@@ -14,5 +14,10 @@
 
 # AUTO-GENERATED FROM `$REPO_ROOT/templates/tools/distrib/python/grpcio_tools/grpc_version.py.template`!!!
 
+<<<<<<< HEAD   (2e1b7a Upgrade gRPC to version 1.44.1.)
 VERSION = '1.44.1'
 PROTOBUF_VERSION = '3.19.2'
+=======
+VERSION = '1.45.3'
+PROTOBUF_VERSION = '3.19.4'
+>>>>>>> BRANCH (4b12e0 Version bump to v1.45.3 (#32386))

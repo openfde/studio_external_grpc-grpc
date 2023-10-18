@@ -19,9 +19,24 @@
 
 #ifdef GPR_SUPPORT_BINDER_TRANSPORT
 
+<<<<<<< HEAD   (2e1b7a Upgrade gRPC to version 1.44.1.)
 #include <android/binder_ibinder.h>
 #include <android/binder_ibinder_jni.h>
 #include <android/binder_parcel_utils.h>
+=======
+#include <assert.h>
+#include <jni.h>
+
+#include <memory>
+
+// This file defines NdkBinder functions, variables, and types in
+// grpc_binder::ndk_util namespace. This allows us to dynamically load
+// libbinder_ndk at runtime, and make it possible to compile the code without
+// the library present at compile time.
+
+// TODO(mingcl): Consider if we want to check API level and include NDK headers
+// normally if the level is high enough
+>>>>>>> BRANCH (4b12e0 Version bump to v1.45.3 (#32386))
 
 namespace grpc_binder {
 namespace ndk_util {

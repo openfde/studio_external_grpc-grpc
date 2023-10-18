@@ -44,3 +44,7 @@
 - 1.42 'g' stands for ['granola'](https://github.com/grpc/grpc/tree/v1.42.x)
 - 1.43 'g' stands for ['green'](https://github.com/grpc/grpc/tree/v1.43.x)
 - 1.44 'g' stands for ['great'](https://github.com/grpc/grpc/tree/v1.44.x)
+<<<<<<< HEAD   (2e1b7a Upgrade gRPC to version 1.44.1.)
+=======
+- 1.45 'g' stands for ['gravity'](https://github.com/grpc/grpc/tree/v1.45.x)
+>>>>>>> BRANCH (4b12e0 Version bump to v1.45.3 (#32386))
