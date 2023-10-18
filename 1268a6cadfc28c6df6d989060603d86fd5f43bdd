@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4613df8c_ac8f6603",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307979
+      },
+      "writtenOn": "2023-10-18T23:26:56Z",
+      "side": 1,
+      "message": "Breakage in test_suites_x86_64 is unrelated to this change and the same target previously passed with identical code - I only changed a file that does not interact with the build in grpcio-sys.",
+      "revId": "1268a6cadfc28c6df6d989060603d86fd5f43bdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
