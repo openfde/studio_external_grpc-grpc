@@ -136,9 +136,13 @@ ArenaPromise<ServerMetadataHandle> FaultInjectionFilter::MakeCallPromise(
   auto delay = decision.DelayUntil();
   return TrySeq(
       Sleep(delay),
+<<<<<<< HEAD   (2b6b38 Upgrade gRPC to version 1.46.7.)
       Capture(
           [](InjectionDecision* decision) { return decision->MaybeAbort(); },
           std::move(decision)),
+=======
+      [decision = std::move(decision)]() { return decision.MaybeAbort(); },
+>>>>>>> BRANCH (02a110 [Backport][1.47] Fix python tests on kokoro macos monterey ()
       next_promise_factory(std::move(call_args)));
 }
 

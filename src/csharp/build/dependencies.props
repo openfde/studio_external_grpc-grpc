@@ -1,7 +1,11 @@
 <!-- This file is generated -->
 <Project>
   <PropertyGroup>
+<<<<<<< HEAD   (2b6b38 Upgrade gRPC to version 1.46.7.)
     <GrpcCsharpVersion>2.46.7</GrpcCsharpVersion>
+=======
+    <GrpcCsharpVersion>2.47.5</GrpcCsharpVersion>
+>>>>>>> BRANCH (02a110 [Backport][1.47] Fix python tests on kokoro macos monterey ()
     <GoogleProtobufVersion>3.19.5</GoogleProtobufVersion>
   </PropertyGroup>
 </Project>

@@ -22,5 +22,10 @@
 // instead. This file can be regenerated from the template by running
 // `tools/buildgen/generate_projects.sh`.
 
+<<<<<<< HEAD   (2b6b38 Upgrade gRPC to version 1.46.7.)
 #define GRPC_OBJC_VERSION_STRING @"1.46.7"
 #define GRPC_C_VERSION_STRING @"24.0.0"
+=======
+#define GRPC_OBJC_VERSION_STRING @"1.47.5"
+#define GRPC_C_VERSION_STRING @"25.0.0"
+>>>>>>> BRANCH (02a110 [Backport][1.47] Fix python tests on kokoro macos monterey ()

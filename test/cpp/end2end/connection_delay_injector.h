@@ -33,17 +33,32 @@ namespace testing {
 //
 //  // When an injection is desired.
 //  ConnectionDelayInjector delay_injector(grpc_core::Duration::Seconds(10));
+<<<<<<< HEAD   (2b6b38 Upgrade gRPC to version 1.46.7.)
+=======
+//  delay_injector.Start();
+>>>>>>> BRANCH (02a110 [Backport][1.47] Fix python tests on kokoro macos monterey ()
 //
 // The injection is global, so there must be only one ConnectionAttemptInjector
 // object at any one time.
 class ConnectionAttemptInjector {
  public:
   // Global initializer.  Replaces the iomgr TCP client vtable.
+<<<<<<< HEAD   (2b6b38 Upgrade gRPC to version 1.46.7.)
   // Must be called exactly once before any TCP connections are established.
   static void Init();
 
   ConnectionAttemptInjector();
   virtual ~ConnectionAttemptInjector();
+=======
+  // Must be called exactly once after grpc_init() but before any TCP
+  // connections are established.
+  static void Init();
+
+  virtual ~ConnectionAttemptInjector();
+
+  // Must be called after instantiation.
+  void Start();
+>>>>>>> BRANCH (02a110 [Backport][1.47] Fix python tests on kokoro macos monterey ()
 
   // Invoked for every TCP connection attempt.
   // Implementations must eventually either invoke the closure
@@ -103,6 +118,54 @@ class ConnectionAttemptInjector {
     grpc_core::Timestamp deadline_;
   };
 
+<<<<<<< HEAD   (2b6b38 Upgrade gRPC to version 1.46.7.)
+  static void AttemptConnection(grpc_closure* closure, grpc_endpoint** ep,
+                                grpc_pollset_set* interested_parties,
+                                const grpc_channel_args* channel_args,
+                                const grpc_resolved_address* addr,
+                                grpc_core::Timestamp deadline);
+};
+=======
+  // Injects a delay before continuing a connection attempt.
+  class InjectedDelay {
+   public:
+    virtual ~InjectedDelay() = default;
+>>>>>>> BRANCH (02a110 [Backport][1.47] Fix python tests on kokoro macos monterey ()
+
+<<<<<<< HEAD   (2b6b38 Upgrade gRPC to version 1.46.7.)
+// A concrete implementation that injects a fixed delay.
+class ConnectionDelayInjector : public ConnectionAttemptInjector {
+ public:
+  explicit ConnectionDelayInjector(grpc_core::Duration duration)
+      : duration_(duration) {}
+
+  void HandleConnection(grpc_closure* closure, grpc_endpoint** ep,
+                        grpc_pollset_set* interested_parties,
+                        const grpc_channel_args* channel_args,
+                        const grpc_resolved_address* addr,
+                        grpc_core::Timestamp deadline) override;
+
+ private:
+  class InjectedDelay;
+
+=======
+    InjectedDelay(grpc_core::Duration duration, grpc_closure* closure,
+                  grpc_endpoint** ep, grpc_pollset_set* interested_parties,
+                  const grpc_channel_args* channel_args,
+                  const grpc_resolved_address* addr,
+                  grpc_core::Timestamp deadline);
+
+   private:
+    // Subclasses can override to perform an action when the attempt resumes.
+    virtual void BeforeResumingAction() {}
+
+    static void TimerCallback(void* arg, grpc_error_handle /*error*/);
+
+    QueuedAttempt attempt_;
+    grpc_timer timer_;
+    grpc_closure timer_callback_;
+  };
+
   static void AttemptConnection(grpc_closure* closure, grpc_endpoint** ep,
                                 grpc_pollset_set* interested_parties,
                                 const grpc_channel_args* channel_args,
@@ -123,8 +186,7 @@ class ConnectionDelayInjector : public ConnectionAttemptInjector {
                         grpc_core::Timestamp deadline) override;
 
  private:
-  class InjectedDelay;
-
+>>>>>>> BRANCH (02a110 [Backport][1.47] Fix python tests on kokoro macos monterey ()
   grpc_core::Duration duration_;
 };
 

@@ -20,7 +20,11 @@
 
 Pod::Spec.new do |s|
   s.name     = 'gRPC'
+<<<<<<< HEAD   (2b6b38 Upgrade gRPC to version 1.46.7.)
   version = '1.46.7'
+=======
+  version = '1.47.5'
+>>>>>>> BRANCH (02a110 [Backport][1.47] Fix python tests on kokoro macos monterey ()
   s.version  = version
   s.summary  = 'gRPC client library for iOS/OSX'
   s.homepage = 'https://grpc.io'

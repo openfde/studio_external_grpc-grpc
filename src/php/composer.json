@@ -2,7 +2,11 @@
   "name": "grpc/grpc-dev",
   "description": "gRPC library for PHP - for Development use only",
   "license": "Apache-2.0",
+<<<<<<< HEAD   (2b6b38 Upgrade gRPC to version 1.46.7.)
   "version": "1.46.7",
+=======
+  "version": "1.47.5",
+>>>>>>> BRANCH (02a110 [Backport][1.47] Fix python tests on kokoro macos monterey ()
   "require": {
     "php": ">=7.0.0",
     "google/protobuf": "^v3.3.0"

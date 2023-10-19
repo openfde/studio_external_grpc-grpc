@@ -158,7 +158,11 @@ main() {
   # Run tests
   cd "${TEST_DRIVER_FULL_DIR}"
   local failed_tests=0
+<<<<<<< HEAD   (2b6b38 Upgrade gRPC to version 1.46.7.)
   test_suites=("baseline_test" "security_test")
+=======
+  test_suites=("baseline_test" "security_test" "authz_test")
+>>>>>>> BRANCH (02a110 [Backport][1.47] Fix python tests on kokoro macos monterey ()
   for test in "${test_suites[@]}"; do
     run_test $test || (( ++failed_tests ))
   done

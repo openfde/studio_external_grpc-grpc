@@ -46,3 +46,7 @@
 - 1.44 'g' stands for ['great'](https://github.com/grpc/grpc/tree/v1.44.x)
 - 1.45 'g' stands for ['gravity'](https://github.com/grpc/grpc/tree/v1.45.x)
 - 1.46 'g' stands for ['golazo'](https://github.com/grpc/grpc/tree/v1.46.x)
+<<<<<<< HEAD   (2b6b38 Upgrade gRPC to version 1.46.7.)
+=======
+- 1.47 'g' stands for ['gridman'](https://github.com/grpc/grpc/tree/v1.47.x)
+>>>>>>> BRANCH (02a110 [Backport][1.47] Fix python tests on kokoro macos monterey ()

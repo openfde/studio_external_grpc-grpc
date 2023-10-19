@@ -14,5 +14,9 @@
 
 # AUTO-GENERATED FROM `$REPO_ROOT/templates/tools/distrib/python/grpcio_tools/grpc_version.py.template`!!!
 
+<<<<<<< HEAD   (2b6b38 Upgrade gRPC to version 1.46.7.)
 VERSION = '1.46.7'
+=======
+VERSION = '1.47.5'
+>>>>>>> BRANCH (02a110 [Backport][1.47] Fix python tests on kokoro macos monterey ()
 PROTOBUF_VERSION = '3.19.5'
