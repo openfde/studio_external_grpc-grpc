@@ -20,6 +20,10 @@
 #ifndef VERSION_H
 #define VERSION_H
 
+<<<<<<< HEAD   (1268a6 Upgrade gRPC to version 1.45.3.)
 #define PHP_GRPC_VERSION "1.45.3"
+=======
+#define PHP_GRPC_VERSION "1.46.7"
+>>>>>>> BRANCH (02384e Version bump to v1.46.7 (#32387))
 
 #endif /* VERSION_H */

@@ -21,7 +21,11 @@
 
 Pod::Spec.new do |s|
   s.name     = 'gRPC-ProtoRPC'
+<<<<<<< HEAD   (1268a6 Upgrade gRPC to version 1.45.3.)
   version = '1.45.3'
+=======
+  version = '1.46.7'
+>>>>>>> BRANCH (02384e Version bump to v1.46.7 (#32387))
   s.version  = version
   s.summary  = 'RPC library for Protocol Buffers, based on gRPC'
   s.homepage = 'https://grpc.io'

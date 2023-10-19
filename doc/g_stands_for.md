@@ -45,3 +45,7 @@
 - 1.43 'g' stands for ['green'](https://github.com/grpc/grpc/tree/v1.43.x)
 - 1.44 'g' stands for ['great'](https://github.com/grpc/grpc/tree/v1.44.x)
 - 1.45 'g' stands for ['gravity'](https://github.com/grpc/grpc/tree/v1.45.x)
+<<<<<<< HEAD   (1268a6 Upgrade gRPC to version 1.45.3.)
+=======
+- 1.46 'g' stands for ['golazo'](https://github.com/grpc/grpc/tree/v1.46.x)
+>>>>>>> BRANCH (02384e Version bump to v1.46.7 (#32387))
