@@ -22,4 +22,8 @@
 // instead. This file can be regenerated from the template by running
 // `tools/buildgen/generate_projects.sh`.
 
+<<<<<<< HEAD   (a213e9 Don't get/set VSOCK "port" with grpc_sockaddr_*_port.)
 #define GRPC_OBJC_VERSION_STRING @"1.47.5"
+=======
+#define GRPC_OBJC_VERSION_STRING @"1.48.4"
+>>>>>>> BRANCH (b521d4 Version bump to v1.48.4 (#32389))

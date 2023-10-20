@@ -14,4 +14,8 @@
 
 # AUTO-GENERATED FROM `$REPO_ROOT/templates/src/python/grpcio/grpc/_grpcio_metadata.py.template`!!!
 
+<<<<<<< HEAD   (a213e9 Don't get/set VSOCK "port" with grpc_sockaddr_*_port.)
 __version__ = """1.47.5"""
+=======
+__version__ = """1.48.4"""
+>>>>>>> BRANCH (b521d4 Version bump to v1.48.4 (#32389))

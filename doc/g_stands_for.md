@@ -47,3 +47,7 @@
 - 1.45 'g' stands for ['gravity'](https://github.com/grpc/grpc/tree/v1.45.x)
 - 1.46 'g' stands for ['golazo'](https://github.com/grpc/grpc/tree/v1.46.x)
 - 1.47 'g' stands for ['gridman'](https://github.com/grpc/grpc/tree/v1.47.x)
+<<<<<<< HEAD   (a213e9 Don't get/set VSOCK "port" with grpc_sockaddr_*_port.)
+=======
+- 1.48 'g' stands for ['garum'](https://github.com/grpc/grpc/tree/v1.48.x)
+>>>>>>> BRANCH (b521d4 Version bump to v1.48.4 (#32389))

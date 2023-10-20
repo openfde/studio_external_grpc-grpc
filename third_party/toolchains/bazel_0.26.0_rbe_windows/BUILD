@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (a213e9 Don't get/set VSOCK "port" with grpc_sockaddr_*_port.)
 # Copyright 2018 The Bazel Authors. All rights reserved.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -185,3 +186,5 @@ filegroup(
     name = "link_dynamic_library",
     srcs = ["link_dynamic_library.sh"],
 )
+=======
+>>>>>>> BRANCH (b521d4 Version bump to v1.48.4 (#32389))

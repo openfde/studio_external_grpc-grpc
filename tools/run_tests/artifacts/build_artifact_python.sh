@@ -145,6 +145,7 @@ then
   rm -rf venv/
 fi
 
+<<<<<<< HEAD   (a213e9 Don't get/set VSOCK "port" with grpc_sockaddr_*_port.)
 assert_is_universal_wheel()  {
   WHL="$1"
   TMPDIR=$(mktemp -d)
@@ -162,6 +163,12 @@ fix_faulty_universal2_wheel() {
   assert_is_universal_wheel "$WHL"
   if echo "$WHL" | grep "x86_64"; then
     UPDATED_NAME="${WHL//x86_64/universal2}"
+=======
+fix_faulty_universal2_wheel() {
+  WHL="$1"
+  if echo "$WHL" | grep "universal2"; then
+    UPDATED_NAME="${WHL//universal2/x86_64}"
+>>>>>>> BRANCH (b521d4 Version bump to v1.48.4 (#32389))
     mv "$WHL" "$UPDATED_NAME"
   fi
 }

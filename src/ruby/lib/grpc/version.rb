@@ -14,5 +14,9 @@
 
 # GRPC contains the General RPC module.
 module GRPC
+<<<<<<< HEAD   (a213e9 Don't get/set VSOCK "port" with grpc_sockaddr_*_port.)
   VERSION = '1.47.5'
+=======
+  VERSION = '1.48.4'
+>>>>>>> BRANCH (b521d4 Version bump to v1.48.4 (#32389))
 end

@@ -20,7 +20,11 @@
 
 Pod::Spec.new do |s|
   s.name     = 'gRPC'
+<<<<<<< HEAD   (a213e9 Don't get/set VSOCK "port" with grpc_sockaddr_*_port.)
   version = '1.47.5'
+=======
+  version = '1.48.4'
+>>>>>>> BRANCH (b521d4 Version bump to v1.48.4 (#32389))
   s.version  = version
   s.summary  = 'gRPC client library for iOS/OSX'
   s.homepage = 'https://grpc.io'
