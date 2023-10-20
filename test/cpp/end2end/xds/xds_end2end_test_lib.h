@@ -257,6 +257,8 @@ class XdsEnd2endTest : public ::testing::TestWithParam<XdsTestType> {
       allow_put_requests_ = allow_put_requests;
     }
 
+    void StopListeningAndSendGoaways();
+
    private:
     class XdsChannelArgsServerBuilderOption;
 
@@ -400,6 +402,10 @@ class XdsEnd2endTest : public ::testing::TestWithParam<XdsTestType> {
       v2_ = true;
       return *this;
     }
+    BootstrapBuilder& SetIgnoreResourceDeletion() {
+      ignore_resource_deletion_ = true;
+      return *this;
+    }
     BootstrapBuilder& SetDefaultServer(const std::string& server) {
       top_server_ = server;
       return *this;
@@ -448,6 +454,7 @@ class XdsEnd2endTest : public ::testing::TestWithParam<XdsTestType> {
     std::string MakeAuthorityText();
 
     bool v2_ = false;
+    bool ignore_resource_deletion_ = false;
     std::string top_server_;
     std::string client_default_listener_resource_name_template_;
     std::map<std::string /*key*/, PluginInfo> plugins_;
@@ -799,6 +806,17 @@ class XdsEnd2endTest : public ::testing::TestWithParam<XdsTestType> {
     GPR_UNREACHABLE_CODE(return grpc::Status::OK);
   }
 
+  // Send RPCs in a loop until either continue_predicate() returns false
+  // or timeout_ms elapses.
+  struct RpcResult {
+    Status status;
+    EchoResponse response;
+  };
+  void SendRpcsUntil(const grpc_core::DebugLocation& debug_location,
+                     std::function<bool(const RpcResult&)> continue_predicate,
+                     int timeout_ms = 5000,
+                     const RpcOptions& rpc_options = RpcOptions());
+
   // Sends the specified number of RPCs and fails if the RPC fails.
   void CheckRpcSendOk(const grpc_core::DebugLocation& debug_location,
                       const size_t times = 1,
@@ -810,6 +828,7 @@ class XdsEnd2endTest : public ::testing::TestWithParam<XdsTestType> {
                            StatusCode expected_status,
                            absl::string_view expected_message_regex,
                            const RpcOptions& rpc_options = RpcOptions());
+<<<<<<< HEAD   (a213e9 Don't get/set VSOCK "port" with grpc_sockaddr_*_port.)
 
   // DEPRECATED -- USE THE ABOVE VARIANT INSTEAD.
   // TODO(roth): Change all existing callers to use the above variant
@@ -847,13 +866,15 @@ class XdsEnd2endTest : public ::testing::TestWithParam<XdsTestType> {
   void CheckRpcSendFailure(
       const grpc_core::DebugLocation& debug_location,
       const CheckRpcSendFailureOptions& options = CheckRpcSendFailureOptions());
+=======
+>>>>>>> BRANCH (b521d4 Version bump to v1.48.4 (#32389))
 
   // Sends num_rpcs RPCs, counting how many of them fail with a message
-  // matching the specfied drop_error_message_prefix.
-  // Any failure with a non-matching message is a test failure.
+  // matching the specfied expected_message_prefix.
+  // Any failure with a non-matching status or message is a test failure.
   size_t SendRpcsAndCountFailuresWithMessage(
       const grpc_core::DebugLocation& debug_location, size_t num_rpcs,
-      const char* drop_error_message_prefix,
+      StatusCode expected_status, absl::string_view expected_message_prefix,
       const RpcOptions& rpc_options = RpcOptions());
 
   // A class for running a long-running RPC in its own thread.
@@ -899,8 +920,6 @@ class XdsEnd2endTest : public ::testing::TestWithParam<XdsTestType> {
   struct WaitForBackendOptions {
     // If true, resets the backend counters before returning.
     bool reset_counters = true;
-    // If true, RPC failures will not cause the test to fail.
-    bool allow_failures = false;
     // How long to wait for the backend(s) to see requests.
     int timeout_ms = 5000;
 
@@ -911,11 +930,6 @@ class XdsEnd2endTest : public ::testing::TestWithParam<XdsTestType> {
       return *this;
     }
 
-    WaitForBackendOptions& set_allow_failures(bool enable) {
-      allow_failures = enable;
-      return *this;
-    }
-
     WaitForBackendOptions& set_timeout_ms(int ms) {
       timeout_ms = ms;
       return *this;
@@ -923,20 +937,24 @@ class XdsEnd2endTest : public ::testing::TestWithParam<XdsTestType> {
   };
 
   // Sends RPCs until all of the backends in the specified range see requests.
+  // The check_status callback will be invoked to check the status of
+  // every RPC; if null, the default is to check that the RPC succeeded.
   // Returns the total number of RPCs sent.
   size_t WaitForAllBackends(
       const grpc_core::DebugLocation& debug_location, size_t start_index = 0,
       size_t stop_index = 0,
+      std::function<void(const RpcResult&)> check_status = nullptr,
       const WaitForBackendOptions& wait_options = WaitForBackendOptions(),
       const RpcOptions& rpc_options = RpcOptions());
 
   // Sends RPCs until the backend at index backend_idx sees requests.
   void WaitForBackend(
       const grpc_core::DebugLocation& debug_location, size_t backend_idx,
+      std::function<void(const RpcResult&)> check_status = nullptr,
       const WaitForBackendOptions& wait_options = WaitForBackendOptions(),
       const RpcOptions& rpc_options = RpcOptions()) {
     WaitForAllBackends(debug_location, backend_idx, backend_idx + 1,
-                       wait_options, rpc_options);
+                       check_status, wait_options, rpc_options);
   }
 
   //

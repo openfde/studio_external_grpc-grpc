@@ -1,4 +1,10 @@
+<<<<<<< HEAD   (a213e9 Don't get/set VSOCK "port" with grpc_sockaddr_*_port.)
 ccross@google.com
 joeo@google.com
 jdesprez@google.com
 krzysio@google.com
+=======
+# Top level ownership
+@markdroth **/OWNERS
+@a11r **/OWNERS
+>>>>>>> BRANCH (b521d4 Version bump to v1.48.4 (#32389))

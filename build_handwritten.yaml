@@ -12,11 +12,17 @@ settings:
   '#08': Use "-preN" suffixes to identify pre-release versions
   '#09': Per-language overrides are possible with (eg) ruby_version tag here
   '#10': See the expand_version.py for all the quirks here
-  core_version: 25.0.0
+  core_version: 26.0.0
   csharp_major_version: 2
+<<<<<<< HEAD   (a213e9 Don't get/set VSOCK "port" with grpc_sockaddr_*_port.)
   g_stands_for: gridman
   protobuf_version: 3.19.5
   version: 1.47.5
+=======
+  g_stands_for: garum
+  protobuf_version: 3.19.5
+  version: 1.48.4
+>>>>>>> BRANCH (b521d4 Version bump to v1.48.4 (#32389))
 targets:
 - name: gen_hpack_tables
   build: tool
