@@ -17,7 +17,10 @@
 
 #include <grpc/support/port_platform.h>
 
+<<<<<<< HEAD   (35a11c Upgrade gRPC to version 1.48.4.)
 #include <type_traits>
+=======
+>>>>>>> BRANCH (37f03b Version bump to v1.49.3 (#32390))
 #include <utility>
 
 #include "src/core/lib/gprpp/construct_destruct.h"

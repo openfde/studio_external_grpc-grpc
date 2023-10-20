@@ -22,4 +22,8 @@
 // instead. This file can be regenerated from the template by running
 // `tools/buildgen/generate_projects.sh`.
 
+<<<<<<< HEAD   (35a11c Upgrade gRPC to version 1.48.4.)
 #define GRPC_OBJC_VERSION_STRING @"1.48.4"
+=======
+#define GRPC_OBJC_VERSION_STRING @"1.49.3"
+>>>>>>> BRANCH (37f03b Version bump to v1.49.3 (#32390))

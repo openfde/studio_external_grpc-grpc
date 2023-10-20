@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (35a11c Upgrade gRPC to version 1.48.4.)
 /*
  *
  * Copyright 2017 gRPC authors.
@@ -288,3 +289,5 @@ void TimerManager::PostforkChild() {
 
 }  // namespace iomgr_engine
 }  // namespace grpc_event_engine
+=======
+>>>>>>> BRANCH (37f03b Version bump to v1.49.3 (#32390))

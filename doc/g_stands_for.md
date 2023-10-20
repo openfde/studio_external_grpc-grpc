@@ -48,3 +48,7 @@
 - 1.46 'g' stands for ['golazo'](https://github.com/grpc/grpc/tree/v1.46.x)
 - 1.47 'g' stands for ['gridman'](https://github.com/grpc/grpc/tree/v1.47.x)
 - 1.48 'g' stands for ['garum'](https://github.com/grpc/grpc/tree/v1.48.x)
+<<<<<<< HEAD   (35a11c Upgrade gRPC to version 1.48.4.)
+=======
+- 1.49 'g' stands for ['gamma'](https://github.com/grpc/grpc/tree/v1.49.x)
+>>>>>>> BRANCH (37f03b Version bump to v1.49.3 (#32390))

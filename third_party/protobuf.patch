@@ -5,7 +5,11 @@ index 97ac28028..8b7585d9d 100644
 @@ -31,3 +31,9 @@
  # Copyright 2007 Google Inc. All Rights Reserved.
 
+<<<<<<< HEAD   (35a11c Upgrade gRPC to version 1.48.4.)
  __version__ = '3.19.5'
+=======
+ __version__ = '4.21.6'
+>>>>>>> BRANCH (37f03b Version bump to v1.49.3 (#32390))
 +
 +if __name__ != '__main__':
 +  try:

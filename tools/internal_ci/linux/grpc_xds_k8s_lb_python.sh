@@ -55,11 +55,16 @@ build_test_app_docker_images() {
   gcloud -q auth configure-docker
 
   docker push "${CLIENT_IMAGE_NAME}:${GIT_COMMIT}"
+<<<<<<< HEAD   (35a11c Upgrade gRPC to version 1.48.4.)
   docker push "${SERVER_IMAGE_NAME}:${GIT_COMMIT}"
 
   if is_version_branch "${TESTING_VERSION}"; then
     tag_and_push_docker_image "${CLIENT_IMAGE_NAME}" "${GIT_COMMIT}" "${TESTING_VERSION}"
     tag_and_push_docker_image "${SERVER_IMAGE_NAME}" "${GIT_COMMIT}" "${TESTING_VERSION}"
+=======
+  if is_version_branch "${TESTING_VERSION}"; then
+    tag_and_push_docker_image "${CLIENT_IMAGE_NAME}" "${GIT_COMMIT}" "${TESTING_VERSION}"
+>>>>>>> BRANCH (37f03b Version bump to v1.49.3 (#32390))
   fi
 }
 

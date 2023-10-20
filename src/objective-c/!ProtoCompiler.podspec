@@ -36,7 +36,11 @@ Pod::Spec.new do |s|
   # exclamation mark ensures that other "regular" pods will be able to find it as it'll be installed
   # before them.
   s.name     = '!ProtoCompiler'
+<<<<<<< HEAD   (35a11c Upgrade gRPC to version 1.48.4.)
   v = '3.19.5'
+=======
+  v = '3.21.6'
+>>>>>>> BRANCH (37f03b Version bump to v1.49.3 (#32390))
   s.version  = v
   s.summary  = 'The Protobuf Compiler (protoc) generates Objective-C files from .proto files'
   s.description = <<-DESC
