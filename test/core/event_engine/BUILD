@@ -22,6 +22,7 @@ grpc_package(
 )
 
 grpc_cc_test(
+<<<<<<< HEAD   (35a11c Upgrade gRPC to version 1.48.4.)
     name = "forkable_test",
     srcs = ["forkable_test.cc"],
     external_deps = [
@@ -34,6 +35,31 @@ grpc_cc_test(
         "//:gpr_platform",
         "//:grpc_unsecure",
         "//test/core/util:grpc_suppressions",
+=======
+    name = "common_closures_test",
+    srcs = ["common_closures_test.cc"],
+    external_deps = ["gtest"],
+    deps = [
+        "//:common_event_engine_closures",
+        "//:gpr_platform",
+        "//:grpc",
+        "//test/core/util:grpc_test_util_unsecure",
+    ],
+)
+
+grpc_cc_test(
+    name = "forkable_test",
+    srcs = ["forkable_test.cc"],
+    external_deps = [
+        "absl/time",
+        "gtest",
+    ],
+    deps = [
+        "//:forkable",
+        "//:gpr",
+        "//:gpr_platform",
+        "//:grpc_unsecure",
+>>>>>>> BRANCH (37f03b Version bump to v1.49.3 (#32390))
     ],
 )
 
@@ -44,8 +70,9 @@ grpc_cc_test(
     language = "C++",
     uses_polling = False,
     deps = [
+        "//:gpr_platform",
         "//:grpc",
-        "//test/core/util:grpc_test_util",
+        "//test/core/util:grpc_test_util_unsecure",
     ],
 )
 
@@ -54,8 +81,10 @@ grpc_cc_test(
     srcs = ["smoke_test.cc"],
     external_deps = ["gtest"],
     deps = [
+        "//:event_engine_base_hdrs",
+        "//:gpr_platform",
         "//:grpc",
-        "//test/core/util:grpc_test_util",
+        "//test/core/util:grpc_test_util_unsecure",
     ],
 )
 
@@ -64,8 +93,11 @@ grpc_cc_test(
     srcs = ["slice_buffer_test.cc"],
     external_deps = ["gtest"],
     deps = [
+        "//:event_engine_base_hdrs",
+        "//:gpr_platform",
         "//:grpc",
-        "//test/core/util:grpc_test_util",
+        "//:slice",
+        "//test/core/util:grpc_test_util_unsecure",
     ],
 )
 
@@ -73,7 +105,9 @@ grpc_cc_library(
     name = "test_init",
     srcs = ["test_init.cc"],
     hdrs = ["test_init.h"],
+    external_deps = ["absl/strings"],
     deps = [
-        "//:grpc_base",
+        "//:event_engine_base_hdrs",
+        "//:gpr",
     ],
 )

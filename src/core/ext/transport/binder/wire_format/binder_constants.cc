@@ -18,9 +18,15 @@
 
 #include "src/core/ext/transport/binder/wire_format/binder_constants.h"
 
+<<<<<<< HEAD   (35a11c Upgrade gRPC to version 1.48.4.)
+=======
+ABSL_CONST_INIT const int FIRST_CALL_TRANSACTION = 0x00000001;
+ABSL_CONST_INIT const int LAST_CALL_TRANSACTION = 0x00FFFFFF;
+
+>>>>>>> BRANCH (37f03b Version bump to v1.49.3 (#32390))
 namespace grpc_binder {
 
-const int kFirstCallId = FIRST_CALL_TRANSACTION + 1000;
+ABSL_CONST_INIT const int kFirstCallId = FIRST_CALL_TRANSACTION + 1000;
 
 }  // namespace grpc_binder
 #endif

@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (35a11c Upgrade gRPC to version 1.48.4.)
 /*
  *
  * Copyright 2015 gRPC authors.
@@ -79,3 +80,5 @@ class ThreadPool final : public grpc_event_engine::experimental::Forkable {
 }  // namespace grpc_event_engine
 
 #endif  // GRPC_CORE_LIB_EVENT_ENGINE_IOMGR_ENGINE_THREAD_POOL_H
+=======
+>>>>>>> BRANCH (37f03b Version bump to v1.49.3 (#32390))
