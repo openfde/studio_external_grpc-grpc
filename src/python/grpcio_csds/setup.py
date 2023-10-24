@@ -39,7 +39,11 @@ PACKAGE_DIRECTORIES = {
 }
 
 INSTALL_REQUIRES = (
+<<<<<<< HEAD   (d317ba Upgrade gRPC to version 1.49.3.)
     'protobuf>=4.21.3',
+=======
+    'protobuf>=4.21.6',
+>>>>>>> BRANCH (0de887 Version bump to v1.50.2 (#32391))
     'xds-protos>=0.0.7',
     'grpcio>={version}'.format(version=grpc_version.VERSION),
 )

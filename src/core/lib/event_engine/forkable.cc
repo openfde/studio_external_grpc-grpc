@@ -41,7 +41,11 @@ Forkable::~Forkable() { StopManagingForkable(this); }
 
 void RegisterForkHandlers() {
   grpc_core::MutexLock lock(g_mu.get());
+<<<<<<< HEAD   (d317ba Upgrade gRPC to version 1.49.3.)
   if (!absl::exchange(g_registered, true)) {
+=======
+  if (!std::exchange(g_registered, true)) {
+>>>>>>> BRANCH (0de887 Version bump to v1.50.2 (#32391))
     pthread_atfork(PrepareFork, PostforkParent, PostforkChild);
   }
 };
