@@ -14,4 +14,8 @@
 
 # AUTO-GENERATED FROM `$REPO_ROOT/templates/src/python/grpcio_testing/grpc_version.py.template`!!!
 
+<<<<<<< HEAD   (1adb46 Upgrade gRPC to version 1.50.2.)
 VERSION = '1.50.2'
+=======
+VERSION = '1.51.3'
+>>>>>>> BRANCH (0879d3 Bump from v1.51.2 to v1.51.3 (#32425))
