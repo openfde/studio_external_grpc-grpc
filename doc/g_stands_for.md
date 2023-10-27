@@ -50,3 +50,7 @@
 - 1.48 'g' stands for ['garum'](https://github.com/grpc/grpc/tree/v1.48.x)
 - 1.49 'g' stands for ['gamma'](https://github.com/grpc/grpc/tree/v1.49.x)
 - 1.50 'g' stands for ['galley'](https://github.com/grpc/grpc/tree/v1.50.x)
+<<<<<<< HEAD   (1adb46 Upgrade gRPC to version 1.50.2.)
+=======
+- 1.51 'g' stands for ['galaxy'](https://github.com/grpc/grpc/tree/v1.51.x)
+>>>>>>> BRANCH (0879d3 Bump from v1.51.2 to v1.51.3 (#32425))
