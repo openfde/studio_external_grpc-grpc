@@ -24,7 +24,21 @@
 namespace grpc_binder {
 namespace ndk_util {
 
+<<<<<<< HEAD   (06fb97 Fix some issues with the VSOCK patch.)
 using ::ndk::SpAIBinder;
+=======
+///
+/// Represents one strong pointer to an AIBinder object.
+/// Copied from binder/ndk/include_cpp/android/binder_auto_utils.h
+///
+class SpAIBinder {
+ public:
+  SpAIBinder() : mBinder(nullptr) {}
+  explicit SpAIBinder(AIBinder* binder) : mBinder(binder) {}
+  SpAIBinder(std::nullptr_t)
+      : SpAIBinder() {}  // NOLINT(google-explicit-constructor)
+  SpAIBinder(const SpAIBinder& other) { *this = other; }
+>>>>>>> BRANCH (ada541 Bump release version [Release] Bump version to 1.52.2 (on v1)
 
 }  // namespace ndk_util
 }  // namespace grpc_binder

@@ -22,5 +22,10 @@
 // instead. This file can be regenerated from the template by running
 // `tools/buildgen/generate_projects.sh`.
 
+<<<<<<< HEAD   (06fb97 Fix some issues with the VSOCK patch.)
 #define GRPC_OBJC_VERSION_STRING @"1.51.3"
 #define GRPC_C_VERSION_STRING @"29.0.0"
+=======
+#define GRPC_OBJC_VERSION_STRING @"1.52.2"
+#define GRPC_C_VERSION_STRING @"30.0.0"
+>>>>>>> BRANCH (ada541 Bump release version [Release] Bump version to 1.52.2 (on v1)

@@ -12,19 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include <stdint.h>
 #include <sys/socket.h>
 #include <unistd.h>
 
-#include <string>
-
 #include "absl/status/status.h"
-#include "absl/status/statusor.h"
-#include "absl/strings/str_cat.h"
-#include "absl/strings/string_view.h"
 #include "gtest/gtest.h"
 
-#include <grpc/event_engine/event_engine.h>
 #include <grpc/grpc.h>
 
 #include "src/core/lib/iomgr/port.h"
@@ -35,25 +28,17 @@
 // This test won't work except with posix sockets enabled
 #ifdef GRPC_POSIX_SOCKET_UTILS_COMMON
 
-#include <errno.h>
 #include <netinet/in.h>
 #include <netinet/ip.h>
-#include <string.h>
-#ifdef GRPC_HAVE_UNIX_SOCKET
-#include <sys/un.h>
-#endif
-
-#include <gtest/gtest.h>
 
 #include <grpc/support/alloc.h>
-#include <grpc/support/log.h>
 
 #include "src/core/lib/event_engine/posix_engine/tcp_socket_utils.h"
 #include "src/core/lib/gpr/useful.h"
 #include "src/core/lib/iomgr/socket_mutator.h"
 
 namespace grpc_event_engine {
-namespace posix_engine {
+namespace experimental {
 
 namespace {
 
@@ -121,6 +106,7 @@ const grpc_socket_mutator_vtable mutator_vtable = {MutateFd, CompareTestMutator,
 const grpc_socket_mutator_vtable mutator_vtable2 = {
     nullptr, CompareTestMutator, DestroyTestMutator, MutateFd2};
 
+<<<<<<< HEAD   (06fb97 Fix some issues with the VSOCK patch.)
 const uint8_t kMapped[] = {0, 0, 0,    0,    0,   0, 0, 0,
                            0, 0, 0xff, 0xff, 192, 0, 2, 1};
 
@@ -231,6 +217,8 @@ absl::StatusOr<EventEngine::ResolvedAddress> VSockaddrPopulate(
 }
 #endif  //  GRPC_HAVE_VSOCK
 
+=======
+>>>>>>> BRANCH (ada541 Bump release version [Release] Bump version to 1.52.2 (on v1)
 }  // namespace
 
 TEST(TcpPosixSocketUtilsTest, SocketMutatorTest) {
@@ -296,6 +284,7 @@ TEST(TcpPosixSocketUtilsTest, SocketOptionsTest) {
   close(sock);
 }
 
+<<<<<<< HEAD   (06fb97 Fix some issues with the VSOCK patch.)
 TEST(SockAddrUtilsTest, SockAddrIsV4MappedTest) {
   // v4mapped input should succeed.
   EventEngine::ResolvedAddress input6 = MakeAddr6(kMapped, sizeof(kMapped));
@@ -431,6 +420,9 @@ TEST(TcpPosixSocketUtilsTest, SockAddrPortTest) {
 }
 
 }  // namespace posix_engine
+=======
+}  // namespace experimental
+>>>>>>> BRANCH (ada541 Bump release version [Release] Bump version to 1.52.2 (on v1)
 }  // namespace grpc_event_engine
 
 int main(int argc, char** argv) {
@@ -438,8 +430,8 @@ int main(int argc, char** argv) {
   return RUN_ALL_TESTS();
 }
 
-#else /* GRPC_POSIX_SOCKET_UTILS_COMMON */
+#else  // GRPC_POSIX_SOCKET_UTILS_COMMON
 
 int main(int argc, char** argv) { return 0; }
 
-#endif /* GRPC_POSIX_SOCKET_UTILS_COMMON */
+#endif  // GRPC_POSIX_SOCKET_UTILS_COMMON

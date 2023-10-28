@@ -19,8 +19,9 @@
 #ifndef GRPC_IMPL_CODEGEN_PORT_PLATFORM_H
 #define GRPC_IMPL_CODEGEN_PORT_PLATFORM_H
 
-// IWYU pragma: private, include <grpc/support/port_platform.h>
+// IWYU pragma: private
 
+<<<<<<< HEAD   (06fb97 Fix some issues with the VSOCK patch.)
 /*
  * Define GPR_BACKWARDS_COMPATIBILITY_MODE to try harder to be ABI
  * compatible with older platforms (currently only on Linux)
@@ -770,5 +771,9 @@ extern void gpr_unreachable_code(const char* reason, const char* file,
 #define GPR_NO_UNIQUE_ADDRESS
 #endif
 #endif
+=======
+/// TODO(chengyuc): Remove this file after solving compatibility.
+#include <grpc/support/port_platform.h>
+>>>>>>> BRANCH (ada541 Bump release version [Release] Bump version to 1.52.2 (on v1)
 
 #endif /* GRPC_IMPL_CODEGEN_PORT_PLATFORM_H */

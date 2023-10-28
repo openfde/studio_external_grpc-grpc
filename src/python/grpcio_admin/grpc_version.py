@@ -14,4 +14,8 @@
 
 # AUTO-GENERATED FROM `$REPO_ROOT/templates/src/python/grpcio_admin/grpc_version.py.template`!!!
 
+<<<<<<< HEAD   (06fb97 Fix some issues with the VSOCK patch.)
 VERSION = '1.51.3'
+=======
+VERSION = '1.52.2'
+>>>>>>> BRANCH (ada541 Bump release version [Release] Bump version to 1.52.2 (on v1)

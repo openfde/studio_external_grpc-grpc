@@ -20,6 +20,10 @@
 #ifndef VERSION_H
 #define VERSION_H
 
+<<<<<<< HEAD   (06fb97 Fix some issues with the VSOCK patch.)
 #define PHP_GRPC_VERSION "1.51.3"
+=======
+#define PHP_GRPC_VERSION "1.52.2"
+>>>>>>> BRANCH (ada541 Bump release version [Release] Bump version to 1.52.2 (on v1)
 
 #endif /* VERSION_H */
