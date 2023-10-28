@@ -1,7 +1,11 @@
 <!-- This file is generated -->
 <Project>
   <PropertyGroup>
+<<<<<<< HEAD   (06fb97 Fix some issues with the VSOCK patch.)
     <GrpcCsharpVersion>2.51.3</GrpcCsharpVersion>
+=======
+    <GrpcCsharpVersion>2.52.2</GrpcCsharpVersion>
+>>>>>>> BRANCH (ada541 Bump release version [Release] Bump version to 1.52.2 (on v1)
     <GoogleProtobufVersion>3.21.6</GoogleProtobufVersion>
   </PropertyGroup>
 </Project>

@@ -14,5 +14,9 @@
 
 # GRPC contains the General RPC module.
 module GRPC
+<<<<<<< HEAD   (06fb97 Fix some issues with the VSOCK patch.)
   VERSION = '1.51.3'
+=======
+  VERSION = '1.52.2'
+>>>>>>> BRANCH (ada541 Bump release version [Release] Bump version to 1.52.2 (on v1)
 end
