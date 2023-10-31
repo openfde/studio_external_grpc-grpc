@@ -27,6 +27,7 @@ if "%GRPC_PROTOC_BUILD_COMPILER_JOBS%"=="" (
   set GRPC_PROTOC_BUILD_COMPILER_JOBS=2
 )
 
+<<<<<<< HEAD   (7613bc Upgrade gRPC to version 1.52.2.)
 @rem Workaround a bug where VS150COMNTOOLS is not set due to a bug in VS 2017 installer
 @rem see https://developercommunity.visualstudio.com/t/installing-visualstudio-build-tools-doesnt-add-env/17435
 If "%VS150COMNTOOLS%" == "" (
@@ -34,8 +35,15 @@ If "%VS150COMNTOOLS%" == "" (
 )
 
 @rem set cl.exe build environment to build with VS2015 tooling
+=======
+@rem set cl.exe build environment to build with VS2019 tooling
+>>>>>>> BRANCH (06021d [Release] Bump version to 1.56.3 (on v1.56.x branch) (#34622)
 @rem this is required for Ninja build to work
+<<<<<<< HEAD   (7613bc Upgrade gRPC to version 1.52.2.)
 call "%VS150COMNTOOLS%..\..\VC\Auxiliary\Build\vcvarsall.bat" %ARCHITECTURE%
+=======
+call "%VS160COMNTOOLS%..\..\VC\Auxiliary\Build\vcvarsall.bat" %ARCHITECTURE%
+>>>>>>> BRANCH (06021d [Release] Bump version to 1.56.3 (on v1.56.x branch) (#34622)
 @rem restore command echo
 echo on
 
