@@ -28,13 +28,23 @@ set OPENSSL_DIR=%cd:\=/%/OpenSSL-Win32
 
 @rem TODO(jtattermusch): add support for GRPC_CPP_DISTRIBTEST_BUILD_COMPILER_JOBS env variable
 
+<<<<<<< HEAD   (7613bc Upgrade gRPC to version 1.52.2.)
 set VS_GENERATOR="Visual Studio 15 2017"
+=======
+set VS_GENERATOR="Visual Studio 16 2019"
+@rem TODO(jtattermusch): switch to x64 build (will require pulling a x64 build of openssl)
+set VS_ARCHITECTURE="Win32"
+>>>>>>> BRANCH (06021d [Release] Bump version to 1.56.3 (on v1.56.x branch) (#34622)
 
 @rem Build helloworld example using cmake
 @rem Use non-standard build directory to avoid too long filenames
 mkdir example_build
 cd example_build
+<<<<<<< HEAD   (7613bc Upgrade gRPC to version 1.52.2.)
 cmake -G %VS_GENERATOR% -DOPENSSL_ROOT_DIR=%OPENSSL_DIR% ../examples/cpp/helloworld/cmake_externalproject || goto :error
+=======
+cmake -G %VS_GENERATOR% -A %VS_ARCHITECTURE% -DOPENSSL_ROOT_DIR=%OPENSSL_DIR% ../examples/cpp/helloworld/cmake_externalproject || goto :error
+>>>>>>> BRANCH (06021d [Release] Bump version to 1.56.3 (on v1.56.x branch) (#34622)
 cmake --build . --config Release || goto :error
 cd ..
 
