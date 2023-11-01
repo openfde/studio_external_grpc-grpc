@@ -52,3 +52,10 @@
 - 1.50 'g' stands for ['galley'](https://github.com/grpc/grpc/tree/v1.50.x)
 - 1.51 'g' stands for ['galaxy'](https://github.com/grpc/grpc/tree/v1.51.x)
 - 1.52 'g' stands for ['gribkoff'](https://github.com/grpc/grpc/tree/v1.52.x)
+<<<<<<< HEAD   (7613bc Upgrade gRPC to version 1.52.2.)
+=======
+- 1.53 'g' stands for ['glockenspiel'](https://github.com/grpc/grpc/tree/v1.53.x)
+- 1.54 'g' stands for ['gracious'](https://github.com/grpc/grpc/tree/v1.54.x)
+- 1.55 'g' stands for ['grandslam'](https://github.com/grpc/grpc/tree/v1.55.x)
+- 1.56 'g' stands for ['galvanized'](https://github.com/grpc/grpc/tree/v1.56.x)
+>>>>>>> BRANCH (06021d [Release] Bump version to 1.56.3 (on v1.56.x branch) (#34622)
