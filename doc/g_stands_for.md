@@ -56,3 +56,7 @@
 - 1.54 'g' stands for ['gracious'](https://github.com/grpc/grpc/tree/v1.54.x)
 - 1.55 'g' stands for ['grandslam'](https://github.com/grpc/grpc/tree/v1.55.x)
 - 1.56 'g' stands for ['galvanized'](https://github.com/grpc/grpc/tree/v1.56.x)
+<<<<<<< HEAD   (263e6f Upgrade gRPC to version 1.56.3.)
+=======
+- 1.57 'g' stands for ['grounded'](https://github.com/grpc/grpc/tree/v1.57.x)
+>>>>>>> BRANCH (d9c68c [Release] Bump version to 1.57.1 (on v1.57.x branch) (#34623)

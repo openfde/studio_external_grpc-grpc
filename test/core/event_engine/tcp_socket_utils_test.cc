@@ -18,7 +18,14 @@
 #include <errno.h>
 
 #include "src/core/lib/iomgr/port.h"  // IWYU pragma: keep
+<<<<<<< HEAD   (263e6f Upgrade gRPC to version 1.56.3.)
 #include "src/core/lib/iomgr/sockaddr.h"
+=======
+
+#ifdef GRPC_HAVE_VSOCK
+#include <linux/vm_sockets.h>
+#endif
+>>>>>>> BRANCH (d9c68c [Release] Bump version to 1.57.1 (on v1.57.x branch) (#34623)
 
 #include <stdint.h>
 #include <stdio.h>

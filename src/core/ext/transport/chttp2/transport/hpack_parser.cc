@@ -24,6 +24,10 @@
 #include <stdlib.h>
 
 #include <algorithm>
+<<<<<<< HEAD   (263e6f Upgrade gRPC to version 1.56.3.)
+=======
+#include <memory>
+>>>>>>> BRANCH (d9c68c [Release] Bump version to 1.57.1 (on v1.57.x branch) (#34623)
 #include <string>
 #include <utility>
 
@@ -696,19 +700,34 @@ class HPackParser::Parser {
     gpr_log(
         GPR_DEBUG, "HTTP:%d:%s:%s: %s%s", log_info_.stream_id, type,
         log_info_.is_client ? "CLI" : "SVR", memento.md.DebugString().c_str(),
+<<<<<<< HEAD   (263e6f Upgrade gRPC to version 1.56.3.)
         memento.parse_status.ok()
             ? ""
             : absl::StrCat(" (parse error: ",
                            memento.parse_status.Materialize().ToString(), ")")
+=======
+        memento.parse_status == nullptr
+            ? ""
+            : absl::StrCat(" (parse error: ",
+                           memento.parse_status->Materialize().ToString(), ")")
+>>>>>>> BRANCH (d9c68c [Release] Bump version to 1.57.1 (on v1.57.x branch) (#34623)
                   .c_str());
   }
 
   void EmitHeader(const HPackTable::Memento& md) {
     // Pass up to the transport
     state_.frame_length += md.md.transport_size();
+<<<<<<< HEAD   (263e6f Upgrade gRPC to version 1.56.3.)
     if (!md.parse_status.ok()) {
+=======
+    if (md.parse_status != nullptr) {
+>>>>>>> BRANCH (d9c68c [Release] Bump version to 1.57.1 (on v1.57.x branch) (#34623)
       // Reject any requests with invalid metadata.
+<<<<<<< HEAD   (263e6f Upgrade gRPC to version 1.56.3.)
       input_->SetErrorAndContinueParsing(md.parse_status);
+=======
+      input_->SetErrorAndContinueParsing(*md.parse_status);
+>>>>>>> BRANCH (d9c68c [Release] Bump version to 1.57.1 (on v1.57.x branch) (#34623)
     }
     if (GPR_LIKELY(metadata_buffer_ != nullptr)) {
       metadata_buffer_->Set(md.md);
@@ -957,8 +976,13 @@ class HPackParser::Parser {
     } else {
       const auto* memento = absl::get<const HPackTable::Memento*>(state_.key);
       key_string = memento->md.key();
+<<<<<<< HEAD   (263e6f Upgrade gRPC to version 1.56.3.)
       if (status.ok() && !memento->parse_status.ok()) {
         input_->SetErrorAndContinueParsing(memento->parse_status);
+=======
+      if (status.ok() && memento->parse_status != nullptr) {
+        input_->SetErrorAndContinueParsing(*memento->parse_status);
+>>>>>>> BRANCH (d9c68c [Release] Bump version to 1.57.1 (on v1.57.x branch) (#34623)
       }
     }
     switch (value.status) {
@@ -983,6 +1007,7 @@ class HPackParser::Parser {
     const auto transport_size =
         key_string.size() + value.wire_size + hpack_constants::kEntryOverhead;
     auto md = grpc_metadata_batch::Parse(
+<<<<<<< HEAD   (263e6f Upgrade gRPC to version 1.56.3.)
         key_string, std::move(value_slice), transport_size,
         [key_string, &status, this](absl::string_view message, const Slice&) {
           if (!status.ok()) return;
@@ -994,6 +1019,19 @@ class HPackParser::Parser {
         });
     HPackTable::Memento memento{std::move(md),
                                 status.PersistentStreamErrorOrOk()};
+=======
+        key_string, std::move(value_slice), state_.add_to_table, transport_size,
+        [key_string, &status, this](absl::string_view message, const Slice&) {
+          if (!status.ok()) return;
+          input_->SetErrorAndContinueParsing(
+              HpackParseResult::MetadataParseError(key_string));
+          gpr_log(GPR_ERROR, "Error parsing '%s' metadata: %s",
+                  std::string(key_string).c_str(),
+                  std::string(message).c_str());
+        });
+    HPackTable::Memento memento{std::move(md),
+                                status.PersistentStreamErrorOrNullptr()};
+>>>>>>> BRANCH (d9c68c [Release] Bump version to 1.57.1 (on v1.57.x branch) (#34623)
     input_->UpdateFrontier();
     state_.parse_state = ParseState::kTop;
     if (state_.add_to_table) {
