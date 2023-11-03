@@ -86,9 +86,15 @@ grpc_error_handle UnixSockaddrPopulate(absl::string_view path,
 grpc_error_handle UnixAbstractSockaddrPopulate(
     absl::string_view path, grpc_resolved_address* resolved_addr);
 
+<<<<<<< HEAD   (263e6f Upgrade gRPC to version 1.56.3.)
 grpc_error_handle VSockaddrPopulate(absl::string_view path,
                                     grpc_resolved_address* resolved_addr);
 
+=======
+/// Populate \a resolved_addr to be a vsock at \a path
+grpc_error_handle VSockaddrPopulate(absl::string_view path,
+                                    grpc_resolved_address* resolved_addr);
+>>>>>>> BRANCH (d9c68c [Release] Bump version to 1.57.1 (on v1.57.x branch) (#34623)
 }  // namespace grpc_core
 
 #endif  // GRPC_SRC_CORE_LIB_ADDRESS_UTILS_PARSE_ADDRESS_H

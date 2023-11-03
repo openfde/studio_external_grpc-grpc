@@ -123,7 +123,11 @@ TEST(HpackParserTableTest, ManyAdditions) {
             ParsedMetadata<grpc_metadata_batch>::FromSlicePair{},
             std::move(key_slice), std::move(value_slice),
             key.length() + value.length() + 32),
+<<<<<<< HEAD   (263e6f Upgrade gRPC to version 1.56.3.)
         HpackParseResult()};
+=======
+        nullptr};
+>>>>>>> BRANCH (d9c68c [Release] Bump version to 1.57.1 (on v1.57.x branch) (#34623)
     ASSERT_TRUE(tbl.Add(std::move(memento)));
     AssertIndex(&tbl, 1 + hpack_constants::kLastStaticEntry, key.c_str(),
                 value.c_str());

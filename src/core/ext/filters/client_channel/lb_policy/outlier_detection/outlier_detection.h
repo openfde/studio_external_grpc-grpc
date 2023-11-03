@@ -96,6 +96,7 @@ struct OutlierDetectionConfig {
 // TODO(roth): This is a horrible hack used to disable outlier detection
 // when used with the pick_first policy.  Remove this as part of
 // implementing the dualstack backend design.
+<<<<<<< HEAD   (263e6f Upgrade gRPC to version 1.56.3.)
 class DisableOutlierDetectionAttribute
     : public ServerAddress::AttributeInterface {
  public:
@@ -109,6 +110,10 @@ class DisableOutlierDetectionAttribute
 
   std::string ToString() const override { return "true"; }
 };
+=======
+#define GRPC_ARG_OUTLIER_DETECTION_DISABLE \
+  GRPC_ARG_NO_SUBCHANNEL_PREFIX "outlier_detection_disable"
+>>>>>>> BRANCH (d9c68c [Release] Bump version to 1.57.1 (on v1.57.x branch) (#34623)
 
 }  // namespace grpc_core
 

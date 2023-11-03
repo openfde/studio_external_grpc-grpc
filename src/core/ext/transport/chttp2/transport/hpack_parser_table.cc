@@ -161,10 +161,17 @@ void HPackTable::AddLargerThanCurrentTableSize() {
 std::string HPackTable::TestOnlyDynamicTableAsString() const {
   std::string out;
   entries_.ForEach([&out](uint32_t i, const Memento& m) {
+<<<<<<< HEAD   (263e6f Upgrade gRPC to version 1.56.3.)
     if (m.parse_status.ok()) {
       absl::StrAppend(&out, i, ": ", m.md.DebugString(), "\n");
     } else {
       absl::StrAppend(&out, i, ": ", m.parse_status.Materialize().ToString(),
+=======
+    if (m.parse_status == nullptr) {
+      absl::StrAppend(&out, i, ": ", m.md.DebugString(), "\n");
+    } else {
+      absl::StrAppend(&out, i, ": ", m.parse_status->Materialize().ToString(),
+>>>>>>> BRANCH (d9c68c [Release] Bump version to 1.57.1 (on v1.57.x branch) (#34623)
                       "\n");
     }
   });
@@ -245,12 +252,16 @@ HPackTable::Memento MakeMemento(size_t i) {
   auto sm = kStaticTable[i];
   return HPackTable::Memento{
       grpc_metadata_batch::Parse(
-          sm.key, Slice::FromStaticString(sm.value),
+          sm.key, Slice::FromStaticString(sm.value), true,
           strlen(sm.key) + strlen(sm.value) + hpack_constants::kEntryOverhead,
           [](absl::string_view, const Slice&) {
             abort();  // not expecting to see this
           }),
+<<<<<<< HEAD   (263e6f Upgrade gRPC to version 1.56.3.)
       HpackParseResult()};
+=======
+      nullptr};
+>>>>>>> BRANCH (d9c68c [Release] Bump version to 1.57.1 (on v1.57.x branch) (#34623)
 }
 
 }  // namespace

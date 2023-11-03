@@ -22,6 +22,9 @@
 
 #include <errno.h>
 #include <inttypes.h>
+#ifdef GRPC_HAVE_VSOCK
+#include <linux/vm_sockets.h>
+#endif
 #include <string.h>
 
 #include <initializer_list>
@@ -89,12 +92,21 @@ static absl::StatusOr<std::string> grpc_sockaddr_to_uri_vsock_if_possible(
   const auto* vsock_addr = reinterpret_cast<const struct sockaddr_vm*>(addr);
   return absl::StrCat("vsock:", vsock_addr->svm_cid, ":", vsock_addr->svm_port);
 }
+<<<<<<< HEAD   (263e6f Upgrade gRPC to version 1.56.3.)
 #else  /* GRPC_HAVE_VSOCK */
 static absl::StatusOr<std::string> grpc_sockaddr_to_uri_vsock_if_possible(
     const grpc_resolved_address* /* addr */) {
   return absl::InvalidArgumentError("VSOCK is not supported.");
 }
 #endif /* GRPC_HAVE_VSOCK */
+=======
+#else
+static absl::StatusOr<std::string> grpc_sockaddr_to_uri_vsock_if_possible(
+    const grpc_resolved_address* /* addr */) {
+  return absl::InvalidArgumentError("VSOCK is not supported.");
+}
+#endif
+>>>>>>> BRANCH (d9c68c [Release] Bump version to 1.57.1 (on v1.57.x branch) (#34623)
 
 static const uint8_t kV4MappedPrefix[] = {0, 0, 0, 0, 0,    0,
                                           0, 0, 0, 0, 0xff, 0xff};
@@ -296,12 +308,19 @@ absl::StatusOr<std::string> grpc_sockaddr_to_uri(
     resolved_addr = &addr_normalized;
   }
   const char* scheme = grpc_sockaddr_get_uri_scheme(resolved_addr);
-  if (scheme == nullptr || strcmp("unix", scheme) == 0) {
+  if (scheme == nullptr) {
+    return absl::InvalidArgumentError("Unknown address type");
+  }
+  if (strcmp("unix", scheme) == 0) {
     return grpc_sockaddr_to_uri_unix_if_possible(resolved_addr);
   }
   if (strcmp("vsock", scheme) == 0) {
     return grpc_sockaddr_to_uri_vsock_if_possible(resolved_addr);
   }
+<<<<<<< HEAD   (263e6f Upgrade gRPC to version 1.56.3.)
+=======
+
+>>>>>>> BRANCH (d9c68c [Release] Bump version to 1.57.1 (on v1.57.x branch) (#34623)
   auto path = grpc_sockaddr_to_string(resolved_addr, false /* normalize */);
   if (!path.ok()) return path;
   absl::StatusOr<grpc_core::URI> uri =
@@ -322,10 +341,17 @@ const char* grpc_sockaddr_get_uri_scheme(
       return "ipv6";
     case GRPC_AF_UNIX:
       return "unix";
+<<<<<<< HEAD   (263e6f Upgrade gRPC to version 1.56.3.)
 #ifdef GRPC_AF_VSOCK
     case GRPC_AF_VSOCK:
       return "vsock";
 #endif /* GRPC_AF_VSOCK */
+=======
+#ifdef GRPC_HAVE_VSOCK
+    case GRPC_AF_VSOCK:
+      return "vsock";
+#endif
+>>>>>>> BRANCH (d9c68c [Release] Bump version to 1.57.1 (on v1.57.x branch) (#34623)
   }
   return nullptr;
 }
@@ -351,9 +377,15 @@ int grpc_sockaddr_get_port(const grpc_resolved_address* resolved_addr) {
       return 1;
 #endif
 #ifdef GRPC_HAVE_VSOCK
+<<<<<<< HEAD   (263e6f Upgrade gRPC to version 1.56.3.)
     case GRPC_AF_VSOCK:
       return 1;
 #endif /* GRPC_HAVE_VSOCK */
+=======
+    case AF_VSOCK:
+      return 1;
+#endif
+>>>>>>> BRANCH (d9c68c [Release] Bump version to 1.57.1 (on v1.57.x branch) (#34623)
     default:
       gpr_log(GPR_ERROR, "Unknown socket family %d in grpc_sockaddr_get_port",
               addr->sa_family);

@@ -23,6 +23,10 @@
 
 #include <stdint.h>
 
+<<<<<<< HEAD   (263e6f Upgrade gRPC to version 1.56.3.)
+=======
+#include <memory>
+>>>>>>> BRANCH (d9c68c [Release] Bump version to 1.57.1 (on v1.57.x branch) (#34623)
 #include <string>
 #include <vector>
 
@@ -51,7 +55,11 @@ class HPackTable {
 
   struct Memento {
     ParsedMetadata<grpc_metadata_batch> md;
+<<<<<<< HEAD   (263e6f Upgrade gRPC to version 1.56.3.)
     HpackParseResult parse_status;
+=======
+    std::unique_ptr<HpackParseResult> parse_status;
+>>>>>>> BRANCH (d9c68c [Release] Bump version to 1.57.1 (on v1.57.x branch) (#34623)
   };
 
   // Lookup, but don't ref.
@@ -70,7 +78,11 @@ class HPackTable {
   }
 
   // add a table entry to the index
+<<<<<<< HEAD   (263e6f Upgrade gRPC to version 1.56.3.)
   bool Add(Memento md) GRPC_MUST_USE_RESULT;
+=======
+  GRPC_MUST_USE_RESULT bool Add(Memento md);
+>>>>>>> BRANCH (d9c68c [Release] Bump version to 1.57.1 (on v1.57.x branch) (#34623)
   void AddLargerThanCurrentTableSize();
 
   // Current entry count in the table.
