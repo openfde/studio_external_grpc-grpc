@@ -14,6 +14,10 @@
 
 module GRPC
   module Tools
+<<<<<<< HEAD   (16b349 Upgrade gRPC to version 1.57.1.)
     VERSION = '1.57.1'
+=======
+    VERSION = '1.59.2'
+>>>>>>> BRANCH (883e5f Backport #34550 and #34685 to v1.59.x (#34826))
   end
 end

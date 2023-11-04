@@ -40,7 +40,11 @@ PROJECT_NAME           = "GRPC Objective-C"
 # could be handy for archiving the generated documentation or if some version
 # control system is used.
 
+<<<<<<< HEAD   (16b349 Upgrade gRPC to version 1.57.1.)
 PROJECT_NUMBER         = 1.57.1
+=======
+PROJECT_NUMBER         = 1.59.2
+>>>>>>> BRANCH (883e5f Backport #34550 and #34685 to v1.59.x (#34826))
 
 # Using the PROJECT_BRIEF tag one can provide an optional one line description
 # for a project that appears at the top of each page and should give viewer a
