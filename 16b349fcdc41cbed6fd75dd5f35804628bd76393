@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55bf3021_54789c26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307979
+      },
+      "writtenOn": "2023-11-04T00:35:13Z",
+      "side": 1,
+      "message": "cuttlefish_wmediumd_control_test result:\nhttps://android-build.corp.google.com/builds/abtd/run/L89900030000089464",
+      "revId": "16b349fcdc41cbed6fd75dd5f35804628bd76393",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
