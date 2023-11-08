@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (3a2fee Patch uPB for newer versions of clang.)
 /*
  * Copyright (c) 2009-2021, Google LLC
  * All rights reserved.
@@ -264,3 +265,5 @@ void __asan_unpoison_memory_region(void const volatile *addr, size_t size);
 #else
 #define UPB_TREAT_PROTO2_ENUMS_LIKE_PROTO3 0
 #endif
+=======
+>>>>>>> BRANCH (2878e8 [PSM Interop] Bump the canonical server from v1.48.1 to v1.5)
