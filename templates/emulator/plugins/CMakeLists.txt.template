@@ -28,6 +28,7 @@
   import re
 
   proto_re = re.compile('(.*)\\.proto')
+  # lib_map = {lib.name: lib for lib in libs}
 
   def proto_replace_ext(filename, ext):
       m = proto_re.match(filename)
@@ -35,20 +36,44 @@
         return filename
       return '${_gRPC_PROTO_GENS_DIR}/' + m.group(1) + ext
 
+  def is_absl_lib(lib_name):
+      """Returns True if the library is one of the abseil libraries."""
+      return lib_name.startswith("absl/")
+
+
+  def get_absl_dep(lib_name):
+      """Gets the corresponding cmake target for given absl library."""
+      # The "cmake_target" field originates from src/abseil-cpp/preprocessed_builds.yaml.gen.py
+      return lib_map[lib_name].cmake_target
+
   def get_deps(target_dict):
-    deps = []
-    if target_dict.get('build', None) in ['protoc']:
-      deps.append("${_gRPC_PROTOBUF_PROTOC_LIBRARIES}")
-    if target_dict.get('secure', False):
-      deps.append("${_gRPC_SSL_LIBRARIES}")
-    if target_dict.language == 'c++':
-      deps.append("${_gRPC_PROTOBUF_LIBRARIES}")
-    deps.append("${_gRPC_ALLTARGETS_LIBRARIES}")
-    for d in target_dict.get('deps', []):
-      deps.append(d)
-    if target_dict.build == 'test' and target_dict.language == 'c++':
-      deps.append("${_gRPC_GFLAGS_LIBRARIES}")
-    return deps
+      # TODO(jtattermusch): remove special cases based on target names
+      deps = ["absl::status"]
+      deps.append("${_gRPC_ALLTARGETS_LIBRARIES}")
+      for d in target_dict.get('deps', []):
+        if d == 'z':
+          deps.append("zlib")
+        elif d == 'address_sorting':
+          deps.append("${_gRPC_ADDRESS_SORTING_LIBRARIES}")
+        elif d == 'benchmark':
+          deps.append("${_gRPC_BENCHMARK_LIBRARIES}")
+        elif d == 'libssl':
+          deps.append("ssl")
+          deps.append("crypto")
+        elif d == 're2':
+          deps.append("${_gRPC_RE2_LIBRARIES}")
+        elif d == 'cares':
+          deps.append("cares")
+        elif d == 'protobuf':
+          deps.append("${_gRPC_PROTOBUF_LIBRARIES}")
+        elif d == 'protoc':
+          deps.append("${_gRPC_PROTOBUF_PROTOC_LIBRARIES}")
+        elif is_absl_lib(d):
+          deps.append(get_absl_dep(d))
+        # TODO(jtattermusch): add handling for upb libraries
+        else:
+          deps.append(d)
+      return deps
 
   def get_platforms_condition_begin(platforms):
     if all(platform in platforms for platform in ['linux', 'mac', 'posix', 'windows']):
@@ -72,7 +97,7 @@
     get_filename_component(_gRPC_ROOT "<%text>${CMAKE_CURRENT_LIST_DIR}/../..</%text>" ABSOLUTE)
   endif()
   set(_gRPC_PROTOBUF_PROTOC_LIBRARIES protobuf::libprotoc)
-  set(_gRPC_PROTOBUF_LIBRARIES protobuf::protobuf)
+  set(_gRPC_PROTOBUF_LIBRARIES protobuf::libprotobuf)
 
   if (NOT TARGET protoc)
     add_subdirectory(<%text>${ANDROID_QEMU2_TOP_DIR}/android/third_party/protobuf/</%text> protoc)

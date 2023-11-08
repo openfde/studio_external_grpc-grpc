@@ -25,7 +25,7 @@
 cmake_minimum_required(VERSION 3.5)
 include(android)
 set(PACKAGE_NAME      "grpc-protoc-plugin")
-set(PACKAGE_VERSION   "1.50.0-dev")
+set(PACKAGE_VERSION   "1.60.0-dev")
 set(PACKAGE_STRING    "${PACKAGE_NAME} ${PACKAGE_VERSION}")
 set(PACKAGE_TARNAME   "${PACKAGE_NAME}-${PACKAGE_VERSION}")
 set(PACKAGE_BUGREPORT "https://github.com/grpc/grpc/issues/")
@@ -54,8 +54,7 @@ SRC
 )
 
   target_link_libraries(grpc_cpp_plugin PRIVATE
-  ${_gRPC_PROTOBUF_PROTOC_LIBRARIES}
-  ${_gRPC_PROTOBUF_LIBRARIES}
+  absl::status
   ${_gRPC_ALLTARGETS_LIBRARIES}
   grpc_plugin_support
 )
@@ -70,12 +69,13 @@ NOTICE "REPO/NOTICE.txt"
 
 SRC
   ${_gRPC_ROOT}/src/compiler/cpp_generator.cc
-  ${_gRPC_ROOT}/src/compiler/csharp_generator.cc
-  ${_gRPC_ROOT}/src/compiler/node_generator.cc
-  ${_gRPC_ROOT}/src/compiler/objective_c_generator.cc
-  ${_gRPC_ROOT}/src/compiler/php_generator.cc
+  # ${_gRPC_ROOT}/src/compiler/csharp_generator.cc
+  # ${_gRPC_ROOT}/src/compiler/node_generator.cc
+  # ${_gRPC_ROOT}/src/compiler/objective_c_generator.cc
+  # ${_gRPC_ROOT}/src/compiler/php_generator.cc
+  ${_gRPC_ROOT}/src/compiler/proto_parser_helper.cc
   ${_gRPC_ROOT}/src/compiler/python_generator.cc
-  ${_gRPC_ROOT}/src/compiler/ruby_generator.cc
+  # ${_gRPC_ROOT}/src/compiler/ruby_generator.cc
 )
 
 
@@ -86,10 +86,11 @@ target_include_directories(grpc_plugin_support
                            PRIVATE ${_gRPC_PROTO_GENS_DIR}
 )
 
-target_link_libraries(grpc_plugin_support PRIVATE
-  ${_gRPC_PROTOBUF_PROTOC_LIBRARIES}
-  ${_gRPC_PROTOBUF_LIBRARIES}
+target_link_libraries(grpc_plugin_support PUBLIC
+  absl::status
   ${_gRPC_ALLTARGETS_LIBRARIES}
+  ${_gRPC_PROTOBUF_LIBRARIES}
+  ${_gRPC_PROTOBUF_PROTOC_LIBRARIES}
 )
 
 
