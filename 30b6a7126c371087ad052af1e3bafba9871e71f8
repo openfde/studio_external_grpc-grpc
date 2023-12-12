@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5fcbb9b_599d4c56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2023-12-12T19:30:44Z",
+      "side": 1,
+      "message": "thanks both!\n\n(krzysio: let me know any time we can avoid something like this by just hacking up the glibc sysroot until we\u0027re actually at the point where we can switch to musl for the host...)",
+      "revId": "30b6a7126c371087ad052af1e3bafba9871e71f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
