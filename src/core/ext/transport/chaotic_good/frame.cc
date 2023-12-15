@@ -25,7 +25,6 @@
 #include "absl/status/statusor.h"
 
 #include <grpc/slice.h>
-#include <grpc/status.h>
 #include <grpc/support/log.h>
 
 #include "src/core/lib/gprpp/bitset.h"
@@ -157,6 +156,7 @@ absl::StatusOr<Arena::PoolPtr<Metadata>> ReadMetadata(
   Arena::PoolPtr<Metadata> metadata;
   parser->BeginFrame(
       metadata.get(), std::numeric_limits<uint32_t>::max(),
+      std::numeric_limits<uint32_t>::max(),
       is_header ? HPackParser::Boundary::EndOfHeaders
                 : HPackParser::Boundary::EndOfStream,
       HPackParser::Priority::None,
