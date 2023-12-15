@@ -185,7 +185,7 @@ def _create_test_jobs(extra_args=[], inner_jobs=_DEFAULT_INNER_JOBS):
     test_jobs += _generate_jobs(languages=['sanity', 'clang-tidy', 'iwyu'],
                                 configs=['dbg'],
                                 platforms=['linux'],
-                                labels=['basictests', 'sanity'],
+                                labels=['basictests'],
                                 extra_args=extra_args +
                                 ['--report_multi_target'],
                                 inner_jobs=inner_jobs)
@@ -300,7 +300,11 @@ def _create_portability_test_jobs(extra_args=[],
 
     # portability C and C++ on x64
     for compiler in [
-            'gcc7', 'gcc10.2_openssl102', 'gcc12', 'gcc_musl', 'clang6',
+            'gcc7',
+            # 'gcc10.2_openssl102', // TODO(b/283304471): Enable this later
+            'gcc12',
+            'gcc_musl',
+            'clang6',
             'clang15'
     ]:
         test_jobs += _generate_jobs(languages=['c', 'c++'],

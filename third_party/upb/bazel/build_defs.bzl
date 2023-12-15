@@ -37,9 +37,12 @@ _DEFAULT_CPPOPTS.extend([
     "-Wno-long-long",
 ])
 _DEFAULT_COPTS.extend([
+<<<<<<< HEAD   (e56240 Merge commit '15ef046440' into partial)
     # "-std=c11",
     "-pedantic",
     "-Werror=pedantic",
+=======
+>>>>>>> BRANCH (f96496 [fuzzing] Tune down max delay (#33345))
     "-std=c99",
     "-Wall",
     "-Wstrict-prototypes",

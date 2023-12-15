@@ -209,10 +209,16 @@ EXTERNAL_DEPS = {
         're2',
     'upb/arena.h':
         'upb_lib',
+    'upb/base/string_view.h':
+        'upb_lib',
+    'upb/collections/map.h':
+        'upb_collections_lib',
     'upb/def.h':
         'upb_lib',
     'upb/json_encode.h':
         'upb_json_lib',
+    'upb/mem/arena.h':
+        'upb_lib',
     'upb/text_encode.h':
         'upb_textformat_lib',
     'upb/def.hpp':
@@ -228,6 +234,10 @@ EXTERNAL_DEPS = {
 }
 
 INTERNAL_DEPS = {
+    "test/core/event_engine/fuzzing_event_engine/fuzzing_event_engine.h":
+        "//test/core/event_engine/fuzzing_event_engine",
+    "test/core/event_engine/fuzzing_event_engine/fuzzing_event_engine.pb.h":
+        "//test/core/event_engine/fuzzing_event_engine:fuzzing_event_engine_proto",
     'google/api/expr/v1alpha1/syntax.upb.h':
         'google_type_expr_upb',
     'google/rpc/status.upb.h':
@@ -451,6 +461,7 @@ for dirname in [
         "test/core/resource_quota",
         "test/core/transport/chaotic_good",
         "fuzztest",
+        "fuzztest/core/channel",
 ]:
     parsing_path = dirname
     exec(
@@ -459,6 +470,7 @@ for dirname in [
             'licenses': lambda licenses: None,
             'package': lambda **kwargs: None,
             'exports_files': lambda files, visibility=None: None,
+            'bool_flag': lambda **kwargs: None,
             'config_setting': lambda **kwargs: None,
             'selects': FakeSelects(),
             'python_config_settings': lambda **kwargs: None,
@@ -475,6 +487,7 @@ for dirname in [
             'grpc_upb_proto_library': lambda name, **kwargs: None,
             'grpc_upb_proto_reflection_library': lambda name, **kwargs: None,
             'grpc_generate_one_off_targets': lambda: None,
+            'grpc_generate_one_off_internal_targets': lambda: None,
             'grpc_package': lambda **kwargs: None,
             'filegroup': lambda name, **kwargs: None,
             'sh_library': lambda name, **kwargs: None,

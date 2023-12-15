@@ -14,6 +14,12 @@
 
 set(UPB_ROOT_DIR ${CMAKE_CURRENT_LIST_DIR}/../third_party/upb)
 
+<<<<<<< HEAD   (e56240 Merge commit '15ef046440' into partial)
 set(_gRPC_UPB_INCLUDE_DIR "${UPB_ROOT_DIR}" "${CMAKE_CURRENT_LIST_DIR}/../third_party/utf8_range")
 set(_gRPC_UPB_GRPC_GENERATED_DIR "${CMAKE_CURRENT_LIST_DIR}/../src/core/ext/upb-generated" "${CMAKE_CURRENT_LIST_DIR}/../src/core/ext/upbdefs-generated")
+=======
+set(_gRPC_UPB_INCLUDE_DIR "${UPB_ROOT_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/third_party/utf8_range")
+set(_gRPC_UPB_GRPC_GENERATED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src/core/ext/upb-generated" "${CMAKE_CURRENT_SOURCE_DIR}/src/core/ext/upbdefs-generated")
+
+>>>>>>> BRANCH (f96496 [fuzzing] Tune down max delay (#33345))
 set(_gRPC_UPB_LIBRARIES upb)
