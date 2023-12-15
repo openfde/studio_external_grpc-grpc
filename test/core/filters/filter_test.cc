@@ -15,7 +15,6 @@
 #include "test/core/filters/filter_test.h"
 
 #include <algorithm>
-#include <chrono>
 #include <memory>
 #include <queue>
 
@@ -116,7 +115,7 @@ void FilterTestBase::Call::Impl::Start(ClientMetadataHandle md) {
   EXPECT_EQ(promise_, absl::nullopt);
   promise_ = channel_->filter->MakeCallPromise(
       CallArgs{std::move(md), ClientInitialMetadataOutstandingToken::Empty(),
-               &pipe_server_initial_metadata_.sender,
+               nullptr, &pipe_server_initial_metadata_.sender,
                &pipe_client_to_server_messages_.receiver,
                &pipe_server_to_client_messages_.sender},
       [this](CallArgs args) -> ArenaPromise<ServerMetadataHandle> {
@@ -280,6 +279,7 @@ class FilterTestBase::Call::ScopedContext final
         if (impl != nullptr) impl->StepLoop();
       });
     }
+    void WakeupAsync(WakeupMask) override { Wakeup(0); }
     void Drop(WakeupMask) override { delete this; }
     std::string ActivityDebugTag(WakeupMask) const override { return tag_; }
 
@@ -410,7 +410,6 @@ FilterTestBase::FilterTestBase()
             grpc_timer_manager_set_threading(false);
             grpc_event_engine::experimental::FuzzingEventEngine::Options
                 options;
-            options.final_tick_length = std::chrono::milliseconds(1);
             return options;
           }(),
           fuzzing_event_engine::Actions()) {}
