@@ -37,9 +37,12 @@ _DEFAULT_CPPOPTS.extend([
     "-Wno-long-long",
 ])
 _DEFAULT_COPTS.extend([
+<<<<<<< HEAD   (4555b4 Partial merge)
     # "-std=c11",
     "-pedantic",
     "-Werror=pedantic",
+=======
+>>>>>>> BRANCH (88011e [experiments] Explicit requirement check (#34880))
     "-std=c99",
     "-Wall",
     "-Wstrict-prototypes",
