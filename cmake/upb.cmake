@@ -17,6 +17,12 @@ if(NOT DEFINED _gRPC_ROOT)
 endif()
 set(UPB_ROOT_DIR ${_gRPC_ROOT}/third_party/upb)
 
+<<<<<<< HEAD   (12967d Partial merge)
 set(_gRPC_UPB_INCLUDE_DIR "${UPB_ROOT_DIR}" "${_gRPC_ROOT}/third_party/utf8_range")
 set(_gRPC_UPB_GRPC_GENERATED_DIR "${_gRPC_ROOT}/src/core/ext/upbdefs-gen" "${_gRPC_ROOT}/src/core/ext/upb-gen")
+=======
+set(_gRPC_UPB_INCLUDE_DIR "${UPB_ROOT_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/third_party/utf8_range")
+set(_gRPC_UPB_GRPC_GENERATED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src/core/ext/upb-gen" "${CMAKE_CURRENT_SOURCE_DIR}/src/core/ext/upbdefs-gen")
+
+>>>>>>> BRANCH (0ef13a [release] Bump release version to 1.60.0 (#35119))
 set(_gRPC_UPB_LIBRARIES upb)
