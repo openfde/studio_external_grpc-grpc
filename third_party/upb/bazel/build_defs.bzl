@@ -37,9 +37,12 @@ _DEFAULT_CPPOPTS.extend([
     "-Wno-long-long",
 ])
 _DEFAULT_COPTS.extend([
+<<<<<<< HEAD   (4555b4 Partial merge)
     # "-std=c11",
     "-pedantic",
     "-Werror=pedantic",
+=======
+>>>>>>> BRANCH (7c59c0 [chttp2] Bound write sizes based on observed write performan)
     "-std=c99",
     "-Wall",
     "-Wstrict-prototypes",
