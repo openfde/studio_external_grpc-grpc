@@ -17,6 +17,12 @@ if(NOT DEFINED _gRPC_ROOT)
 endif()
 set(UPB_ROOT_DIR ${_gRPC_ROOT}/third_party/upb)
 
+<<<<<<< HEAD   (4555b4 Partial merge)
 set(_gRPC_UPB_INCLUDE_DIR "${UPB_ROOT_DIR}" "${_gRPC_ROOT}/third_party/utf8_range")
 set(_gRPC_UPB_GRPC_GENERATED_DIR "${_gRPC_ROOT}/src/core/ext/upbdefs-gen" "${_gRPC_ROOT}/src/core/ext/upb-gen")
+=======
+set(_gRPC_UPB_INCLUDE_DIR "${UPB_ROOT_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/third_party/utf8_range")
+set(_gRPC_UPB_GRPC_GENERATED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src/core/ext/upb-gen" "${CMAKE_CURRENT_SOURCE_DIR}/src/core/ext/upbdefs-gen")
+
+>>>>>>> BRANCH (5127a8 [release] disable the call_status_override_on_cancellation e)
 set(_gRPC_UPB_LIBRARIES upb)
