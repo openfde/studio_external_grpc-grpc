@@ -14,6 +14,12 @@
 
 set(UPB_ROOT_DIR ${CMAKE_CURRENT_LIST_DIR}/../third_party/upb)
 
+<<<<<<< HEAD   (3a2fee Patch uPB for newer versions of clang.)
 set(_gRPC_UPB_INCLUDE_DIR "${UPB_ROOT_DIR}")
 set(_gRPC_UPB_GRPC_GENERATED_DIR "${CMAKE_CURRENT_LIST_DIR}/../src/core/ext/upb-generated" "${CMAKE_CURRENT_LIST_DIR}/../src/core/ext/upbdefs-generated")
+=======
+set(_gRPC_UPB_INCLUDE_DIR "${UPB_ROOT_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/third_party/utf8_range")
+set(_gRPC_UPB_GRPC_GENERATED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src/core/ext/upb-generated" "${CMAKE_CURRENT_SOURCE_DIR}/src/core/ext/upbdefs-generated")
+
+>>>>>>> BRANCH (d8db05 [core e2e tests] increase RPC deadline in a couple of tests )
 set(_gRPC_UPB_LIBRARIES upb)
