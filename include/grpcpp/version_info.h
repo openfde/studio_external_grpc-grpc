@@ -19,9 +19,16 @@
 #define GRPCPP_VERSION_INFO_H
 
 #define GRPC_CPP_VERSION_MAJOR 1
+<<<<<<< HEAD   (30b6a7 Revert "Add bionic vm_sockets header")
 #define GRPC_CPP_VERSION_MINOR 59
 #define GRPC_CPP_VERSION_PATCH 2
 #define GRPC_CPP_VERSION_TAG ""
 #define GRPC_CPP_VERSION_STRING "1.59.2"
+=======
+#define GRPC_CPP_VERSION_MINOR 61
+#define GRPC_CPP_VERSION_PATCH 1
+#define GRPC_CPP_VERSION_TAG ""
+#define GRPC_CPP_VERSION_STRING "1.61.1"
+>>>>>>> BRANCH (517456 [Release] Bump version to 1.61.1 (on v1.61.x branch) (#35888)
 
 #endif  // GRPCPP_VERSION_INFO_H

@@ -14,4 +14,8 @@
 
 # AUTO-GENERATED FROM `$REPO_ROOT/templates/_metadata.py.template`!!!
 
+<<<<<<< HEAD   (30b6a7 Revert "Add bionic vm_sockets header")
 __version__ = """1.59.2"""
+=======
+__version__ = """1.61.1"""
+>>>>>>> BRANCH (517456 [Release] Bump version to 1.61.1 (on v1.61.x branch) (#35888)

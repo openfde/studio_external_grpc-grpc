@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (30b6a7 Revert "Add bionic vm_sockets header")
 /*
  * Copyright (c) 2009-2022, Google LLC
  * All rights reserved.
@@ -38,6 +39,29 @@
 #include "upb/io/chunked_input_stream.h"
 #include "upb/io/chunked_output_stream.h"
 #include "upb/upb.hpp"
+=======
+// Protocol Buffers - Google's data interchange format
+// Copyright 2023 Google LLC.  All rights reserved.
+//
+// Use of this source code is governed by a BSD-style
+// license that can be found in the LICENSE file or at
+// https://developers.google.com/open-source/licenses/bsd
+
+// Testing strategy:  For each type of I/O (array, string, file, etc.) we
+// create an output stream and write some data to it, then create a
+// corresponding input stream to read the same data back and expect it to
+// match.  When the data is written, it is written in several small chunks
+// of varying sizes, with a BackUp() after each chunk.  It is read back
+// similarly, but with chunks separated at different points.  The whole
+// process is run with a variety of block sizes for both the input and
+// the output.
+
+#include <gtest/gtest.h>
+#include "upb/base/status.hpp"
+#include "upb/io/chunked_input_stream.h"
+#include "upb/io/chunked_output_stream.h"
+#include "upb/mem/arena.hpp"
+>>>>>>> BRANCH (517456 [Release] Bump version to 1.61.1 (on v1.61.x branch) (#35888)
 
 namespace upb {
 namespace {

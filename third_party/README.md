@@ -123,10 +123,17 @@ In addition, please perform the following two steps to generate the Python `xds-
 Since upb is vendored in the gRPC repo, you cannot use submodule to update it. Please follow the steps below;
 1. Update third_party/upb directory by running
    - `export GRPC_ROOT=~/git/grpc`
+<<<<<<< HEAD   (30b6a7 Revert "Add bionic vm_sockets header")
    - `wget https://github.com/protocolbuffers/upb/archive/refs/heads/main.zip`
    - `rm -rf $GRPC_ROOT/third_party/upb`
    - `unzip main.zip -d $GRPC_ROOT/third_party`
    - `mv $GRPC_ROOT/third_party/upb-main $GRPC_ROOT/third_party/upb`
+=======
+   - `wget https://github.com/protocolbuffers/protobuf/releases/download/v25.1/protobuf-25.1.zip`
+   - `rm -rf $GRPC_ROOT/third_party/upb`
+   - `unzip protobuf-25.1.zip -d /tmp/protobuf`
+   - `cp -r /tmp/protobuf/protobuf-25.1/upb $GRPC_ROOT/third_party/upb`
+>>>>>>> BRANCH (517456 [Release] Bump version to 1.61.1 (on v1.61.x branch) (#35888)
 2. Update the dependency in `grpc_deps.bzl` to the same commit
 3. Populate the bazel download mirror by running `bazel/update_mirror.sh`
 4. Run `tools/buildgen/generate_projects.sh` to regenerate the generated files

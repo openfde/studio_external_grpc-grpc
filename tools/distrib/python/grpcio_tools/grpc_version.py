@@ -14,5 +14,10 @@
 
 # AUTO-GENERATED FROM `$REPO_ROOT/templates/tools/distrib/python/grpcio_tools/grpc_version.py.template`!!!
 
+<<<<<<< HEAD   (30b6a7 Revert "Add bionic vm_sockets header")
 VERSION = '1.59.2'
 PROTOBUF_VERSION = '3.24.3'
+=======
+VERSION = '1.61.1'
+PROTOBUF_VERSION = '3.25.1'
+>>>>>>> BRANCH (517456 [Release] Bump version to 1.61.1 (on v1.61.x branch) (#35888)

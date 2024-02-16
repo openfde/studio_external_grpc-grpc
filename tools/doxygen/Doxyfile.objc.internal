@@ -40,7 +40,11 @@ PROJECT_NAME           = "GRPC Objective-C"
 # could be handy for archiving the generated documentation or if some version
 # control system is used.
 
+<<<<<<< HEAD   (30b6a7 Revert "Add bionic vm_sockets header")
 PROJECT_NUMBER         = 1.59.2
+=======
+PROJECT_NUMBER         = 1.61.1
+>>>>>>> BRANCH (517456 [Release] Bump version to 1.61.1 (on v1.61.x branch) (#35888)
 
 # Using the PROJECT_BRIEF tag one can provide an optional one line description
 # for a project that appears at the top of each page and should give viewer a

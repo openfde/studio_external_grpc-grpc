@@ -530,16 +530,39 @@ EventEngine::TaskHandle FuzzingEventEngine::RunAfter(
                         std::move(closure));
 }
 
+EventEngine::TaskHandle FuzzingEventEngine::RunAfterExactly(
+    Duration when, absl::AnyInvocable<void()> closure) {
+  grpc_core::MutexLock lock(&*mu_);
+  // (b/258949216): Cap it to one year to avoid integer overflow errors.
+  return RunAfterLocked(RunType::kExact, std::min(when, kOneYear),
+                        std::move(closure));
+}
+
 EventEngine::TaskHandle FuzzingEventEngine::RunAfterLocked(
     RunType run_type, Duration when, absl::AnyInvocable<void()> closure) {
   const intptr_t id = next_task_id_;
   ++next_task_id_;
   Duration delay_taken = Duration::zero();
+<<<<<<< HEAD   (30b6a7 Revert "Add bionic vm_sockets header")
   if (!task_delays_.empty()) {
     delay_taken = grpc_core::Clamp(task_delays_.front(), Duration::zero(),
                                    max_delay_[static_cast<int>(run_type)]);
     when += delay_taken;
     task_delays_.pop();
+=======
+  if (run_type != RunType::kExact) {
+    if (!task_delays_.empty()) {
+      delay_taken = grpc_core::Clamp(task_delays_.front(), Duration::zero(),
+                                     max_delay_[static_cast<int>(run_type)]);
+      task_delays_.pop();
+    } else if (run_type != RunType::kWrite && when == Duration::zero()) {
+      // For zero-duration events, if there is no more delay input from
+      // the test case, we default to a small non-zero value to avoid
+      // busy loops that prevent us from making forward progress.
+      delay_taken = std::chrono::microseconds(1);
+    }
+    when += delay_taken;
+>>>>>>> BRANCH (517456 [Release] Bump version to 1.61.1 (on v1.61.x branch) (#35888)
   }
   auto task = std::make_shared<Task>(id, std::move(closure));
   tasks_by_id_.emplace(id, task);

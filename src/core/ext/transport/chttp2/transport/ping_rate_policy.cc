@@ -18,7 +18,6 @@
 
 #include <algorithm>
 #include <ostream>
-#include <utility>
 
 #include "absl/strings/str_cat.h"
 #include "absl/types/optional.h"
@@ -68,7 +67,12 @@ Chttp2PingRatePolicy::RequestSendPing(Duration next_allowed_ping_interval,
   if (max_pings_without_data_ != 0 && pings_before_data_required_ == 0) {
     return TooManyRecentPings{};
   }
+<<<<<<< HEAD   (30b6a7 Revert "Add bionic vm_sockets header")
   if (max_inflight_pings_ != 0 && inflight_pings > max_inflight_pings_) {
+=======
+  if (max_inflight_pings_ > 0 &&
+      inflight_pings > static_cast<size_t>(max_inflight_pings_)) {
+>>>>>>> BRANCH (517456 [Release] Bump version to 1.61.1 (on v1.61.x branch) (#35888)
     return TooManyRecentPings{};
   }
   const Timestamp next_allowed_ping =
