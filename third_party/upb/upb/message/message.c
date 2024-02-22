@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (30b6a7 Revert "Add bionic vm_sockets header")
 /*
  * Copyright (c) 2009-2021, Google LLC
  * All rights reserved.
@@ -31,6 +32,21 @@
 
 #include "upb/base/log2.h"
 #include "upb/message/internal.h"
+=======
+// Protocol Buffers - Google's data interchange format
+// Copyright 2023 Google LLC.  All rights reserved.
+//
+// Use of this source code is governed by a BSD-style
+// license that can be found in the LICENSE file or at
+// https://developers.google.com/open-source/licenses/bsd
+
+#include "upb/message/message.h"
+
+#include <math.h>
+
+#include "upb/base/internal/log2.h"
+#include "upb/message/internal/message.h"
+>>>>>>> BRANCH (517456 [Release] Bump version to 1.61.1 (on v1.61.x branch) (#35888)
 
 // Must be last.
 #include "upb/port/def.inc"

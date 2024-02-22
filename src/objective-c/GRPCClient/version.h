@@ -22,4 +22,8 @@
 // instead. This file can be regenerated from the template by running
 // `tools/buildgen/generate_projects.sh`.
 
+<<<<<<< HEAD   (30b6a7 Revert "Add bionic vm_sockets header")
 #define GRPC_OBJC_VERSION_STRING @"1.59.2"
+=======
+#define GRPC_OBJC_VERSION_STRING @"1.61.1"
+>>>>>>> BRANCH (517456 [Release] Bump version to 1.61.1 (on v1.61.x branch) (#35888)

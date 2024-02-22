@@ -22,8 +22,11 @@
 
 #include <stddef.h>
 
+<<<<<<< HEAD   (30b6a7 Revert "Add bionic vm_sockets header")
 #include <initializer_list>
 
+=======
+>>>>>>> BRANCH (517456 [Release] Bump version to 1.61.1 (on v1.61.x branch) (#35888)
 #include "absl/random/distributions.h"
 #include "absl/status/status.h"
 #include "absl/strings/str_cat.h"
@@ -128,7 +131,11 @@ grpc_error_handle grpc_chttp2_rst_stream_parser_parse(void* parser,
           grpc_core::StatusIntProperty::kHttp2Error,
           static_cast<intptr_t>(reason));
     }
+<<<<<<< HEAD   (30b6a7 Revert "Add bionic vm_sockets header")
     if (grpc_core::IsPingOnRstStreamEnabled() && !t->is_client &&
+=======
+    if (!t->is_client &&
+>>>>>>> BRANCH (517456 [Release] Bump version to 1.61.1 (on v1.61.x branch) (#35888)
         absl::Bernoulli(t->bitgen, t->ping_on_rst_stream_percent / 100.0)) {
       ++t->num_pending_induced_frames;
       t->ping_callbacks.RequestPing();

@@ -59,3 +59,8 @@
 - 1.57 'g' stands for ['grounded'](https://github.com/grpc/grpc/tree/v1.57.x)
 - 1.58 'g' stands for ['goku'](https://github.com/grpc/grpc/tree/v1.58.x)
 - 1.59 'g' stands for ['generative'](https://github.com/grpc/grpc/tree/v1.59.x)
+<<<<<<< HEAD   (30b6a7 Revert "Add bionic vm_sockets header")
+=======
+- 1.60 'g' stands for ['gjallarhorn'](https://github.com/grpc/grpc/tree/v1.60.x)
+- 1.61 'g' stands for ['grand'](https://github.com/grpc/grpc/tree/v1.61.x)
+>>>>>>> BRANCH (517456 [Release] Bump version to 1.61.1 (on v1.61.x branch) (#35888)

@@ -1,7 +1,12 @@
 <!-- This file is generated -->
 <Project>
   <PropertyGroup>
+<<<<<<< HEAD   (30b6a7 Revert "Add bionic vm_sockets header")
     <GrpcCsharpVersion>2.59.2</GrpcCsharpVersion>
     <GoogleProtobufVersion>3.24.3</GoogleProtobufVersion>
+=======
+    <GrpcCsharpVersion>2.61.1</GrpcCsharpVersion>
+    <GoogleProtobufVersion>3.25.1</GoogleProtobufVersion>
+>>>>>>> BRANCH (517456 [Release] Bump version to 1.61.1 (on v1.61.x branch) (#35888)
   </PropertyGroup>
 </Project>

@@ -16,8 +16,11 @@
 //
 //
 
+<<<<<<< HEAD   (30b6a7 Revert "Add bionic vm_sockets header")
 #include <string>
 
+=======
+>>>>>>> BRANCH (517456 [Release] Bump version to 1.61.1 (on v1.61.x branch) (#35888)
 #include "absl/strings/str_cat.h"
 
 #include <grpc/grpc.h>
@@ -202,12 +205,19 @@ int main(int argc, char** argv) {
                            GRPC_BAD_CLIENT_DISCONNECT);
 
   // too many requests before the settings ack is sent should be cancelled
+<<<<<<< HEAD   (30b6a7 Revert "Add bionic vm_sockets header")
   if (grpc_core::IsBlockExcessiveRequestsBeforeSettingsAckEnabled()) {
     GRPC_RUN_BAD_CLIENT_TEST(single_request_verifier, nullptr,
                              PFX_STR ZERO_SETTING_HDR FOOBAR_0 FOOBAR_2
                                  SETTING_ACK RST_STREAM_1 RST_STREAM_3 FOOBAR_1,
                              GRPC_BAD_CLIENT_MAX_CONCURRENT_REQUESTS_OF_ONE);
   }
+=======
+  GRPC_RUN_BAD_CLIENT_TEST(single_request_verifier, nullptr,
+                           PFX_STR ZERO_SETTING_HDR FOOBAR_0 FOOBAR_2
+                               SETTING_ACK RST_STREAM_1 RST_STREAM_3 FOOBAR_1,
+                           GRPC_BAD_CLIENT_MAX_CONCURRENT_REQUESTS_OF_ONE);
+>>>>>>> BRANCH (517456 [Release] Bump version to 1.61.1 (on v1.61.x branch) (#35888)
 
   grpc_shutdown();
   return 0;

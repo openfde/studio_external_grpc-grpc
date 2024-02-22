@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (30b6a7 Revert "Add bionic vm_sockets header")
 /*
  * Copyright (c) 2009-2021, Google LLC
  * All rights reserved.
@@ -50,6 +51,40 @@ extern "C" {
 
 // Do not directly access the fields of this struct - use the accessors only.
 // TODO(salo): Add a small (16 bytes, maybe?) internal buffer so we can avoid
+=======
+// Protocol Buffers - Google's data interchange format
+// Copyright 2023 Google LLC.  All rights reserved.
+//
+// Use of this source code is governed by a BSD-style
+// license that can be found in the LICENSE file or at
+// https://developers.google.com/open-source/licenses/bsd
+
+// An attempt to provide some of the C++ string functionality in C.
+// Function names generally match those of corresponding C++ string methods.
+// All buffers are copied so operations are relatively expensive.
+// Internal character strings are always NULL-terminated.
+// All bool functions return true on success, false on failure.
+
+#ifndef UPB_IO_STRING_H_
+#define UPB_IO_STRING_H_
+
+#include <stdarg.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "upb/mem/arena.h"
+#include "upb/port/vsnprintf_compat.h"
+
+// Must be last.
+#include "upb/port/def.inc"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+// Do not directly access the fields of this struct - use the accessors only.
+// TODO: Add a small (16 bytes, maybe?) internal buffer so we can avoid
+>>>>>>> BRANCH (517456 [Release] Bump version to 1.61.1 (on v1.61.x branch) (#35888)
 // hitting the arena for short strings.
 typedef struct {
   size_t size_;

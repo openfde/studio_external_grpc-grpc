@@ -14,6 +14,11 @@
 
 #include "src/core/ext/transport/chttp2/transport/max_concurrent_streams_policy.h"
 
+<<<<<<< HEAD   (30b6a7 Revert "Add bionic vm_sockets header")
+=======
+#include <memory>
+
+>>>>>>> BRANCH (517456 [Release] Bump version to 1.61.1 (on v1.61.x branch) (#35888)
 #include "gtest/gtest.h"
 
 namespace grpc_core {

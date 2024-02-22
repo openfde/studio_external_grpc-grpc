@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (30b6a7 Revert "Add bionic vm_sockets header")
 #include "upb/wire/eps_copy_input_stream.h"
 
 #include <string.h>
@@ -17,6 +18,35 @@ TEST(EpsCopyInputStreamTest, ZeroSize) {
   const char* ptr = NULL;
   upb_EpsCopyInputStream_Init(&stream, &ptr, 0, false);
   EXPECT_TRUE(upb_EpsCopyInputStream_IsDoneWithCallback(&stream, &ptr, NULL));
+=======
+// Protocol Buffers - Google's data interchange format
+// Copyright 2023 Google LLC.  All rights reserved.
+//
+// Use of this source code is governed by a BSD-style
+// license that can be found in the LICENSE file or at
+// https://developers.google.com/open-source/licenses/bsd
+
+#include "upb/wire/eps_copy_input_stream.h"
+
+#include <string.h>
+
+#include <string>
+
+#include <gtest/gtest.h>
+#include "upb/mem/arena.hpp"
+// begin:google_only
+// #include "testing/fuzzing/fuzztest.h"
+// end:google_only
+
+namespace {
+
+TEST(EpsCopyInputStreamTest, ZeroSize) {
+  upb_EpsCopyInputStream stream;
+  const char* ptr = nullptr;
+  upb_EpsCopyInputStream_Init(&stream, &ptr, 0, false);
+  EXPECT_TRUE(
+      upb_EpsCopyInputStream_IsDoneWithCallback(&stream, &ptr, nullptr));
+>>>>>>> BRANCH (517456 [Release] Bump version to 1.61.1 (on v1.61.x branch) (#35888)
 }
 
 // begin:google_only

@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (30b6a7 Revert "Add bionic vm_sockets header")
 /*
  * Copyright (c) 2009-2021, Google LLC
  * All rights reserved.
@@ -136,5 +137,22 @@ upb_MessageValue upb_MapIterator_Value(const upb_Map* map, size_t iter);
 #endif
 
 #include "upb/port/undef.inc"
+=======
+// Protocol Buffers - Google's data interchange format
+// Copyright 2023 Google LLC.  All rights reserved.
+//
+// Use of this source code is governed by a BSD-style
+// license that can be found in the LICENSE file or at
+// https://developers.google.com/open-source/licenses/bsd
+
+// Temporary hack to fix gRPC. Do not use.
+
+#ifndef UPB_COLLECTIONS_MAP_H_
+#define UPB_COLLECTIONS_MAP_H_
+
+// IWYU pragma: begin_exports
+#include "upb/message/map.h"
+// IWYU pragma: end_exports
+>>>>>>> BRANCH (517456 [Release] Bump version to 1.61.1 (on v1.61.x branch) (#35888)
 
 #endif /* UPB_COLLECTIONS_MAP_H_ */

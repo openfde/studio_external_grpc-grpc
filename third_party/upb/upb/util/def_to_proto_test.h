@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (30b6a7 Revert "Add bionic vm_sockets header")
 #ifndef UPB_UTIL_DEF_TO_PROTO_TEST_H_
 #define UPB_UTIL_DEF_TO_PROTO_TEST_H_
 
@@ -12,6 +13,30 @@
 #include "google/protobuf/util/field_comparator.h"
 #include "upb/reflection/def.hpp"
 #include "upb/upb.hpp"
+=======
+// Protocol Buffers - Google's data interchange format
+// Copyright 2023 Google LLC.  All rights reserved.
+//
+// Use of this source code is governed by a BSD-style
+// license that can be found in the LICENSE file or at
+// https://developers.google.com/open-source/licenses/bsd
+
+#ifndef UPB_UTIL_DEF_TO_PROTO_TEST_H_
+#define UPB_UTIL_DEF_TO_PROTO_TEST_H_
+
+#include <string>
+
+#include "google/protobuf/descriptor.pb.h"
+#include "google/protobuf/descriptor.upb.h"
+#include <gmock/gmock.h>
+#include <gtest/gtest.h>
+#include "google/protobuf/descriptor.h"
+#include "google/protobuf/dynamic_message.h"
+#include "google/protobuf/util/field_comparator.h"
+#include "upb/base/status.hpp"
+#include "upb/mem/arena.hpp"
+#include "upb/reflection/def.hpp"
+>>>>>>> BRANCH (517456 [Release] Bump version to 1.61.1 (on v1.61.x branch) (#35888)
 #include "upb/util/def_to_proto.h"
 
 namespace upb_test {
