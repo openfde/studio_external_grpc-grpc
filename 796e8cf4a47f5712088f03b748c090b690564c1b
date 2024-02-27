@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04697a98_3fd3cc67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1229339
+      },
+      "writtenOn": "2024-02-27T21:32:01Z",
+      "side": 1,
+      "message": "I think I\u0027ll drop the TODO from this CL in favor of mentioning that it\u0027s Android-specific, then I\u0027ll upload a CL to the upstream location.",
+      "parentUuid": "7927e515_95ae4738",
+      "revId": "796e8cf4a47f5712088f03b748c090b690564c1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66f47732_931a59e2",
         "filename": "src/core/lib/promise/detail/promise_like.h",
         "patchSetId": 1
