@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b154959_842dcc85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2024-05-14T21:05:59Z",
+      "side": 1,
+      "message": "Hyun could it be possible that the abseil-cpp upgrade causes issues with the netsim prebuilt?",
+      "revId": "da21d5dd011db0d0e33c1e8f56f650bac16f545c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
