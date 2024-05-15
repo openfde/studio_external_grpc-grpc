@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (737ef8 Disable packages we do not need)
 [submodule "third_party/abseil-cpp"]
 	path = third_party/abseil-cpp
 	url = https://github.com/abseil/abseil-cpp.git
@@ -50,3 +51,5 @@
 [submodule "third_party/opentelemetry-cpp"]
 	path = third_party/opentelemetry-cpp
 	url = https://github.com/open-telemetry/opentelemetry-cpp
+=======
+>>>>>>> BRANCH (3a2fee Patch uPB for newer versions of clang.)

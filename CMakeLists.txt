@@ -464,9 +464,15 @@ if (NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/third_party/xds AND gRPC_DOWNLOAD_ARC
   )
 endif()
 
+<<<<<<< HEAD   (737ef8 Disable packages we do not need)
 if(WIN32)
   set(_gRPC_ALLTARGETS_LIBRARIES ${_gRPC_ALLTARGETS_LIBRARIES} ws2_32 crypt32)
   set(_gRPC_STATIC_WIN32 STATIC)
+=======
+if(WIN32 AND MSVC)
+    message(SEND_ERROR "Error: using win32 and msvc!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
+    return()
+>>>>>>> BRANCH (3a2fee Patch uPB for newer versions of clang.)
 endif()
   
 if(BUILD_SHARED_LIBS AND WIN32)

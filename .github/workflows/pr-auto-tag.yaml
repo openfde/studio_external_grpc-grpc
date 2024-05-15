@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (737ef8 Disable packages we do not need)
 name: PR Auto Tag
 on:
   pull_request_target:
@@ -17,3 +18,5 @@ jobs:
       with:
         repo-token: "${{ secrets.GITHUB_TOKEN }}"
         sync-labels: false
+=======
+>>>>>>> BRANCH (3a2fee Patch uPB for newer versions of clang.)

@@ -12,4 +12,4 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-set(_gRPC_XXHASH_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/third_party/xxhash")
+set(_gRPC_XXHASH_INCLUDE_DIR "${CMAKE_CURRENT_LIST_DIR}/../third_party/xxhash")

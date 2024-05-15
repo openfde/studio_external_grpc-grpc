@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (737ef8 Disable packages we do not need)
 ---
 name: Request a gRPC C# feature
 about: Suggest an idea for this project
@@ -28,3 +29,5 @@ A clear and concise description of any alternative solutions or features you've 
 
 ### Additional context
 Add any other context about the feature request here.
+=======
+>>>>>>> BRANCH (3a2fee Patch uPB for newer versions of clang.)
