@@ -12,9 +12,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-set(UPB_ROOT_DIR ${CMAKE_CURRENT_SOURCE_DIR}/third_party/upb)
+set(UPB_ROOT_DIR ${CMAKE_CURRENT_LIST_DIR}/../third_party/upb)
 
+<<<<<<< HEAD   (850f63 [PSM Interop] Simplify PSM Interop Kokoro buildscripts (v1.6)
 set(_gRPC_UPB_INCLUDE_DIR "${UPB_ROOT_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/third_party/utf8_range")
 set(_gRPC_UPB_GRPC_GENERATED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src/core/ext/upb-gen" "${CMAKE_CURRENT_SOURCE_DIR}/src/core/ext/upbdefs-gen")
 
+=======
+set(_gRPC_UPB_INCLUDE_DIR "${UPB_ROOT_DIR}")
+set(_gRPC_UPB_GRPC_GENERATED_DIR "${CMAKE_CURRENT_LIST_DIR}/../src/core/ext/upb-generated" "${CMAKE_CURRENT_LIST_DIR}/../src/core/ext/upbdefs-generated")
+>>>>>>> BRANCH (3a2fee Patch uPB for newer versions of clang.)
 set(_gRPC_UPB_LIBRARIES upb)

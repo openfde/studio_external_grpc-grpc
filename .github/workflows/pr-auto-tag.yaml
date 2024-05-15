@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (850f63 [PSM Interop] Simplify PSM Interop Kokoro buildscripts (v1.6)
 name: PR Auto Tag
 on:
   pull_request_target:
@@ -17,3 +18,5 @@ jobs:
       with:
         repo-token: "${{ secrets.GITHUB_TOKEN }}"
         sync-labels: false
+=======
+>>>>>>> BRANCH (3a2fee Patch uPB for newer versions of clang.)

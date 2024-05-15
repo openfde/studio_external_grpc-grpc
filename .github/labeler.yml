@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (850f63 [PSM Interop] Simplify PSM Interop Kokoro buildscripts (v1.6)
 lang/core:
   - changed-files:
       - any-glob-to-any-file:
@@ -63,3 +64,5 @@ lang/ruby:
       - any-glob-to-any-file:
           - src/compiler/csharp*
           - src/csharp/**
+=======
+>>>>>>> BRANCH (3a2fee Patch uPB for newer versions of clang.)

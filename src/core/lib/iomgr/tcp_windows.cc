@@ -506,7 +506,15 @@ static absl::string_view win_get_local_address(grpc_endpoint* ep) {
   return tcp->local_address;
 }
 
+<<<<<<< HEAD   (850f63 [PSM Interop] Simplify PSM Interop Kokoro buildscripts (v1.6)
 static int win_get_fd(grpc_endpoint* /* ep */) { return -1; }
+=======
+static int win_get_fd(grpc_endpoint* ep) {
+  grpc_tcp* tcp = (grpc_tcp*)ep;
+  grpc_winsocket* socket = tcp->socket;
+  return socket->socket;
+}
+>>>>>>> BRANCH (3a2fee Patch uPB for newer versions of clang.)
 
 static bool win_can_track_err(grpc_endpoint* /* ep */) { return false; }
 

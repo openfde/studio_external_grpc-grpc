@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (850f63 [PSM Interop] Simplify PSM Interop Kokoro buildscripts (v1.6)
 /**/OWNERS @markdroth @a11r
 /bazel/** @veblush @gnossen
 /bazel/experiments.yaml
@@ -9,3 +10,5 @@
 /src/core/lib/service_config/** @markdroth
 /tools/dockerfile/** @drfloob @apolcyn @gnossen
 /tools/run_tests/xds_k8s_test_driver/** @sergiitk @XuanWang-Amos @gnossen
+=======
+>>>>>>> BRANCH (3a2fee Patch uPB for newer versions of clang.)
