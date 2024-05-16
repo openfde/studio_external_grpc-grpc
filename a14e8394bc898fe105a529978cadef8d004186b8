@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e904e85_f018443f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2024-05-16T00:04:14Z",
+      "side": 1,
+      "message": "Note, .gitmodules is removed as part of the merge commit. However intermediate gRPC cl\u0027s have the .gitmodule changes. It is safe to ignore.",
+      "revId": "a14e8394bc898fe105a529978cadef8d004186b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
