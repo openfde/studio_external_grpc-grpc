@@ -112,7 +112,13 @@ def generate_cc_impl(ctx):
             for proto in protos
         ]
     out_files = [ctx.actions.declare_file(out) for out in outs]
-    dir_out = str(ctx.genfiles_dir.path + proto_root)
+
+    # Two options:
+    if not ctx.label.workspace_root.startswith('..'):
+        out_root = get_proto_root(ctx.label.workspace_root)
+    else:
+        out_root = ''
+    dir_out = str(ctx.genfiles_dir.path + out_root)
 
     arguments = []
     if ctx.executable.plugin:
@@ -134,7 +140,7 @@ def generate_cc_impl(ctx):
 
     # Include the output directory so that protoc puts the generated code in the
     # right directory.
-    arguments.append("--proto_path={0}{1}".format(dir_out, proto_root))
+    arguments.append("--proto_path={0}".format(dir_out))
     arguments += [_get_srcs_file_path(proto) for proto in protos]
 
     # create a list of well known proto files if the argument is non-None
