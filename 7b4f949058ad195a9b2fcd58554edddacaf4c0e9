@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49da2f7e_9c22e4c4",
+        "filename": "bazel/generate_cc.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2024-05-22T18:37:50Z",
+      "side": 1,
+      "message": "nit: can be replaced by the smaller edit in `protobuf.bzl`? (see suggested edit below)",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 121,
+        "endChar": 51
+      },
+      "revId": "7b4f949058ad195a9b2fcd58554edddacaf4c0e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "822f4230_f6cfef13",
+        "filename": "bazel/protobuf.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2024-05-22T18:37:50Z",
+      "side": 1,
+      "message": "```suggestion\n    if workspace_root and not workspace_root.startswith(\"../\"):\n```",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 22
+      },
+      "revId": "7b4f949058ad195a9b2fcd58554edddacaf4c0e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
