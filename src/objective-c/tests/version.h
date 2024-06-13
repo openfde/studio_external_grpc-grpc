@@ -22,5 +22,10 @@
 // instead. This file can be regenerated from the template by running
 // `tools/buildgen/generate_projects.sh`.
 
+<<<<<<< HEAD   (d5bc3c Add product_available am: ca89af93f3)
 #define GRPC_OBJC_VERSION_STRING @"1.61.1"
 #define GRPC_C_VERSION_STRING @"38.0.0"
+=======
+#define GRPC_OBJC_VERSION_STRING @"1.62.2"
+#define GRPC_C_VERSION_STRING @"39.0.0"
+>>>>>>> BRANCH (96f984 [Release] Bump version to 1.62.2 (on v1.62.x branch) (#36385)

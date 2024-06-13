@@ -42,7 +42,11 @@ Pod::Spec.new do |s|
   # exclamation mark ensures that other "regular" pods will be able to find it as it'll be installed
   # before them.
   s.name     = '!ProtoCompiler-gRPCPlugin'
+<<<<<<< HEAD   (d5bc3c Add product_available am: ca89af93f3)
   v = '1.61.1'
+=======
+  v = '1.62.2'
+>>>>>>> BRANCH (96f984 [Release] Bump version to 1.62.2 (on v1.62.x branch) (#36385)
   s.version  = v
   s.summary  = 'The gRPC ProtoC plugin generates Objective-C files from .proto services.'
   s.description = <<-DESC

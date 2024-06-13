@@ -19,9 +19,16 @@
 #define GRPCPP_VERSION_INFO_H
 
 #define GRPC_CPP_VERSION_MAJOR 1
+<<<<<<< HEAD   (d5bc3c Add product_available am: ca89af93f3)
 #define GRPC_CPP_VERSION_MINOR 61
 #define GRPC_CPP_VERSION_PATCH 1
 #define GRPC_CPP_VERSION_TAG ""
 #define GRPC_CPP_VERSION_STRING "1.61.1"
+=======
+#define GRPC_CPP_VERSION_MINOR 62
+#define GRPC_CPP_VERSION_PATCH 2
+#define GRPC_CPP_VERSION_TAG ""
+#define GRPC_CPP_VERSION_STRING "1.62.2"
+>>>>>>> BRANCH (96f984 [Release] Bump version to 1.62.2 (on v1.62.x branch) (#36385)
 
 #endif  // GRPCPP_VERSION_INFO_H

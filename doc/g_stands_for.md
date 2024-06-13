@@ -61,3 +61,7 @@
 - 1.59 'g' stands for ['generative'](https://github.com/grpc/grpc/tree/v1.59.x)
 - 1.60 'g' stands for ['gjallarhorn'](https://github.com/grpc/grpc/tree/v1.60.x)
 - 1.61 'g' stands for ['grand'](https://github.com/grpc/grpc/tree/v1.61.x)
+<<<<<<< HEAD   (d5bc3c Add product_available am: ca89af93f3)
+=======
+- 1.62 'g' stands for ['guardian'](https://github.com/grpc/grpc/tree/v1.62.x)
+>>>>>>> BRANCH (96f984 [Release] Bump version to 1.62.2 (on v1.62.x branch) (#36385)

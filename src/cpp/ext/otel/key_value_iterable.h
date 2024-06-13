@@ -49,7 +49,6 @@ inline opentelemetry::nostd::string_view AbslStrViewToOpenTelemetryStrView(
 class KeyValueIterable : public opentelemetry::common::KeyValueIterable {
  public:
   explicit KeyValueIterable(
-      LabelsIterable* injected_labels_iterable,
       const std::vector<std::unique_ptr<LabelsIterable>>&
           injected_labels_from_plugin_options,
       absl::Span<const std::pair<absl::string_view, absl::string_view>>
@@ -58,8 +57,12 @@ class KeyValueIterable : public opentelemetry::common::KeyValueIterable {
       absl::Span<const std::shared_ptr<std::map<std::string, std::string>>>
           optional_labels_span,
       bool is_client)
+<<<<<<< HEAD   (d5bc3c Add product_available am: ca89af93f3)
       : injected_labels_iterable_(injected_labels_iterable),
         injected_labels_from_plugin_options_(
+=======
+      : injected_labels_from_plugin_options_(
+>>>>>>> BRANCH (96f984 [Release] Bump version to 1.62.2 (on v1.62.x branch) (#36385)
             injected_labels_from_plugin_options),
         additional_labels_(additional_labels),
         active_plugin_options_view_(active_plugin_options_view),
@@ -70,6 +73,7 @@ class KeyValueIterable : public opentelemetry::common::KeyValueIterable {
                        bool(opentelemetry::nostd::string_view,
                             opentelemetry::common::AttributeValue)>
                            callback) const noexcept override {
+<<<<<<< HEAD   (d5bc3c Add product_available am: ca89af93f3)
     if (injected_labels_iterable_ != nullptr) {
       injected_labels_iterable_->ResetIteratorPosition();
       while (const auto& pair = injected_labels_iterable_->Next()) {
@@ -84,6 +88,8 @@ class KeyValueIterable : public opentelemetry::common::KeyValueIterable {
             is_client_, optional_labels_, callback)) {
       return false;
     }
+=======
+>>>>>>> BRANCH (96f984 [Release] Bump version to 1.62.2 (on v1.62.x branch) (#36385)
     if (active_plugin_options_view_ != nullptr &&
         !active_plugin_options_view_->ForEach(
             [callback, this](
@@ -116,9 +122,7 @@ class KeyValueIterable : public opentelemetry::common::KeyValueIterable {
   }
 
   size_t size() const noexcept override {
-    size_t size = injected_labels_iterable_ != nullptr
-                      ? injected_labels_iterable_->Size()
-                      : 0;
+    size_t size = 0;
     for (const auto& plugin_option_injected_iterable :
          injected_labels_from_plugin_options_) {
       if (plugin_option_injected_iterable != nullptr) {
@@ -126,10 +130,13 @@ class KeyValueIterable : public opentelemetry::common::KeyValueIterable {
       }
     }
     size += additional_labels_.size();
+<<<<<<< HEAD   (d5bc3c Add product_available am: ca89af93f3)
     if (OpenTelemetryPluginState().labels_injector != nullptr) {
       size += OpenTelemetryPluginState().labels_injector->GetOptionalLabelsSize(
           is_client_, optional_labels_);
     }
+=======
+>>>>>>> BRANCH (96f984 [Release] Bump version to 1.62.2 (on v1.62.x branch) (#36385)
     if (active_plugin_options_view_ != nullptr) {
       active_plugin_options_view_->ForEach(
           [&size, this](const InternalOpenTelemetryPluginOption& plugin_option,
@@ -143,7 +150,6 @@ class KeyValueIterable : public opentelemetry::common::KeyValueIterable {
   }
 
  private:
-  LabelsIterable* injected_labels_iterable_;
   const std::vector<std::unique_ptr<LabelsIterable>>&
       injected_labels_from_plugin_options_;
   absl::Span<const std::pair<absl::string_view, absl::string_view>>

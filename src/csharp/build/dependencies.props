@@ -1,7 +1,11 @@
 <!-- This file is generated -->
 <Project>
   <PropertyGroup>
+<<<<<<< HEAD   (d5bc3c Add product_available am: ca89af93f3)
     <GrpcCsharpVersion>2.61.1</GrpcCsharpVersion>
+=======
+    <GrpcCsharpVersion>2.62.2</GrpcCsharpVersion>
+>>>>>>> BRANCH (96f984 [Release] Bump version to 1.62.2 (on v1.62.x branch) (#36385)
     <GoogleProtobufVersion>3.25.1</GoogleProtobufVersion>
   </PropertyGroup>
 </Project>

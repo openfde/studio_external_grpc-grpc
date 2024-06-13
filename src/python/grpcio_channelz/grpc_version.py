@@ -14,4 +14,8 @@
 
 # AUTO-GENERATED FROM `$REPO_ROOT/templates/src/python/grpcio_channelz/grpc_version.py.template`!!!
 
+<<<<<<< HEAD   (d5bc3c Add product_available am: ca89af93f3)
 VERSION = '1.61.1'
+=======
+VERSION = '1.62.2'
+>>>>>>> BRANCH (96f984 [Release] Bump version to 1.62.2 (on v1.62.x branch) (#36385)
