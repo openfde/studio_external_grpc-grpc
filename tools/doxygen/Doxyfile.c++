@@ -40,7 +40,11 @@ PROJECT_NAME           = "GRPC C++"
 # could be handy for archiving the generated documentation or if some version
 # control system is used.
 
+<<<<<<< HEAD   (4813c8 Upgrade gRPC to version 1.62.2.)
 PROJECT_NUMBER         = 1.62.2
+=======
+PROJECT_NUMBER         = 1.63.1
+>>>>>>> BRANCH (02df73 [Release] Bump version to 1.63.1 (on v1.63.x branch) (#36747)
 
 # Using the PROJECT_BRIEF tag one can provide an optional one line description
 # for a project that appears at the top of each page and should give viewer a
@@ -939,6 +943,7 @@ include/grpc/support/cpu.h \
 include/grpc/support/json.h \
 include/grpc/support/log.h \
 include/grpc/support/log_windows.h \
+include/grpc/support/metrics.h \
 include/grpc/support/port_platform.h \
 include/grpc/support/string_util.h \
 include/grpc/support/sync.h \

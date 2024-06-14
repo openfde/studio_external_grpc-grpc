@@ -22,4 +22,8 @@
 // instead. This file can be regenerated from the template by running
 // `tools/buildgen/generate_projects.sh`.
 
+<<<<<<< HEAD   (4813c8 Upgrade gRPC to version 1.62.2.)
 #define GRPC_OBJC_VERSION_STRING @"1.62.2"
+=======
+#define GRPC_OBJC_VERSION_STRING @"1.63.1"
+>>>>>>> BRANCH (02df73 [Release] Bump version to 1.63.1 (on v1.63.x branch) (#36747)

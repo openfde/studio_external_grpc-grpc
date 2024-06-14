@@ -62,3 +62,7 @@
 - 1.60 'g' stands for ['gjallarhorn'](https://github.com/grpc/grpc/tree/v1.60.x)
 - 1.61 'g' stands for ['grand'](https://github.com/grpc/grpc/tree/v1.61.x)
 - 1.62 'g' stands for ['guardian'](https://github.com/grpc/grpc/tree/v1.62.x)
+<<<<<<< HEAD   (4813c8 Upgrade gRPC to version 1.62.2.)
+=======
+- 1.63 'g' stands for ['giggle'](https://github.com/grpc/grpc/tree/v1.63.x)
+>>>>>>> BRANCH (02df73 [Release] Bump version to 1.63.1 (on v1.63.x branch) (#36747)

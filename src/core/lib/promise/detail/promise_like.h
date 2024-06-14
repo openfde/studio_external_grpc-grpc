@@ -73,7 +73,12 @@ class PromiseLike<void>;
 // std::result_of. Use std::invoke_result_t instead.
 template <typename F>
 class PromiseLike<F, absl::enable_if_t<!std::is_void<
+<<<<<<< HEAD   (4813c8 Upgrade gRPC to version 1.62.2.)
 #if __cplusplus >= 201703L
+=======
+#if (defined(__cpp_lib_is_invocable) && __cpp_lib_is_invocable >= 201703L) || \
+    (defined(_MSVC_LANG) && _MSVC_LANG >= 201703L)
+>>>>>>> BRANCH (02df73 [Release] Bump version to 1.63.1 (on v1.63.x branch) (#36747)
                          std::invoke_result_t<F>
 #else
                          typename std::result_of<F()>::type

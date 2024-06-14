@@ -14,6 +14,10 @@
 
 module GRPC
   module NativeDebug
+<<<<<<< HEAD   (4813c8 Upgrade gRPC to version 1.62.2.)
     VERSION = '1.62.2'
+=======
+    VERSION = '1.63.1'
+>>>>>>> BRANCH (02df73 [Release] Bump version to 1.63.1 (on v1.63.x branch) (#36747)
   end
 end
