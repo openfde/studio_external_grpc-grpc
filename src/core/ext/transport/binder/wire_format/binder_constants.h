@@ -15,13 +15,26 @@
 #ifndef GRPC_SRC_CORE_EXT_TRANSPORT_BINDER_WIRE_FORMAT_BINDER_CONSTANTS_H
 #define GRPC_SRC_CORE_EXT_TRANSPORT_BINDER_WIRE_FORMAT_BINDER_CONSTANTS_H
 
+<<<<<<< HEAD   (1665a4 Upgrade gRPC to version 1.63.1.)
 #include <android/binder_ibinder.h>
 #include <grpc/support/port_platform.h>
 
+=======
+>>>>>>> BRANCH (4795c5 [Release] Bump version to 1.64.2 (on v1.64.x branch) (#36854)
 #include <cstdint>
 
 #include "absl/base/attributes.h"
 
+<<<<<<< HEAD   (1665a4 Upgrade gRPC to version 1.63.1.)
+=======
+#include <grpc/support/port_platform.h>
+
+using transaction_code_t = uint32_t;
+
+ABSL_CONST_INIT extern const int FIRST_CALL_TRANSACTION;
+ABSL_CONST_INIT extern const int LAST_CALL_TRANSACTION;
+
+>>>>>>> BRANCH (4795c5 [Release] Bump version to 1.64.2 (on v1.64.x branch) (#36854)
 namespace grpc_binder {
 
 enum class BinderTransportTxCode : int32_t {
