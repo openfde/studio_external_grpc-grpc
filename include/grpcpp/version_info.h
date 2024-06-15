@@ -19,9 +19,16 @@
 #define GRPCPP_VERSION_INFO_H
 
 #define GRPC_CPP_VERSION_MAJOR 1
+<<<<<<< HEAD   (1665a4 Upgrade gRPC to version 1.63.1.)
 #define GRPC_CPP_VERSION_MINOR 63
 #define GRPC_CPP_VERSION_PATCH 1
 #define GRPC_CPP_VERSION_TAG ""
 #define GRPC_CPP_VERSION_STRING "1.63.1"
+=======
+#define GRPC_CPP_VERSION_MINOR 64
+#define GRPC_CPP_VERSION_PATCH 2
+#define GRPC_CPP_VERSION_TAG ""
+#define GRPC_CPP_VERSION_STRING "1.64.2"
+>>>>>>> BRANCH (4795c5 [Release] Bump version to 1.64.2 (on v1.64.x branch) (#36854)
 
 #endif  // GRPCPP_VERSION_INFO_H
