@@ -331,7 +331,7 @@ function(protobuf_generate_grpc_cpp)
   set(_LOCAL_GRPC "${ANDROID_QEMU2_TOP_DIR}/../grpc/emulator")
 
   if (WIN32)
-    set(exe "${_LOCAL_GRPC}/compile_grpc.cmd")
+    set(exe "${_LOCAL_GRPC}/compile_grpc.cmd ${OPTION_TEST_LOGS}")
   else()
     set(exe "${_LOCAL_GRPC}/compile_grpc.sh")
   endif()
