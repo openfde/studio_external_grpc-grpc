@@ -1,0 +1,61 @@
+// Copyright (C) 2025 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+python_binary_host {
+    name: "py-grpcio-test",
+    srcs: ["py-grpcio-test.py"],
+    libs: [
+        "py-grpcio",
+        "mobly",
+        "passport-protolibs",
+    ],
+}
+
+python_library_host {
+    name: "passport-protolibs",
+    srcs: [
+        ":passport-grpc-protos",
+    ],
+    libs: [
+        "libprotobuf-python",
+        "py-grpcio",
+    ],
+}
+
+genrule {
+    name: "passport-grpc-protos",
+    tools: [
+        "aprotoc",
+        "protoc-gen-grpc-python-plugin"
+    ],
+    cmd: "$(location aprotoc)" +
+         "    -I." +
+         "    --plugin=protoc-gen-grpc=$(location protoc-gen-grpc-python-plugin)" +
+         "    --python_out=$(genDir)" +
+         "    --grpc_out=$(genDir)" +
+         "    $(locations switch_service.proto)",
+    srcs: [
+        "switch_service.proto",
+        ":libprotobuf-internal-protos",
+    ],
+    out: [
+        "external/python/myproj/switch_service_pb2.py",
+        "external/python/myproj/switch_service_pb2_grpc.py",
+    ],
+    no_full_install: true,
+}
