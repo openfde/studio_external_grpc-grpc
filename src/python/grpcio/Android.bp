@@ -27,11 +27,14 @@ cc_library_host_shared {
         "grpc/_cython/cygrpc.cpp",
     ],
     compile_multilib: "64",
+    stl: "libc++_static",
     shared_libs: [
         "libpython3.11",
-        "libgrpc++",
     ],
-    allow_undefined_symbols: true,
+    static_libs: [
+        "libgrpc++_static",
+
+    ],
     header_libs: ["libgrpc++_internal_headers"],
     visibility: ["//visibility:private"],
 }

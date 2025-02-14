@@ -951,6 +951,42 @@ cc_library_shared {
     min_sdk_version: "apex_inherit",
 }
 
+cc_library_host_static {
+    name: "libgrpc++_static",
+    defaults: [
+        "grpc_defaults",
+        "grpc_version_defaults",
+    ],
+    compile_multilib: "64",
+    stl: "libc++_static",
+    srcs: GRPC_SECURE_SRCS,
+    whole_static_libs: [
+        "libgrpc_third_party_upb",
+        "libgrpc_third_party_utf8_range",
+        "libgrpc_upb_protos",
+        "libgrpc++_common",
+        "libabsl",
+        "libregex_re2",
+        "liblog",
+        "libcrypto",
+        "libssl",
+        "libbinder_ndk",
+        "libz",
+        // libbinder_ndk deps
+        "libandroid_runtime_lazy",
+        "libbase",
+        // other deps
+        "libexpat",
+    ],
+    export_static_lib_headers: [
+        "libabsl",
+    ],
+    export_include_dirs: [
+        "include",
+    ],
+    visibility: ["//visibility:public"],
+}
+
 cc_library_static {
     name: "libgrpc_upb_protos",
     defaults: ["grpc_defaults"],
