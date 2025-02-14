@@ -479,6 +479,7 @@ GRPC_COMMON_SRCS = [
     "src/cpp/client/create_channel_posix.cc",
     "src/cpp/client/insecure_credentials.cc",
     "src/cpp/common/alarm.cc",
+    "src/cpp/common/alts_context.cc",
     "src/cpp/common/channel_arguments.cc",
     "src/cpp/common/completion_queue_cc.cc",
     "src/cpp/common/resource_quota_cc.cc",
@@ -917,7 +918,7 @@ cc_library_shared {
 }
 
 // Secured gRPC C++ library target
-cc_library_shared {
+cc_library {
     name: "libgrpc++",
     defaults: [
         "grpc_defaults",
@@ -950,6 +951,39 @@ cc_library_shared {
     ],
     min_sdk_version: "apex_inherit",
 }
+
+// cc_library_static {
+//     name: "libgrpc++_static",
+//     defaults: [
+//         "grpc_defaults",
+//         "grpc_version_defaults",
+//     ],
+//     device_supported: false,
+//     srcs: GRPC_SECURE_SRCS,
+//     whole_static_libs: [
+//         "libgrpc++_common",
+//         "libssl",
+//         "libgrpc_third_party_upb",
+//         "libgrpc_third_party_utf8_range",
+//         "libgrpc_upb_protos",
+//         "libabsl"
+//     ],
+//     shared_libs: [
+//         "liblog",
+//     ],
+//     export_static_lib_headers: [
+//         "libabsl",
+//     ],
+//     export_include_dirs: [
+//         "include",
+//     ],
+//     visibility: ["//visibility:public"],
+//     apex_available: [
+//         "//apex_available:anyapex",
+//         "//apex_available:platform",
+//     ],
+//     min_sdk_version: "apex_inherit",
+// }
 
 cc_library_static {
     name: "libgrpc_upb_protos",

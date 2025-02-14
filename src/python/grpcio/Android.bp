@@ -1,0 +1,50 @@
+package {
+    default_applicable_licenses: ["external_grpc-grpc_license"],
+}
+
+python_library_host {
+    name: "py-grpcio",
+    srcs: [
+      "grpc/**/*.py",
+    ],
+    libs: [
+        "py-grpcio-cygrpc",
+    ],
+}
+
+python_library_host {
+    name: "py-grpcio-cygrpc",
+    shared_libs: [
+        "cygrpc",
+    ],
+    pkg_path: "grpc/_cython",
+    visibility: ["//visibility:private"],
+}
+
+cc_library_host_shared {
+    name: "cygrpc",
+    srcs: [
+        "grpc/_cython/cygrpc.cpp",
+    ],
+    compile_multilib: "64",
+    shared_libs: [
+        "libpython3.11",
+    ],
+    whole_static_libs: [
+        "libgrpc++",
+        "liblog",
+        "libssl",
+        "libcrypto",
+        "libabsl",
+        "libregex_re2",
+        "libz",
+        "libbinder_ndk",
+        "libbinder",
+        "libgrpc_third_party_upb",
+        "libgrpc_third_party_utf8_range",
+        "libgrpc_upb_protos",
+    ],
+    allow_undefined_symbols: true,
+    header_libs: ["libgrpc++_internal_headers"],
+    visibility: ["//visibility:private"],
+}
