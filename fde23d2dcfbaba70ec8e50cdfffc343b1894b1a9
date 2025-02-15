@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54f785cc_72b81484",
+        "filename": "Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 3285260
+      },
+      "writtenOn": "2025-02-15T00:12:02Z",
+      "side": 1,
+      "message": "this seems like a brittle way to handle it but the only way I discovered to get a working static library built that doesn\u0027t result in python_host_binary with a lot of so dependencies.",
+      "revId": "fde23d2dcfbaba70ec8e50cdfffc343b1894b1a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
