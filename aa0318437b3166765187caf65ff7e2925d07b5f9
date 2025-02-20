@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b25219d_ae7e3594",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307979
+      },
+      "writtenOn": "2025-02-20T22:50:14Z",
+      "side": 1,
+      "message": "cygrpc.cpp has 180k lines and I can\u0027t even open it in the Gerrit UI because my browser hangs. Did you run Cython externally and then commit the entire output? What was the process?\n\nAs it stands now, it seems to me that this CL will make any future updates impossible. At a minimum, you need to document how cygrpc.cpp was created and how to update it.",
+      "revId": "aa0318437b3166765187caf65ff7e2925d07b5f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
