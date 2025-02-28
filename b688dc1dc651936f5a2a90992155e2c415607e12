@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84a5013c_7326d0ab",
+        "filename": "src/python/grpcio/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307979
+      },
+      "writtenOn": "2025-02-28T23:45:05Z",
+      "side": 1,
+      "message": "Would it be possible to move these targets to the main Android.bp file at the root of the directory?",
+      "revId": "b688dc1dc651936f5a2a90992155e2c415607e12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
