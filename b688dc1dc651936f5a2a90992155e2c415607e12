@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd6d9870_2139fd3b",
+        "filename": "src/python/grpcio/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3285260
+      },
+      "writtenOn": "2025-03-01T23:06:45Z",
+      "side": 1,
+      "message": "2 of the 3 can move but `py-grpcio` can\u0027t move that I\u0027m aware of.\n\nThe subdir of all the files breaks the python import (package_path) sets top level but then instead of grpc/\u003cfile\u003e the package becomes grpc/src/python/grpcio/grpc/\u003cfile\u003e :-(\n\nSince they all can\u0027t move, I think it makes sense to leave them as is.",
+      "parentUuid": "84a5013c_7326d0ab",
+      "revId": "b688dc1dc651936f5a2a90992155e2c415607e12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1a44164_93a916ce",
