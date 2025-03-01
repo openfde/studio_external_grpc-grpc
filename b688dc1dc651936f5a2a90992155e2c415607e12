@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b9b63d9_1ce023da",
+        "filename": "update_android_bp.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 3285260
+      },
+      "writtenOn": "2025-03-01T22:51:59Z",
+      "side": 1,
+      "message": "Added comment, prevents putting a bunch of symlinks in this dir when running the script.",
+      "parentUuid": "a1a44164_93a916ce",
+      "range": {
+        "startLine": 66,
+        "startChar": 90,
+        "endLine": 66,
+        "endChar": 132
+      },
+      "revId": "b688dc1dc651936f5a2a90992155e2c415607e12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a24929af_ba64db1e",
@@ -54,6 +78,24 @@
       "writtenOn": "2025-02-28T23:47:50Z",
       "side": 1,
       "message": "What dependencies/packages are required to build this file with Bazel?",
+      "revId": "b688dc1dc651936f5a2a90992155e2c415607e12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f0e7e56_f81875c6",
+        "filename": "update_android_bp.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 3285260
+      },
+      "writtenOn": "2025-03-01T22:51:59Z",
+      "side": 1,
+      "message": "Only bazel and python3 no (cython dep gets installed by bazel).\n\nIs there somewehre I should list those?",
+      "parentUuid": "a24929af_ba64db1e",
       "revId": "b688dc1dc651936f5a2a90992155e2c415607e12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
