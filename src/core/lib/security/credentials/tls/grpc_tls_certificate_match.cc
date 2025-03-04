@@ -13,6 +13,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 //
+#ifdef _WIN32
+#include <winnt.h>
+#endif
 
 #include <grpc/support/port_platform.h>
 
