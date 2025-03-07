@@ -116,6 +116,24 @@
       "parentUuid": "a24929af_ba64db1e",
       "revId": "b688dc1dc651936f5a2a90992155e2c415607e12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85cfb3d2_4405e221",
+        "filename": "update_android_bp.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 3285260
+      },
+      "writtenOn": "2025-03-07T15:50:17Z",
+      "side": 1,
+      "message": "Ack discussed via chat, python3 is already a bazel dependency which was needed for the update bash script already so no new dependencies need to be called out.",
+      "parentUuid": "9f0e7e56_f81875c6",
+      "revId": "b688dc1dc651936f5a2a90992155e2c415607e12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
