@@ -16,6 +16,24 @@
       "message": "You should have added `host_supported: true` to the existing module instead. Having both `libgrpc++_reflection` and `libgrpc++_reflection_target` only creates compilcations for clients.",
       "revId": "416198d8f04c6bed0e3f8880bad97754d99c72d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ab369ef_f8b10d74",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 3534717
+      },
+      "writtenOn": "2025-03-27T08:21:02Z",
+      "side": 1,
+      "message": "Thank you Krzysztof! Let me try the revert + change, I keep you in the loop.",
+      "parentUuid": "c6d6711e_8e1c78cd",
+      "revId": "416198d8f04c6bed0e3f8880bad97754d99c72d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
