@@ -16,6 +16,23 @@
       "message": "4001",
       "revId": "1285cb82dabd3bf2e5ddc6f8c5958f402da2ed22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb5cbe2e_6ac8b530",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4089701
+      },
+      "writtenOn": "2025-06-03T19:38:21Z",
+      "side": 1,
+      "message": "https://issuetracker.google.com/issues/385339490",
+      "revId": "1285cb82dabd3bf2e5ddc6f8c5958f402da2ed22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
