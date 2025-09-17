@@ -16,6 +16,23 @@
       "message": "Hi guys! Please review and merge this simple fix for the SBOM.",
       "revId": "2cf5077687ca56d2d23a36e5e59a879c5edbdd6e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b23e03cd_3dcd7492",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307979
+      },
+      "writtenOn": "2025-09-17T22:45:19Z",
+      "side": 1,
+      "message": "Thanks. We have applied the patch internally and it will be included in the next AOSP release.",
+      "revId": "2cf5077687ca56d2d23a36e5e59a879c5edbdd6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
